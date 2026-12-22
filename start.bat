@@ -1,7 +1,7 @@
 @echo off
 REM Serves the portfolio locally and opens it in the browser.
 setlocal
-title eyver.my
+title eyver.top
 cd /d "%~dp0"
 set PORT=5500
 set URL=http://127.0.0.1:%PORT%/

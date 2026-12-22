@@ -5,7 +5,7 @@
 <p align="center">
   <b>Eyver Gomez 的个人作品集，一位注重设计的软件工程师。</b><br>
   <i>两栏索引：左栏是姓名和像素肖像，右栏是简介、联系方式和当前项目。一个用 HTML、CSS 和 JavaScript 编写的静态页面。</i><br>
-  <sub><a href="https://eyver.my/"><b>eyver.my</b></a></sub>
+  <sub><a href="https://eyver.top/"><b>eyver.top</b></a></sub>
 </p>
 
 <p align="center">
@@ -28,10 +28,10 @@
 
 | 部分 | 路由 |
 | :-- | :-- |
-| Monad | [`/p/monad`](https://eyver.my/p/monad/) |
-| 个人资料 | [`/about`](https://eyver.my/about) |
-| 档案 | [`/certificates`](https://eyver.my/certificates) |
-| 联系 | [`/contact`](https://eyver.my/contact) |
+| Monad | [`/p/monad`](https://eyver.top/p/monad/) |
+| 个人资料 | [`/about`](https://eyver.top/about) |
+| 档案 | [`/certificates`](https://eyver.top/certificates) |
+| 联系 | [`/contact`](https://eyver.top/contact) |
 
 ## 作品
 
@@ -72,7 +72,7 @@ python -m http.server 5500
 
 ## 部署
 
-GitHub Pages 发布 `main` 分支；每次推送都会更新 [eyver.my](https://eyver.my/)。
+GitHub Pages 发布 `main` 分支；每次推送都会更新 [eyver.top](https://eyver.top/)。
 
 ## 致谢
 

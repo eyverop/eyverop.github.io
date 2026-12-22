@@ -5,7 +5,7 @@
 <p align="center">
   <b>Personal portfolio of Eyver Gomez, a design-driven software engineer.</b><br>
   <i>A two-column index: the name and a pixel portrait on the left; the bio, contacts and the current project on the right. One static page in HTML, CSS and JavaScript.</i><br>
-  <sub><a href="https://eyver.my/"><b>eyver.my</b></a></sub>
+  <sub><a href="https://eyver.top/"><b>eyver.top</b></a></sub>
 </p>
 
 <p align="center">
@@ -28,10 +28,10 @@ The site is one static page with no build step and no framework. The index lists
 
 | Section | Route |
 | :-- | :-- |
-| Monad | [`/p/monad`](https://eyver.my/p/monad/) |
-| Profile | [`/about`](https://eyver.my/about) |
-| Archive | [`/certificates`](https://eyver.my/certificates) |
-| Contact | [`/contact`](https://eyver.my/contact) |
+| Monad | [`/p/monad`](https://eyver.top/p/monad/) |
+| Profile | [`/about`](https://eyver.top/about) |
+| Archive | [`/certificates`](https://eyver.top/certificates) |
+| Contact | [`/contact`](https://eyver.top/contact) |
 
 ## Work
 
@@ -72,7 +72,7 @@ After editing `index.html`, copy it to every route folder so each clean URL serv
 
 ## Deployment
 
-GitHub Pages publishes `main`; every push updates [eyver.my](https://eyver.my/).
+GitHub Pages publishes `main`; every push updates [eyver.top](https://eyver.top/).
 
 ## Credits
 

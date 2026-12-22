@@ -10,7 +10,7 @@
 <meta property="og:title" content="EYVER GOMEZ">
 <meta property="og:description" content="Design-driven software engineer. Frontend, automation and data.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://eyver.my/">
+<meta property="og:url" content="https://eyver.top/">
 <link rel="icon" href="assets/favicon.ico?v=3" sizes="any">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
@@ -457,7 +457,7 @@
   };
   items.forEach(it => it.querySelector('.row').addEventListener('click', () => toggle(it, { sound: true })));
 
-  // URL limpia: eyver.my/p/monad (sin #). Abierto como archivo local no se toca la URL.
+  // URL limpia: eyver.top/p/monad (sin #). Abierto como archivo local no se toca la URL.
   const setRoute = (id) => {
     if (location.protocol === 'file:') return;
     // Projects live at /p/<id>/; /<id>/ is the project's own web.
@@ -639,7 +639,7 @@
   /* ---------- Inicio ---------- */
   const saved = store.get('lang');
   setLang(saved || 'en');
-  // Enlaces antiguos con # (eyver.my/#monad) pasan a la ruta limpia
+  // Enlaces antiguos con # (eyver.top/#monad) pasan a la ruta limpia
   const start = location.hash ? location.hash.slice(1) : routeId();
   if (start) { openById(start); if (location.hash) setRoute(document.getElementById(start)?.classList.contains('item') ? start : ''); }
 })();
