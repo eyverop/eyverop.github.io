@@ -1,0 +1,89 @@
+<p align="center">
+  <img src="./.github/banner-zh.png" alt="Eyver Gomez" width="100%">
+</p>
+
+<p align="center">
+  <b>Eyver Gomez 的个人作品集，一位注重设计的软件工程师。</b><br>
+  <i>两栏索引：左栏是姓名和像素肖像，右栏是简介、联系方式和当前项目。一个用 HTML、CSS 和 JavaScript 编写的静态页面。</i><br>
+  <sub><a href="https://eyverop.github.io/"><b>eyverop.github.io</b></a></sub>
+</p>
+
+<p align="center">
+  <a href="#简介">简介</a> ·
+  <a href="#作品">作品</a> ·
+  <a href="#设计">设计</a> ·
+  <a href="#技术栈">技术栈</a> ·
+  <a href="#本地运行">本地运行</a>
+</p>
+
+<p align="center"><sub><a href="README.md">English</a> · <a href="README-ES.md">Español</a> · 中文</sub></p>
+
+<p align="center">
+  <img src="./assets/screenshots/home.png" alt="Eyver Gomez：左栏为姓名和像素肖像，右栏为索引" width="900">
+</p>
+
+## 简介
+
+网站是一个静态页面，无需构建，也不用框架。索引列出我正在开发的项目；它在自己那一行下方展开，并有独立的简洁网址。更多项目发布后会陆续加入。页面标题始终是 **EYVER GOMEZ**，只有网址会变化。
+
+| 部分 | 路由 |
+| :-- | :-- |
+| Monad | [`/p/monad`](https://eyverop.github.io/p/monad/) |
+| 个人资料 | [`/about`](https://eyverop.github.io/about) |
+| 档案 | [`/certificates`](https://eyverop.github.io/certificates) |
+| 联系 | [`/contact`](https://eyverop.github.io/contact) |
+
+## 作品
+
+**[Monad](https://monad.lat)。** 面向力量教练及其运动员的可安装网页应用：教练端负责训练计划、比赛、营养和收费，运动员端可离线记录训练组和饮食。
+
+<p align="center">
+  <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
+</p>
+
+## 设计
+
+全站只用一个字号的 Inter Medium，白底黑字，次要文字用灰色，唯一的强调色是蓝色 `#1F1FFF`，用于链接和展开的条目。两栏等宽，栏距 12 像素，如同一张对折的纸。不用卡片、阴影或图标；动效仅用于展开和收起条目。
+
+<p align="center">
+  <img src="./assets/screenshots/contact.png" alt="索引中展开的联系部分" width="900">
+</p>
+
+## 技术栈
+
+| 层 | 选择 |
+| --- | --- |
+| 页面 | 单个 `index.html` 中的 HTML、CSS 和 JavaScript，无需构建 |
+| 路由 | 每个路由文件夹中各有一份 `index.html`，另有 `404.html` |
+| 联系 | 带内联状态提示的 Formspree 表单 |
+| 托管 | 从 `main` 发布的 GitHub Pages |
+
+## 本地运行
+
+在 Windows 上双击 **`start.bat`**：它会在 `http://127.0.0.1:5500/` 提供该文件夹并打开浏览器；已安装 Python 时使用 Python，否则使用 Node.js。
+
+```sh
+git clone https://github.com/eyverop/eyverop.github.io.git
+cd eyverop.github.io
+python -m http.server 5500
+```
+
+修改 `index.html` 后，把它复制到每个路由文件夹，让每个简洁网址都提供同一个页面。
+
+## 部署
+
+GitHub Pages 发布 `main` 分支；每次推送都会更新 [eyverop.github.io](https://eyverop.github.io/)。
+
+## 致谢
+
+由 **eyverop**（[@eyverop](https://github.com/eyverop)）制作。Monad 影片使用示例数据。
+
+## 品牌
+
+<p align="center">
+  <img src="./marca/imagenes/marca-zh.png" alt="品牌规范：封面与颜色" width="900">
+</p>
+
+<p align="center">
+  <a href="./marca/manual/manual-zh.pdf"><b>品牌规范（PDF）</b></a> · <a href="./marca/logo">文字标志与肖像</a> · <a href="./marca/tokens.css">设计令牌</a>
+</p>

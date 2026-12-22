@@ -1,0 +1,7 @@
+:root {
+  /* eyver.my: una tinta, un gris, una línea y un solo acento */
+  --bg: #FFFFFF; --fg: #111111; --muted: #767676; --line: #E6E6E6; --accent: #1F1FFF;
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --size: 13px; --leading: 1.32; --weight: 500; --strong: 600;
+  --pad: 12px; /* margen de página y separación entre columnas */
+}

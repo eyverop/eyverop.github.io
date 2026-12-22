@@ -1,0 +1,89 @@
+<p align="center">
+  <img src="./.github/banner-en.png" alt="Eyver Gomez" width="100%">
+</p>
+
+<p align="center">
+  <b>Personal portfolio of Eyver Gomez, a design-driven software engineer.</b><br>
+  <i>A two-column index: the name and a pixel portrait on the left; the bio, contacts and the current project on the right. One static page in HTML, CSS and JavaScript.</i><br>
+  <sub><a href="https://eyverop.github.io/"><b>eyverop.github.io</b></a></sub>
+</p>
+
+<p align="center">
+  <a href="#what-it-is">What it is</a> ·
+  <a href="#work">Work</a> ·
+  <a href="#design">Design</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#run-it-locally">Run it locally</a>
+</p>
+
+<p align="center"><sub>English · <a href="README-ES.md">Español</a> · <a href="README-ZH.md">中文</a></sub></p>
+
+<p align="center">
+  <img src="./assets/screenshots/home.png" alt="Eyver Gomez: the name and pixel portrait on the left, the index on the right" width="900">
+</p>
+
+## What it is
+
+The site is one static page with no build step and no framework. The index lists the project I am working on; it opens below its own line, with its own clean URL. More projects will be added as they are published. The page title stays **EYVER GOMEZ** everywhere; only the URL changes.
+
+| Section | Route |
+| :-- | :-- |
+| Monad | [`/p/monad`](https://eyverop.github.io/p/monad/) |
+| Profile | [`/about`](https://eyverop.github.io/about) |
+| Archive | [`/certificates`](https://eyverop.github.io/certificates) |
+| Contact | [`/contact`](https://eyverop.github.io/contact) |
+
+## Work
+
+**[Monad](https://monad.lat).** An installable web app for strength coaches and their athletes: programming, competitions, nutrition and billing on the coach side, set and meal logging on the athlete side, offline.
+
+<p align="center">
+  <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
+</p>
+
+## Design
+
+Inter Medium at one size, black on white, a grey for secondary text and one blue accent, `#1F1FFF`, for links and the open entry. Two equal columns with a 12 px gutter, like a folded sheet. No cards, shadows or icons; motion only to open and close an entry.
+
+<p align="center">
+  <img src="./assets/screenshots/contact.png" alt="Contact section open in the index" width="900">
+</p>
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Page | HTML, CSS and JavaScript in one `index.html`, no build |
+| Routes | a copy of `index.html` in each route folder, plus `404.html` |
+| Contact | Formspree form with inline status |
+| Hosting | GitHub Pages from `main` |
+
+## Run it locally
+
+On Windows, double-click **`start.bat`**: it serves the folder at `http://127.0.0.1:5500/` and opens the browser, using Python if installed and Node.js otherwise.
+
+```sh
+git clone https://github.com/eyverop/eyverop.github.io.git
+cd eyverop.github.io
+python -m http.server 5500
+```
+
+After editing `index.html`, copy it to every route folder so each clean URL serves the same page.
+
+## Deployment
+
+GitHub Pages publishes `main`; every push updates [eyverop.github.io](https://eyverop.github.io/).
+
+## Credits
+
+Made by **eyverop** ([@eyverop](https://github.com/eyverop)). The Monad films use sample data.
+
+## Brand
+
+<p align="center">
+  <img src="./marca/imagenes/marca-en.png" alt="Brand guidelines: cover and colour" width="900">
+</p>
+
+<p align="center">
+  <a href="./marca/manual/manual-en.pdf"><b>Brand guidelines (PDF)</b></a> · <a href="./marca/logo">Wordmark and portrait</a> · <a href="./marca/tokens.css">Tokens</a>
+</p>

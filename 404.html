@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EYVER GOMEZ</title>
+<script>
+// Any unknown path opens the portfolio, which reads the route from the URL.
+fetch('/index.html').then(r => r.text()).then(h => { document.open(); document.write(h); document.close(); });
+</script></head></html>
