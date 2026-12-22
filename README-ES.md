@@ -5,7 +5,7 @@
 <p align="center">
   <b>Portafolio personal de Eyver Gomez, ingeniero de software centrado en el diseño.</b><br>
   <i>Un índice en dos columnas: a la izquierda el nombre y un retrato pixelado; a la derecha la presentación, el contacto y el proyecto actual. Una página estática en HTML, CSS y JavaScript.</i><br>
-  <sub><a href="https://eyverop.github.io/"><b>eyverop.github.io</b></a></sub>
+  <sub><a href="https://eyver.my/"><b>eyver.my</b></a></sub>
 </p>
 
 <p align="center">
@@ -28,10 +28,10 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 
 | Sección | Ruta |
 | :-- | :-- |
-| Monad | [`/p/monad`](https://eyverop.github.io/p/monad/) |
-| Perfil | [`/about`](https://eyverop.github.io/about) |
-| Archivo | [`/certificates`](https://eyverop.github.io/certificates) |
-| Contacto | [`/contact`](https://eyverop.github.io/contact) |
+| Monad | [`/p/monad`](https://eyver.my/p/monad/) |
+| Perfil | [`/about`](https://eyver.my/about) |
+| Archivo | [`/certificates`](https://eyver.my/certificates) |
+| Contacto | [`/contact`](https://eyver.my/contact) |
 
 ## Trabajos
 
@@ -72,7 +72,7 @@ Tras editar `index.html`, cópialo a cada carpeta de ruta para que cada URL limp
 
 ## Publicación
 
-GitHub Pages publica `main`; cada push actualiza [eyverop.github.io](https://eyverop.github.io/).
+GitHub Pages publica `main`; cada push actualiza [eyver.my](https://eyver.my/).
 
 ## Créditos
 
