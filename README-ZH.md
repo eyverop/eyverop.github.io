@@ -24,11 +24,12 @@
 
 ## 简介
 
-网站是一个静态页面，无需构建，也不用框架。索引列出我正在开发的项目；它在自己那一行下方展开，并有独立的简洁网址。更多项目发布后会陆续加入。页面标题始终是 **EYVER GOMEZ**，只有网址会变化。
+网站是一个静态页面，无需构建，也不用框架。索引列出已发布的项目；每个项目在自己那一行下方展开，并有独立的简洁网址。更多项目发布后会陆续加入。页面标题始终是 **EYVER GOMEZ**，只有网址会变化。
 
 | 部分 | 路由 |
 | :-- | :-- |
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
+| Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -36,6 +37,8 @@
 ## 作品
 
 **[Monad](https://monad.lat)。** 面向力量教练及其运动员的可安装网页应用：教练端负责训练计划、比赛、营养和收费，运动员端可离线记录训练组和饮食。
+
+**[Talktype](https://eyver.top/talktype/)。** 用 Rust 编写的 Windows 本地语音输入：按下按键、说话，文字就出现在光标处，无需账号或服务器。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">

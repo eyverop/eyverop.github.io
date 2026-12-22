@@ -24,11 +24,12 @@
 
 ## Qué es
 
-El sitio es una sola página estática, sin compilación ni framework. El índice muestra el proyecto en el que trabajo; se abre debajo de su línea, con su propia URL limpia. Sumaré más proyectos a medida que los publique. El título de la página es siempre **EYVER GOMEZ**; solo cambia la URL.
+El sitio es una sola página estática, sin compilación ni framework. El índice muestra los proyectos publicados; cada uno se abre debajo de su línea, con su propia URL limpia. Sumaré más proyectos a medida que los publique. El título de la página es siempre **EYVER GOMEZ**; solo cambia la URL.
 
 | Sección | Ruta |
 | :-- | :-- |
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
+| Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -36,6 +37,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 ## Trabajos
 
 **[Monad](https://monad.lat).** App web instalable para entrenadores de fuerza y sus atletas: programación, competencias, nutrición y cobros para el entrenador; registro de series y comidas para el atleta, sin conexión.
+
+**[Talktype](https://eyver.top/talktype/).** Dictado por voz local para Windows, en Rust: pulsas una tecla, hablas y el texto aparece donde esté el cursor, sin cuenta ni servidor.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

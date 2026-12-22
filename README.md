@@ -24,11 +24,12 @@
 
 ## What it is
 
-The site is one static page with no build step and no framework. The index lists the project I am working on; it opens below its own line, with its own clean URL. More projects will be added as they are published. The page title stays **EYVER GOMEZ** everywhere; only the URL changes.
+The site is one static page with no build step and no framework. The index lists the published projects; each one opens below its own line, with its own clean URL. More projects will be added as they are published. The page title stays **EYVER GOMEZ** everywhere; only the URL changes.
 
 | Section | Route |
 | :-- | :-- |
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
+| Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -36,6 +37,8 @@ The site is one static page with no build step and no framework. The index lists
 ## Work
 
 **[Monad](https://monad.lat).** An installable web app for strength coaches and their athletes: programming, competitions, nutrition and billing on the coach side, set and meal logging on the athlete side, offline.
+
+**[Talktype](https://eyver.top/talktype/).** Local voice dictation for Windows, in Rust: press a key, speak, and the text lands wherever the cursor is, with no account or server.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
