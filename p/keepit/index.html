@@ -283,6 +283,32 @@
       </div></div></div>
     </article>
 
+    <article class="item" id="voice-studio" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-voice-studio">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 05:</span><span>Voice Studio</span></span>
+        <span class="tag"><span class="es">(App web, estudio de voz)</span><span class="en">(Web app, voice studio)</span></span>
+      </button>
+      <div class="panel" inert id="p-voice-studio"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video data-sonido src="assets/work/voice-studio/video.mp4?v=220" poster="assets/work/voice-studio/video.webp?v=220" muted loop playsinline preload="none" aria-label="Voice Studio: product film, from the script to a corrected take"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Un estudio de voz que funciona como un chat.</strong> Se escribe el guion, se elige una voz y se escucha; si una palabra cambia, se corrige el texto y se regenera la toma.</p>
+          <p class="es">Trabaja con las voces de ElevenLabs mediante la clave de cada persona, o con una voz clonada en el propio equipo a partir de 15 a 25 segundos de muestra. En ese caso la síntesis corre en el navegador, gratis y sin enviar el guion a ningún servidor.</p>
+          <p class="es">Admite guiones de hasta 100.000 caracteres y archivos SRT o VTT para doblar un video línea por línea. Cada toma se queda en la conversación con su reproductor, la descarga en WAV y los subtítulos.</p>
+          <p class="es">La interfaz está en español e inglés, para celular y escritorio. La marca, la web y el video son propios.</p>
+          <p class="en"><strong>A voice studio that works like a chat.</strong> Write the script, pick a voice and listen; when a word changes, edit the text and regenerate the take.</p>
+          <p class="en">It works with ElevenLabs voices through each person's own key, or with a voice cloned on the computer from a 15 to 25 second sample. In that case the speech is generated in the browser, free and without sending the script to any server.</p>
+          <p class="en">It takes scripts of up to 100,000 characters and SRT or VTT files to dub a video line by line. Every take stays in the conversation with its player, WAV download and subtitles.</p>
+          <p class="en">The interface comes in Spanish and English, for phone and desktop. The brand, the website and the video are made in house.</p>
+          <div class="chips"><span>JavaScript</span><span>ONNX</span><span>WebAssembly</span><span>ElevenLabs API</span><span>Firebase</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://voicestudioes.web.app/" target="_blank" rel="noopener"><span class="es">Abrir Voice Studio ↗</span><span class="en">Open Voice Studio ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
     <!-- PROFILE 01 -->
     <article class="item" id="about" data-group="profile">
       <button class="row" type="button" aria-expanded="false" aria-controls="p-about">
@@ -555,7 +581,7 @@
     const it = document.getElementById(id);
     if (it && it.classList.contains('item') && !it.classList.contains('open')) toggle(it, { scroll: true, sound });
   };
-  document.querySelectorAll('a[href^="/"]').forEach(a => a.addEventListener('click', (e) => {
+  document.querySelectorAll('a[href^="/"]:not([target])').forEach(a => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href').slice(1);
     e.preventDefault();
     if (id) return openById(id, true);

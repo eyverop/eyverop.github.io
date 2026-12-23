@@ -32,6 +32,7 @@ The site is one static page with no build step and no framework. The index lists
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
 | Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
+| Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -45,6 +46,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Checkout](https://eyver.top/checkout/).** The till for a neighbourhood shop, on a phone: scan, charge, hand over the receipt and close the day, even offline.
 
 **[Keepit](https://eyver.top/keepit/).** A Chrome extension that saves the video, the photo or the whole page you have open, in the original files and ordered by views, likes or date.
+
+**[Voice Studio](https://voicestudioes.web.app/).** A voice studio that works like a chat: write the script, pick an ElevenLabs voice or one cloned in the browser, and keep every take with its subtitles.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">

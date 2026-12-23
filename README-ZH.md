@@ -32,6 +32,7 @@
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
 | Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
+| Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -45,6 +46,8 @@
 **[Checkout](https://eyver.top/checkout/)。** 社区小店的手机收银台：扫码、收款、出小票、日结，断网也能用。
 
 **[Keepit](https://eyver.top/keepit/)。** Chrome 扩展：保存你打开的视频、照片或整个页面的原始文件，并可按播放量、点赞或日期排序。
+
+**[Voice Studio](https://voicestudioes.web.app/)。** 像聊天一样使用的语音工作室：写好脚本，选择 ElevenLabs 声音或在浏览器中克隆的声音，每次生成的音频都连同字幕一起保存。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
