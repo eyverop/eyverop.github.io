@@ -25,10 +25,10 @@
 @font-face{font-family:Gabarito;src:url(assets/gabarito-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Hanken;src:url(assets/hanken-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Hanken;src:url(assets/hanken-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light dark;--rojo:#bf2508;--vino:#4a0f2a;--tinta:#251815;--gris:#60514e;--fondo:#fff;--bloque:#f5f2f2;--linea:#e9e5e4;--acento:#bf2508}
+:root{--sale:cubic-bezier(.23,1,.32,1);color-scheme:light dark;--rojo:#bf2508;--vino:#4a0f2a;--tinta:#251815;--gris:#60514e;--fondo:#fff;--bloque:#f5f2f2;--linea:#e9e5e4;--acento:#bf2508}
 @media(prefers-color-scheme:dark){:root{--tinta:#f5f2f2;--gris:#aa9f9c;--fondo:#170c0a;--bloque:#251815;--linea:#4c3d3a;--acento:#f9674d}}
 *{box-sizing:border-box;margin:0}
-html{scroll-padding-top:100px}
+html{scroll-padding-top:100px;scrollbar-gutter:stable}
 html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 body{font:400 18px/1.55 Hanken,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,dt{font-family:Gabarito,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
@@ -60,9 +60,10 @@ nav .lleno:hover{background:var(--vino)}
 @media(prefers-color-scheme:dark){.claro{display:none!important}.oscuro{display:block!important}}
 
 .botones{display:flex;flex-wrap:wrap;gap:12px}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;font-weight:700;text-decoration:none;color:var(--tinta);background:var(--bloque);transition:background-color .15s,transform .15s}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;font-weight:700;text-decoration:none;color:var(--tinta);background:var(--bloque);transition:background-color .15s,transform .2s var(--sale)}
 .boton:hover{background:var(--linea)}
-.boton:active{transform:scale(.97)}
+@media(hover:hover){.boton:hover{transform:translateY(-3px)}}
+.boton:active{transform:translateY(1px) scale(.97)}
 .boton.lleno{background:var(--rojo);color:#fff}
 .boton.lleno:hover{background:var(--vino)}
 
@@ -123,15 +124,84 @@ dd{color:var(--gris);max-width:60ch}
 .apoyo .boton:not(.lleno){background:var(--fondo)}
 footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
 
+/* Movimiento: se dicta (provisional), se suelta la tecla y el texto cae escrito. */
+h1 i{display:inline-block;font-style:normal;animation:dicta .9s var(--sale) backwards;animation-delay:calc(var(--k)*110ms)}
+@keyframes dicta{0%{opacity:0;transform:translateY(.3em)}30%,65%{opacity:.45;transform:none}}
+.demo{position:relative;animation:sube .8s var(--sale) .15s backwards}
+@keyframes sube{from{opacity:0;transform:translateY(48px)}}
+.teclas{position:absolute;right:clamp(20px,4vw,56px);top:clamp(20px,3vw,36px);display:flex;gap:6px}
+.teclas kbd{box-shadow:0 3px 0 var(--linea);transition:transform .12s,box-shadow .12s,background-color .12s,color .12s}
+.pulsa .teclas kbd{transform:translateY(3px);box-shadow:0 0 0 var(--linea);background:var(--rojo);border-color:var(--rojo);color:#fff}
+#texto.cae{animation:escribe .3s linear backwards}
+@keyframes escribe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px)}}
+.cifra b{position:relative}
+.cifra b::after{content:"";position:absolute;left:0;right:0;bottom:-.2em;height:8px;border-radius:4px;background:#f9674d;transform-origin:0 50%}
+.cifra.antes b,.cifra.antes h2,.antes .caso-texto,.antes>img,.pasos.antes li>*,.pasos.antes li::before,dl.antes div,.cine.antes,.apoyo.antes .ancho>*{opacity:0}
+.cifra.antes b::after,.pasos.antes li::after{transform:scaleX(0)}
+.cifra.ve b{animation:escribe .3s linear .35s backwards}
+.cifra.ve b::after{animation:traza .3s linear .35s backwards}
+.cifra.ve h2{animation:sube .6s var(--sale) .65s backwards}
+@keyframes traza{from{transform:scaleX(0)}}
+.cine.ve{animation:acerca .8s var(--sale) backwards}
+@keyframes acerca{from{opacity:0;transform:scale(.92)}}
+.caso.ve .caso-texto{animation:sube .7s var(--sale) backwards}
+.caso.ve>img{animation:escribe .9s var(--sale) .15s backwards}
+#funciones .caso:nth-child(2).ve>img{animation:acerca .9s var(--sale) .15s backwards}
+#funciones .caso:nth-child(3).ve>img{animation:baja .9s var(--sale) .15s backwards}
+@keyframes baja{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.caso.ve kbd{animation:teclea .5s var(--sale) .6s}
+.caso.ve kbd+kbd{animation-delay:.75s}
+@keyframes teclea{40%{transform:translateY(4px);background:var(--rojo);color:#fff}}
+kbd{display:inline-block}
+.pasos li{position:relative;border-top-color:transparent}
+.pasos li::after{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--linea);transform-origin:0 50%}
+.pasos.ve li::after{animation:traza .6s var(--sale) backwards;animation-delay:var(--d)}
+.pasos.ve li>*,.pasos.ve li::before{animation:sube .6s var(--sale) backwards;animation-delay:calc(var(--d) + .2s)}
+.pasos li:nth-child(2){--d:.25s}.pasos li:nth-child(3){--d:.5s}.pasos li:first-child{--d:0s}
+dl.ve div{animation:entra .6s var(--sale) backwards}
+dl.ve div:nth-child(2){animation-delay:.08s}dl.ve div:nth-child(3){animation-delay:.16s}dl.ve div:nth-child(4){animation-delay:.24s}
+@keyframes entra{from{opacity:0;transform:translateX(32px)}}
+.apoyo.ve .ancho>*{animation:sube .6s var(--sale) backwards}
+.apoyo.ve .ancho>:nth-child(2){animation-delay:.1s}.apoyo.ve .ancho>:nth-child(3){animation-delay:.2s}
+
+/* Créditos: la ventana nace del enlace (--dx, --dy) y vuelve a él. */
+footer a{display:inline-block;padding-block:4px}
+html:has(#creditos[open]){overflow:hidden}
+#creditos{margin:auto;width:min(640px,100% - 32px);max-width:none;max-height:min(84dvh,760px);padding:0;border:0;border-radius:28px;flex-direction:column;overflow:hidden;background:var(--fondo);color:var(--tinta);box-shadow:0 30px 80px rgb(20 6 3/.4),0 0 0 1px var(--linea);
+  opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.2);transition:transform .24s cubic-bezier(.4,0,1,1),opacity .2s ease-in,overlay .24s allow-discrete,display .24s allow-discrete}
+#creditos[open]{display:flex;opacity:1;transform:none;transition:transform .5s var(--sale),opacity .25s,overlay .5s allow-discrete,display .5s allow-discrete}
+#creditos::backdrop{background:rgb(23 12 10/.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .24s,overlay .24s allow-discrete,display .24s allow-discrete}
+#creditos[open]::backdrop{opacity:1;transition-duration:.4s}
+@starting-style{#creditos[open]{opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.2)}#creditos[open]::backdrop{opacity:0}}
+.cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 16px 12px 28px;border-bottom:1px solid var(--linea)}
+#creditos h2{font-size:30px}
+.cabeza button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--bloque);color:var(--tinta);font:700 15px/1 Hanken,sans-serif;cursor:pointer}
+.cabeza button:hover{background:var(--linea)}
+.cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:8px 28px 28px;font-size:15px;min-height:0}
+.cuerpo h3{font-size:18px;margin:20px 0 8px}
+.cuerpo ul{list-style:none;padding:0}
+.cuerpo li{padding-block:8px;border-top:1px solid var(--linea)}
+.cuerpo p{margin-top:12px}
+#creditos[open] .cuerpo>*{animation:sube .5s var(--sale) backwards}
+#creditos[open] .cuerpo>:nth-child(2){animation-delay:.07s}
+#creditos[open] .cuerpo>:nth-child(3){animation-delay:.14s}
+#creditos[open] .cuerpo>:nth-child(4){animation-delay:.21s}
+
+@media(max-width:600px){
+  #creditos{margin:auto 0 0;width:100%;max-height:88dvh;border-radius:28px 28px 0 0;opacity:1;transform:translateY(100%)}
+  @starting-style{#creditos[open]{opacity:1;transform:translateY(100%)}}
+}
 @media(max-width:820px){
   .caso,.caso:nth-child(even),.dos,.cifra .ancho{grid-template-columns:1fr}
   .caso:nth-child(even)>div{order:0}
   nav{padding-left:16px}nav .seccion{display:none}nav img{margin-right:4px}
   .boton{width:100%}
   .alas{width:88vw;right:-26vw}
+  .cifra b{justify-self:start}
 }
-@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
+<noscript><style>#creditos:target{display:flex;opacity:1;transform:none;position:fixed;inset:0;z-index:20}.cabeza button{display:none}</style></noscript>
 </head>
 <body>
 <nav data-refract="18" aria-label="Talktype">
@@ -155,6 +225,7 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
     </div>
     <small><span lang="es">Gratis y sin cuenta. Versión 1.3.1 para Windows 10 y 11 de 64 bits.</span><span lang="en">Free, no account. Version 1.3.1 for 64-bit Windows 10 and 11.</span></small>
     <div class="demo" aria-hidden="true">
+      <div class="teclas"><kbd>Ctrl</kbd><kbd><span lang="es">Espacio</span><span lang="en">Space</span></kbd></div>
       <div><small><span lang="es">Mensaje</span><span lang="en">Message</span></small><p id="texto"></p></div>
       <div id="tarjeta"><p id="oido"></p><div class="pie"><i></i><span></span></div></div>
     </div>
@@ -178,7 +249,7 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
 
 <div class="ancho casos" id="funciones" tabindex="-1" style="outline:none">
   <article class="caso">
-    <div>
+    <div class="caso-texto">
       <h2><span lang="es">Una tecla en cualquier programa</span><span lang="en">One key, in any program</span></h2>
       <p class="gris"><span lang="es"><kbd>Ctrl</kbd> + <kbd>Espacio</kbd> empieza y termina el dictado. Puedes mantenerlo pulsado mientras hablas o tocarlo una vez y seguir con las manos libres. El atajo, el micrófono y los sonidos se cambian en un momento.</span><span lang="en"><kbd>Ctrl</kbd> + <kbd>Space</kbd> starts and stops dictation. Hold it while you speak, or tap it once and go hands-free. The shortcut, microphone and sounds are easy to change.</span></p>
     </div>
@@ -186,7 +257,7 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
     <img lang="en" src="assets/general-en.webp" width="1440" height="1200" loading="lazy" alt="Talktype general settings: shortcuts, language and microphone">
   </article>
   <article class="caso">
-    <div>
+    <div class="caso-texto">
       <h2><span lang="es">El modelo que te convenga</span><span lang="en">The model that suits you</span></h2>
       <p class="gris"><span lang="es">Talktype te recomienda uno según los idiomas que hablas y tu equipo, y te dice cuánto ocupa y cómo de rápido va antes de bajarlo. Cuando está en tu disco, no hace falta internet.</span><span lang="en">Talktype recommends one for the languages you speak and the computer you have, and shows its size and speed before you download it. Once it is on your disk, you don’t need the internet.</span></p>
     </div>
@@ -194,7 +265,7 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
     <img lang="en" src="assets/modelos-en.webp" width="1440" height="1200" loading="lazy" alt="Talktype models page in English">
   </article>
   <article class="caso">
-    <div>
+    <div class="caso-texto">
       <h2><span lang="es">Todo lo que dictaste, a mano</span><span lang="en">Everything you dictated, at hand</span></h2>
       <p class="gris"><span lang="es">El historial guarda el texto y el audio para copiarlo, escucharlo o transcribirlo otra vez con otro modelo. También puedes soltar un archivo de audio en la ventana. Tú decides cuánto tiempo se conserva.</span><span lang="en">History keeps the text and the audio so you can copy it, play it or transcribe it again with another model. You can also drop an audio file on the window. You choose how long it is kept.</span></p>
     </div>
@@ -235,9 +306,49 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
 </main>
 
 <footer class="ancho">
-  <p><span lang="es">Hecho por <a href="/">eyverop</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverop</a>. MIT licence.</span></p>
-  <p><span lang="es">Incluye componentes de código abierto; sus <a href="LICENCIAS-TERCEROS.txt">avisos de licencia</a> van con la app.</span><span lang="en">Includes open-source components; their <a href="LICENCIAS-TERCEROS.txt">licence notices</a> ship with the app.</span></p>
+  <p><span lang="es">Hecho por <a href="/">eyverop</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverop</a>. MIT licence.</span> · <a href="#creditos" id="abre-creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
 </footer>
+
+<dialog id="creditos" aria-labelledby="creditos-titulo">
+  <div class="cabeza">
+    <h2 id="creditos-titulo"><span lang="es">Créditos</span><span lang="en">Credits</span></h2>
+    <button type="button" autofocus><span lang="es">Cerrar</span><span lang="en">Close</span></button>
+  </div>
+  <div class="cuerpo">
+    <p><span lang="es">Incluye componentes de código abierto; sus avisos de licencia van con la app.</span><span lang="en">Includes open-source components; their licence notices ship with the app.</span></p>
+    <div>
+      <h3><span lang="es">Base y transcripción</span><span lang="en">Base and transcription</span></h3>
+      <ul>
+        <li><strong><a href="https://github.com/eyverop/talktype/blob/main/licencias/codigo-base-MIT.txt"><span lang="es">Código base</span><span lang="en">Code base</span></a></strong> · MIT · Copyright (c) 2025 CJ Pais</li>
+        <li><strong><a href="https://github.com/eyverop/talktype/blob/main/licencias/ggml-MIT.txt">ggml</a></strong> · MIT · Copyright (c) 2023-2026 The ggml authors</li>
+        <li><strong>transcribe-cpp</strong> · MIT</li>
+        <li><strong><a href="https://github.com/eyverop/talktype/blob/main/licencias/silero-vad-MIT.txt">Silero VAD</a></strong> · MIT · Copyright (c) 2020-present Silero Team</li>
+        <li><strong>earshot</strong> · MIT / Apache-2.0</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span lang="es">La app</span><span lang="en">The app</span></h3>
+      <ul>
+        <li><strong>egui, eframe</strong> · MIT / Apache-2.0</li>
+        <li><strong>winit, cpal</strong> · Apache-2.0</li>
+        <li><strong>rubato</strong> · MIT / Apache-2.0</li>
+        <li><strong>Symphonia</strong> · MPL-2.0</li>
+        <li><strong>Opus (opusic-sys)</strong> · BSD-3-Clause</li>
+        <li><strong>rusqlite, enigo</strong> · MIT</li>
+        <li><strong>ferrous-opencc</strong> · Apache-2.0</li>
+      </ul>
+    </div>
+    <div>
+      <h3><span lang="es">Letras y barra de vidrio</span><span lang="en">Fonts and glass bar</span></h3>
+      <ul>
+        <li><strong><a href="assets/OFL-gabarito.txt">Gabarito</a></strong> · SIL OFL 1.1 · Copyright 2023 The Gabarito Project Authors</li>
+        <li><strong><a href="assets/OFL-hankengrotesk.txt">Hanken Grotesk</a></strong> · SIL OFL 1.1 · Copyright 2021 The Hanken Grotesk Project Authors</li>
+        <li><strong><a href="https://github.com/eyverop/talktype/blob/main/licencias/liquid-glass-MIT.txt">Liquid Glass</a></strong> · MIT · Copyright (c) 2026 tombanaszek1-sketch</li>
+      </ul>
+    </div>
+    <p><a href="https://github.com/eyverop/talktype/blob/main/LICENCIAS-TERCEROS.txt"><span lang="es">Todos los avisos de licencia</span><span lang="en">All licence notices</span></a></p>
+  </div>
+</dialog>
 
 <script>
 const $ = (s) => document.querySelector(s), raiz = document.documentElement
@@ -259,14 +370,14 @@ let n = 0, i = 0, espera = 0
 const paso = () => {
   const palabras = FRASES[raiz.lang][(n + 3) % 3].split(' ')
   if (espera-- > 0) return
-  if (i === 0) { $('#texto').textContent = ''; $('#oido').textContent = ''; $('#tarjeta').classList.add('abierta') }
+  if (i === 0) { $('#texto').textContent = ''; $('#oido').textContent = ''; $('#tarjeta').classList.add('abierta'); $('.demo').classList.add('pulsa'); $('#texto').classList.remove('cae') }
   if (i < palabras.length) {
     i++
     const firme = Math.max(0, i - 2), b = document.createElement('b')
     b.textContent = palabras.slice(0, firme).join(' ') + ' '
     $('#oido').replaceChildren(b, palabras.slice(firme, i).join(' '))
     if (i === palabras.length) espera = 1
-  } else { $('#texto').textContent = palabras.join(' '); $('#tarjeta').classList.remove('abierta'); i = 0; n++; espera = 11 }
+  } else { $('#texto').textContent = palabras.join(' '); $('#texto').classList.add('cae'); $('#tarjeta').classList.remove('abierta'); $('.demo').classList.remove('pulsa'); i = 0; n++; espera = 11 }
 }
 if (quieto) $('#texto').textContent = FRASES[raiz.lang][0]
 else {
@@ -278,6 +389,42 @@ else {
     requestAnimationFrame(onda)
   }
   requestAnimationFrame(onda)
+}
+
+// El titular entra palabra a palabra, como un dictado.
+for (const s of document.querySelectorAll('h1 span')) {
+  s.innerHTML = s.textContent.split(' ').map((p, k) => `<i style="--k:${k}">${p}</i>`).join(' ')
+}
+// Solo se esconde lo que el observador confirma que está fuera de la vista: si falla, todo se ve.
+if (!quieto && 'IntersectionObserver' in window) {
+  const mira = new IntersectionObserver((es) => {
+    for (const { target: e, isIntersecting } of es) {
+      if (!isIntersecting) e.classList.add('antes')
+      else { e.classList.replace('antes', 've'); mira.unobserve(e) }
+    }
+  }, { rootMargin: '0px 0px -15% 0px' })
+  for (const e of document.querySelectorAll('.cifra,.cine,.caso,.pasos,dl,.apoyo')) mira.observe(e)
+}
+
+const creditos = $('#creditos'), enlace = $('#abre-creditos')
+const abre = () => {
+  if (location.hash !== '#creditos') return creditos.open && creditos.close()
+  if (creditos.open) return
+  const r = enlace.getBoundingClientRect(), dentro = r.top < innerHeight && r.bottom > 0
+  creditos.style.setProperty('--dx', dentro ? r.x + r.width / 2 - innerWidth / 2 + 'px' : '0px')
+  creditos.style.setProperty('--dy', dentro ? r.y + r.height / 2 - innerHeight / 2 + 'px' : '24px')
+  creditos.showModal()
+}
+enlace.onclick = (e) => { e.preventDefault(); history.replaceState(null, '', '#creditos'); abre() }
+addEventListener('hashchange', abre); abre()
+creditos.querySelector('button').onclick = () => creditos.close()
+// Fuera: el clic que empieza y acaba en el fondo.
+let fuera = false
+creditos.onpointerdown = (e) => { fuera = e.target === creditos }
+creditos.onclick = (e) => { if (fuera && e.target === creditos) creditos.close() }
+creditos.onclose = () => {
+  if (location.hash === '#creditos') history.replaceState(null, '', location.pathname + location.search)
+  enlace.focus({ preventScroll: true })
 }
 </script>
 <script src="assets/vidrio.js"></script>
