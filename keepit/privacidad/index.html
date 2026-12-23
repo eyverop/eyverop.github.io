@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>keepit · Privacidad</title>
+  <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Host Grotesk"; src: url(../assets/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+    :root { --tinta: #14110f; --papel: #f7f5f2; --gris: #5f5954; --linea: #dcd8d3; --enlace: #b5320b; }
+    @media (prefers-color-scheme: dark) { :root { --tinta: #f7f1ea; --papel: #14110f; --gris: #b3aca4; --linea: #37322e; --enlace: #ff8a66; } }
+    * { box-sizing: border-box; margin: 0; }
+    body { max-width: 720px; margin: 0 auto; padding: clamp(24px, 6vw, 72px) 20px 96px; color: var(--tinta); background: var(--papel); font: 400 18px/1.55 "Host Grotesk", system-ui, sans-serif; }
+    h1 { margin: 0 0 12px; font-size: clamp(40px, 9vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -.045em; }
+    h2 { margin: 40px 0 8px; padding-top: 20px; border-top: 1px solid var(--linea); font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+    p + p { margin-top: 10px; } .fecha { color: var(--gris); } a { color: var(--enlace); }
+    a:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; }
+    html[lang="es"] [lang="en"], html[lang="en"] [lang="es"] { display: none; }
+  </style>
+</head>
+<body>
+  <p><a href="../">keepit</a></p>
+  <main lang="es">
+    <h1>Privacidad</h1>
+    <p class="fecha">En vigor desde el 23 de diciembre de 2026.</p>
+    <p>keepit no tiene servidor, cuentas, anuncios ni analítica. El autor no recibe ningún dato tuyo.</p>
+    <h2>Qué lee</h2>
+    <p>El contenido de las páginas que visitas: imágenes, vídeos, sus direcciones, y las cifras y fechas públicas de cada publicación. Lo usa solo para enseñártelo en el panel, ordenarlo y guardarlo cuando lo pides.</p>
+    <p>También mira las direcciones de los archivos que carga la pestaña, para encontrar vídeos en streaming y, si pides un sitio entero, sus archivos. Solo observa: no cambia ni bloquea nada.</p>
+    <h2>Qué guarda, y dónde</h2>
+    <p>En tu navegador: tus ajustes, los archivos y notas que metes en Guardados, los perfiles que sigues y la marca de lo que ya bajaste. En tu carpeta de Descargas: lo que descargas. Nada de eso se sincroniza ni se envía.</p>
+    <h2>Con quién se comunica</h2>
+    <p>Con los sitios de donde vienen los archivos que pides, usando la sesión que ya tengas abierta en ellos, igual que haría la propia página. Si instalas el motor de vídeo, que es un programa aparte y opcional, la extensión le pasa el enlace del vídeo dentro de tu equipo.</p>
+    <h2>Qué no hace</h2>
+    <p>No vende ni cede datos, no los usa para publicidad ni para valorar tu solvencia, y nadie los lee. El uso que hace keepit de la información cumple la política de datos de usuario de Chrome Web Store, incluidos los requisitos de uso limitado.</p>
+    <h2>Cómo borrarlo</h2>
+    <p>Quita elementos desde Guardados, o desinstala la extensión: se borra todo lo que guardaba en el navegador. Tus descargas se quedan en tu equipo.</p>
+    <h2>Contacto</h2>
+    <p><a href="mailto:eyverop@gmail.com?subject=Privacidad%20de%20keepit">eyverop@gmail.com</a></p>
+  </main>
+  <main lang="en">
+    <h1>Privacy</h1>
+    <p class="fecha">In effect since December 23, 2026.</p>
+    <p>keepit has no server, accounts, ads or analytics. The author receives none of your data.</p>
+    <h2>What it reads</h2>
+    <p>The content of the pages you visit: images, videos, their addresses, and the public figures and dates of each post. It uses them only to show them in the panel, sort them and save them when you ask.</p>
+    <p>It also looks at the addresses of the files the tab loads, to find streaming videos and, if you ask for a whole site, its files. It only observes: it changes and blocks nothing.</p>
+    <h2>What it stores, and where</h2>
+    <p>In your browser: your settings, the files and notes you keep in Guardados, the profiles you follow and a mark on what you already downloaded. In your Downloads folder: what you download. None of it is synced or sent.</p>
+    <h2>Who it talks to</h2>
+    <p>The sites that hold the files you ask for, using the session you already have open there, as the page itself would. If you install the video engine, a separate and optional program, the extension passes it the video link inside your own computer.</p>
+    <h2>What it does not do</h2>
+    <p>It does not sell or share data, use it for advertising or to assess creditworthiness, and nobody reads it. keepit's use of information complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+    <h2>How to delete it</h2>
+    <p>Remove items from Guardados, or uninstall the extension: everything it kept in the browser is erased. Your downloads stay on your computer.</p>
+    <h2>Contact</h2>
+    <p><a href="mailto:eyverop@gmail.com?subject=keepit%20privacy">eyverop@gmail.com</a></p>
+  </main>
+  <script>if (new URLSearchParams(location.search).get('lang') === 'en' || (!location.search && !navigator.language.startsWith('es'))) document.documentElement.lang = 'en'</script>
+</body>
+</html>
