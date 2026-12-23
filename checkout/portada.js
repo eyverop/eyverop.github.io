@@ -11,9 +11,8 @@ for (const el of document.querySelectorAll('.bloque h2, .carta, .bloque video, .
 // Quien ya tiene tienda en este equipo entra directo.
 if (localStorage.getItem('checkout-cuenta')) document.querySelectorAll('a[href="/checkout/entrar"].grande').forEach(a => a.innerHTML = '<span lang="es">Abrir mi tienda</span><span lang="en">Open my shop</span>');
 // El texto cambia por CSS; esto pone lo que CSS no alcanza.
-const raiz = document.documentElement, titulo = document.title;
+const raiz = document.documentElement;
 const ajusta = () => {
-  document.title = raiz.lang === 'en' ? 'Checkout, your shop’s till on your phone' : titulo;
   for (const i of document.querySelectorAll('img[data-en]')) { i.dataset.es ??= i.alt; i.alt = i.dataset[raiz.lang]; }
 };
 document.querySelector('#idioma').onclick = () => {
