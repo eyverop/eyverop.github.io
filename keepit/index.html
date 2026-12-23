@@ -83,10 +83,35 @@ nav .lleno:hover{background:var(--encima)}
 main{display:grid;gap:10px}
 .col{width:min(1120px,100% - 20px);margin-inline:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
 .tarjeta{grid-column:span 12;position:relative;border-radius:24px;background:var(--papel);padding:clamp(24px,3.4vw,44px);overflow:hidden}
-.abre{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
-.abre .tela{margin:calc(-1*clamp(24px,3.4vw,44px));margin-left:0;height:clamp(460px,52vw,620px)}
-.abre h2{font-size:clamp(38px,5vw,68px);line-height:.98;max-width:12ch}
-.abre p{margin-top:28px;font-size:20px;color:var(--gris);max-width:46ch}
+/* Relato: el panel se queda y la cámara va a la parte de la que habla cada paso. El punto marca lo leído, como en el panel. */
+.relato{padding:0;overflow:clip}
+.relato ol{list-style:none;padding:0;display:grid}
+.relato li{display:grid;align-content:start}
+.relato .dicho{display:grid;gap:18px;align-content:center;padding:clamp(24px,3.4vw,44px)}
+.relato h2{font-size:clamp(34px,4.3vw,60px);line-height:1;max-width:12ch;transition:color .4s}
+.relato p{font-size:19px;color:var(--gris);max-width:40ch}
+.relato .dicho::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--brasa)}
+.relato figure{position:relative;height:400px;background:center/cover;overflow:hidden}
+.relato img{position:absolute;left:50%;top:50%;width:min(370px,86%);max-width:none;border-radius:20px;box-shadow:0 30px 70px rgb(42 15 18/.34);transform-origin:0 0;transform:scale(var(--z,1)) translate(-50%,calc(var(--y)*-1))}
+@media(min-width:901px){.relato ol{grid-template-columns:1fr 1fr}.relato li{grid-template-rows:1fr auto}.relato .dicho{align-content:start}}
+@media(min-width:901px) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+  .relato{--alto:min(calc(100svh - 20px),800px);--paso:min(62svh,560px)}
+  .relato ol{grid-template-columns:1fr 1.05fr;grid-template-rows:repeat(4,var(--paso));padding-block:calc((var(--alto) - var(--paso))/2)}
+  .relato li{display:contents}
+  .relato .dicho{grid-column:1;align-content:center}
+  .relato .dicho::before{background:transparent;box-shadow:inset 0 0 0 2px var(--linea);transition:background-color .3s,box-shadow .3s,transform .5s var(--sale)}
+  .relato .leido .dicho::before{background:var(--brasa);box-shadow:none}
+  .relato .activo .dicho::before{transform:scale(1.25)}
+  .relato li:not(.activo) h2{color:var(--gris)}
+  .relato figure{grid-column:2;grid-row:1/-1;position:sticky;top:max(20px,calc((100svh - var(--alto))/2 + 10px));height:calc(var(--alto) - 20px);
+    margin:calc((var(--paso) - var(--alto))/2 + 10px) 10px calc((var(--paso) - var(--alto))/2 + 10px) 0;border-radius:18px;opacity:0;transition:opacity .5s}
+  .relato .activo figure{opacity:1}
+  .relato img{width:min(370px,calc((var(--alto) - 90px)*.525));transform:scale(var(--cz)) translate(-50%,calc(var(--cy)*-1));transition:transform .9s var(--sale)}
+  .relato{--cz:1;--cy:50%}
+  .relato:has(li:nth-child(2).activo){--cz:1.32;--cy:30%}
+  .relato:has(li:nth-child(3).activo){--cz:1.32;--cy:36%}
+  .relato:has(li:nth-child(4).activo){--cz:1.32;--cy:68%}
+}
 .media{grid-column:span 6;display:grid;grid-template-rows:auto 1fr;gap:28px;padding-bottom:0}
 .media .dicho{display:grid;gap:12px;align-content:start;min-height:clamp(0px,12vw,146px)}
 .media h2{font-size:clamp(30px,3.1vw,42px)}
@@ -141,16 +166,25 @@ main{display:grid;gap:10px}
 .breve::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--brasa);margin-bottom:44px}
 .breve p{color:var(--gris)}
 
-.dos{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,72px);align-items:start}
-.pasos,.dos dl{list-style:none;padding:0;display:grid}
-.pasos{counter-reset:p}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:4px 8px;padding-block:22px;border-top:1px solid var(--linea)}
-.pasos li:first-child,.dos dl div:first-child{border-top:0;padding-top:4px}
-.pasos li::before{content:counter(p);font-size:22px;line-height:1.15;font-weight:500;color:var(--enlace);grid-row:span 2}
-.pasos p{grid-column:2;color:var(--gris)}
-dl div{padding-block:22px;border-top:1px solid var(--linea);display:grid;gap:6px}
-dt{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:500}
-dd{color:var(--gris);max-width:60ch}
+/* Acordeones */
+.dudas{grid-column:span 6}
+.dudas h2{margin-bottom:22px}
+.dudas ol{list-style:none;padding:0;counter-reset:p}
+.dudas details{border-top:1px solid var(--linea)}
+.dudas li{counter-increment:p}
+.dudas summary{display:flex;align-items:center;gap:16px;min-height:64px;padding-block:10px;cursor:pointer;list-style:none}
+.dudas summary:focus-visible{outline-offset:0;border-radius:10px}
+.dudas summary::-webkit-details-marker{display:none}
+.dudas ol summary::before{content:counter(p);width:16px;font-size:20px;font-weight:500;color:var(--enlace)}
+.dudas h3{flex:1;font-size:20px}
+.dudas summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(currentColor 0 0) center/14px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 14px no-repeat,var(--hondo);transition:transform .35s var(--sale),background-color .15s}
+.dudas summary:hover::after{background-color:var(--linea)}
+.dudas [open]>summary::after{transform:rotate(45deg)}
+.dudas details p{padding:6px 52px 22px 0;color:var(--gris)}
+.dudas ol details p{padding-left:32px}
+:root{interpolate-size:allow-keywords}
+.dudas details::details-content{height:0;overflow:clip;transition:height .35s var(--sale),content-visibility .35s allow-discrete}
+.dudas [open]::details-content{height:auto}
 
 .cierre{background:linear-gradient(90deg,rgb(20 17 15/.34),rgb(20 17 15/.05)),var(--noche) url(assets/brasa-noche.webp) center/cover;color:var(--hueso);min-height:min(620px,80vh);display:grid;align-content:space-between;justify-items:start;gap:60px}
 .cierre h2{font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.05em;max-width:9ch}
@@ -164,9 +198,8 @@ footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:ce
 footer details p{padding-bottom:8px}
 
 @media(max-width:900px){
-  .media,.breve{grid-column:span 12}.media .dicho{min-height:0}
-  .original,.dos,.abre{grid-template-columns:1fr}
-  .abre .tela{margin:0 calc(-1*clamp(24px,3.4vw,44px)) calc(-1*clamp(24px,3.4vw,44px))}
+  .media,.breve,.dudas{grid-column:span 12}.media .dicho{min-height:0}
+  .original{grid-template-columns:1fr}
   #galeria{grid-template-columns:repeat(4,1fr)}
   .breve{min-height:0}.breve::before{margin-bottom:18px}
 }
@@ -181,7 +214,7 @@ footer details p{padding-bottom:8px}
   .boton{width:100%}
   .orden{margin-left:-8px;gap:0}.orden button{padding:0 8px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.dudas details::details-content{transition:none}}
 </style>
 </head>
 <body>
@@ -203,15 +236,30 @@ footer details p{padding-bottom:8px}
     <div class="botones">
       <a class="boton lleno" href="keepit.zip" data-descarga><span lang="es">Descargar keepit</span><span lang="en">Download keepit</span></a>
     </div>
-    <small><span lang="es">Gratis y sin cuenta. Versión 3.1.0 para Chrome y Edge.</span><span lang="en">Free, no account. Version 3.1.0 for Chrome and Edge.</span></small>
+    <small><span lang="es">Gratis y sin cuenta. Versión 3.2.0 para Chrome y Edge.</span><span lang="en">Free, no account. Version 3.2.0 for Chrome and Edge.</span></small>
   </div>
 </div>
 
 <div class="col">
-  <section class="tarjeta abre">
-    <div><h2><span lang="es">Baja hasta el final. keepit lo recuerda todo.</span><span lang="en">Scroll to the end. keepit remembers it all.</span></h2>
-    <p><span lang="es">Muchas webs borran lo que ya pasó por la pantalla. keepit lo va apuntando mientras bajas, o baja solo por ti, y te entrega el lote completo.</span><span lang="en">Many sites drop whatever has scrolled past. keepit keeps a list while you scroll, or scrolls for you, and hands you the complete batch.</span></p></div>
-    <div class="tela abajo" style="background-image:url(assets/brasa-brasa.webp)"><img src="assets/lote-listo.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit al terminar: un ZIP con diez fotos originales de Wikimedia Commons"></div>
+  <section class="tarjeta relato">
+    <ol>
+      <li class="activo leido">
+        <div class="dicho"><h2><span lang="es">Baja hasta el final. keepit lo recuerda todo.</span><span lang="en">Scroll to the end. keepit remembers it all.</span></h2><p><span lang="es">Muchas webs borran lo que ya pasó por la pantalla. keepit lo va apuntando mientras bajas, o baja solo por ti.</span><span lang="en">Many sites drop whatever has scrolled past. keepit keeps a list while you scroll, or scrolls for you.</span></p></div>
+        <figure style="background-image:url(assets/brasa-brasa.webp)"><img style="--z:1;--y:44%" src="assets/lote-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con 59 medios recordados de una página de Wikimedia Commons"></figure>
+      </li>
+      <li>
+        <div class="dicho"><h2><span lang="es">Solo el formato que buscas</span><span lang="en">Only the format you need</span></h2><p><span lang="es">JPG, PNG, WebP, SVG, GIF o MP4: uno o varios a la vez, según el archivo de verdad y no por lo que diga su nombre.</span><span lang="en">JPG, PNG, WebP, SVG, GIF or MP4: one or several at once, read from the actual file and not from its name.</span></p></div>
+        <figure style="background-image:url(assets/brasa-ciruela.webp)"><img style="--z:1;--y:24%" src="assets/lote-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con las 52 fotos JPG elegidas y los formatos SVG y PNG sin marcar"></figure>
+      </li>
+      <li>
+        <div class="dicho"><h2><span lang="es">Lo más visto, primero</span><span lang="en">Most viewed first</span></h2><p><span lang="es">Ordena un perfil o un canal por vistas, likes, comentarios o fecha, y quédate solo con los diez mejores.</span><span lang="en">Sort a profile or a channel by views, likes, comments or date, and keep just the top ten.</span></p></div>
+        <figure style="background-image:url(assets/brasa-cielo.webp)"><img style="--z:1;--y:24%" src="assets/orden-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con los vídeos del canal de Blender ordenados por vistas"></figure>
+      </li>
+      <li>
+        <div class="dicho"><h2><span lang="es">Y el lote, completo</span><span lang="en">Then the whole batch</span></h2><p><span lang="es">Las fotos llegan juntas en un ZIP, y los archivos salen numerados en el orden que elegiste.</span><span lang="en">Photos arrive together in a ZIP, and files come out numbered in the order you chose.</span></p></div>
+        <figure style="background-image:url(assets/brasa-clara.webp)"><img style="--z:1;--y:76%" src="assets/lote-listo.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit al terminar: un ZIP con diez fotos originales de Wikimedia Commons"></figure>
+      </li>
+    </ol>
   </section>
 
   <section class="tarjeta demo" id="probar" tabindex="-1" style="outline:none">
@@ -250,21 +298,6 @@ footer details p{padding-bottom:8px}
     </div>
   </section>
 
-  <section class="tarjeta media">
-    <div class="dicho">
-      <h2><span lang="es">Lo más visto, primero</span><span lang="en">Most viewed first</span></h2>
-      <p class="gris"><span lang="es">Ordena un perfil o un canal por vistas, likes, comentarios o fecha, y baja solo los diez mejores. Los archivos salen numerados en ese orden.</span><span lang="en">Sort a profile or a channel by views, likes, comments or date, and download just the top ten. Files come out numbered in that order.</span></p>
-    </div>
-    <div class="tela" style="background-image:url(assets/brasa-cielo.webp)"><img src="assets/orden-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con los vídeos del canal de Blender ordenados por vistas"></div>
-  </section>
-  <section class="tarjeta media">
-    <div class="dicho">
-      <h2><span lang="es">Solo el formato que buscas</span><span lang="en">Only the format you need</span></h2>
-      <p class="gris"><span lang="es">JPG, PNG, WebP, SVG, GIF o MP4: uno o varios a la vez, según el archivo de verdad y no por lo que diga su nombre.</span><span lang="en">JPG, PNG, WebP, SVG, GIF or MP4: one or several at once, read from the actual file and not from its name.</span></p>
-    </div>
-    <div class="tela" style="background-image:url(assets/brasa-ciruela.webp)"><img src="assets/lote-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con 52 fotos JPG de Islandia elegidas en Wikimedia Commons"></div>
-  </section>
-
   <section class="tarjeta cine" id="video">
     <video lang="es" data-sonido controls muted playsinline preload="none" poster="assets/keepit-es.webp" src="assets/keepit-es.mp4" aria-label="Vídeo de presentación de keepit, con música y sin voz"></video>
     <video lang="en" data-sonido controls muted playsinline preload="none" poster="assets/keepit-en.webp" src="assets/keepit-en.mp4" aria-label="keepit presentation video, music only"></video>
@@ -289,26 +322,25 @@ footer details p{padding-bottom:8px}
   <section class="tarjeta breve"><h3><span lang="es">Voz a texto</span><span lang="en">Speech to text</span></h3><p><span lang="es">Transcribe en tu equipo, o baja los subtítulos de YouTube en TXT o SRT.</span><span lang="en">Transcribe on your computer, or save YouTube captions as TXT or SRT.</span></p></section>
   <section class="tarjeta breve"><h3><span lang="es">Listas de enlaces</span><span lang="en">Lists of links</span></h3><p><span lang="es">Pega todos los que quieras: bajan seis vídeos a la vez, cada uno en hasta 16 trozos.</span><span lang="en">Paste as many as you want: six videos download at once, each in up to 16 parts.</span></p></section>
 
-  <section class="tarjeta dos" id="instalar" tabindex="-1" style="outline:none">
+  <section class="tarjeta dudas" id="instalar" tabindex="-1" style="outline:none">
     <h2><span lang="es">Instalar</span><span lang="en">Install</span></h2>
-    <ol class="pasos">
-      <li><h3><span lang="es">Descarga y descomprime</span><span lang="en">Download and unzip</span></h3><p><span lang="es">Deja la carpeta en un sitio fijo: el navegador la usa desde ahí.</span><span lang="en">Keep the folder somewhere permanent: the browser runs it from there.</span></p></li>
-      <li><h3><span lang="es">Activa el modo de desarrollador</span><span lang="en">Turn on Developer mode</span></h3><p><span lang="es">Está en <code>chrome://extensions</code>, o en <code>edge://extensions</code> si usas Edge.</span><span lang="en">It is in <code>chrome://extensions</code>, or <code>edge://extensions</code> on Edge.</span></p></li>
-      <li><h3><span lang="es">Carga la carpeta</span><span lang="en">Load the folder</span></h3><p><span lang="es">Pulsa «Cargar descomprimida» y elige la carpeta <code>keepit</code>.</span><span lang="en">Press “Load unpacked” and choose the <code>keepit</code> folder.</span></p></li>
-      <li><h3><span lang="es">Activa los vídeos</span><span lang="en">Enable videos</span></h3><p><span lang="es">En Windows, abre una vez <code>motor\instalar.bat</code> y vuelve a cargar la extensión. Necesita <a href="https://www.python.org/downloads/">Python</a>.</span><span lang="en">On Windows, open <code>motor\instalar.bat</code> once and reload the extension. It needs <a href="https://www.python.org/downloads/">Python</a>.</span></p></li>
-      <li><h3><span lang="es">Abre el panel</span><span lang="en">Open the panel</span></h3><p><span lang="es">Con el icono o con <code>Alt+Shift+A</code>.</span><span lang="en">With the icon or <code>Alt+Shift+A</code>.</span></p></li>
+    <ol>
+      <li><details name="instalar"><summary><h3><span lang="es">Descarga y descomprime</span><span lang="en">Download and unzip</span></h3></summary><p><span lang="es">Deja la carpeta en un sitio fijo: el navegador la usa desde ahí.</span><span lang="en">Keep the folder somewhere permanent: the browser runs it from there.</span></p></details></li>
+      <li><details name="instalar"><summary><h3><span lang="es">Activa el modo de desarrollador</span><span lang="en">Turn on Developer mode</span></h3></summary><p><span lang="es">Está en <code>chrome://extensions</code>, o en <code>edge://extensions</code> si usas Edge.</span><span lang="en">It is in <code>chrome://extensions</code>, or <code>edge://extensions</code> on Edge.</span></p></details></li>
+      <li><details name="instalar"><summary><h3><span lang="es">Carga la carpeta</span><span lang="en">Load the folder</span></h3></summary><p><span lang="es">Pulsa «Cargar descomprimida» y elige la carpeta <code>keepit</code>.</span><span lang="en">Press “Load unpacked” and choose the <code>keepit</code> folder.</span></p></details></li>
+      <li><details name="instalar"><summary><h3><span lang="es">Activa los vídeos</span><span lang="en">Enable videos</span></h3></summary><p><span lang="es">En Windows, abre una vez <code>motor\instalar.bat</code> y vuelve a cargar la extensión. Necesita <a href="https://www.python.org/downloads/">Python</a>.</span><span lang="en">On Windows, open <code>motor\instalar.bat</code> once and reload the extension. It needs <a href="https://www.python.org/downloads/">Python</a>.</span></p></details></li>
+      <li><details name="instalar"><summary><h3><span lang="es">Abre el panel</span><span lang="en">Open the panel</span></h3></summary><p><span lang="es">Con el icono o con <code>Alt+Shift+A</code>.</span><span lang="en">With the icon or <code>Alt+Shift+A</code>.</span></p></details></li>
     </ol>
   </section>
 
-  <section class="tarjeta dos">
+  <section class="tarjeta dudas">
     <h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2>
-    <dl>
-      <div><dt><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></dt><dd><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo y vídeos que exigen iniciar sesión, salvo los de Instagram.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts and videos that need you to sign in, except Instagram’s.</span></dd></div>
-      <div><dt><span lang="es">Las cifras</span><span lang="en">The numbers</span></dt><dd><span lang="es">El orden por vistas o likes usa lo que la propia web ya ha cargado. Si un sitio no enseña un dato, esa orden sale desactivada.</span><span lang="en">Sorting by views or likes uses what the site has already loaded. If a site doesn’t show a figure, that order is turned off.</span></dd></div>
-      <div><dt><span lang="es">Sin Windows</span><span lang="en">Without Windows</span></dt><dd><span lang="es">Bajan las imágenes, los GIF y los archivos de vídeo directos. El motor para YouTube y similares solo se instala en Windows.</span><span lang="en">Images, GIFs and direct video files still download. The engine for YouTube and similar sites installs only on Windows.</span></dd></div>
-      <div><dt><span lang="es">Tus datos</span><span lang="en">Your data</span></dt><dd><span lang="es">keepit no tiene servidor ni analítica. Para encontrar los medios puede leer las páginas que visitas, y las descargas van directas del sitio a tu equipo.</span><span lang="en">keepit has no server and no analytics. To find media it can read the pages you visit, and downloads go straight from the site to your computer.</span></dd></div>
-      <div><dt><span lang="es">Uso responsable</span><span lang="en">Fair use</span></dt><dd><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></dd></div>
-    </dl>
+      <details name="antes"><summary><h3><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></h3></summary><p><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo y vídeos que exigen iniciar sesión, salvo los de Instagram.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts and videos that need you to sign in, except Instagram’s.</span></p></details>
+      <details name="antes"><summary><h3><span lang="es">Las cifras</span><span lang="en">The numbers</span></h3></summary><p><span lang="es">El orden por vistas o likes usa lo que la propia web ya ha cargado. Si un sitio no enseña un dato, esa orden sale desactivada.</span><span lang="en">Sorting by views or likes uses what the site has already loaded. If a site doesn’t show a figure, that order is turned off.</span></p></details>
+      <details name="antes"><summary><h3><span lang="es">Sin Windows</span><span lang="en">Without Windows</span></h3></summary><p><span lang="es">Bajan las imágenes, los GIF y los archivos de vídeo directos. El motor para YouTube y similares solo se instala en Windows.</span><span lang="en">Images, GIFs and direct video files still download. The engine for YouTube and similar sites installs only on Windows.</span></p></details>
+      <details name="antes"><summary><h3><span lang="es">Los iconos sobre la página</span><span lang="en">The icons over the page</span></h3></summary><p><span lang="es">Salen al pasar el ratón por una foto o un vídeo. En el panel eliges si se ven en todas las páginas, solo en perfiles o en ninguna, y cuáles quieres.</span><span lang="en">They show up when you hover over a photo or a video. In the panel you choose whether they appear on every page, only on profiles or nowhere, and which ones you want.</span></p></details>
+      <details name="antes"><summary><h3><span lang="es">Tus datos</span><span lang="en">Your data</span></h3></summary><p><span lang="es">keepit no tiene servidor ni analítica. Para encontrar los medios puede leer las páginas que visitas, y las descargas van directas del sitio a tu equipo.</span><span lang="en">keepit has no server and no analytics. To find media it can read the pages you visit, and downloads go straight from the site to your computer.</span></p></details>
+      <details name="antes"><summary><h3><span lang="es">Uso responsable</span><span lang="en">Fair use</span></h3></summary><p><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></p></details>
   </section>
 
   <section class="tarjeta cierre">
@@ -399,7 +431,16 @@ $('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorag
 // Los saltos no dejan # en la dirección. Quien descarga necesita los pasos justo después.
 const ir = (id) => { const s = document.getElementById(id); s.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }) }
 for (const a of document.querySelectorAll('[data-ir]')) a.onclick = (e) => { e.preventDefault(); ir(a.hash.slice(1)) }
-for (const a of document.querySelectorAll('[data-descarga]')) a.addEventListener('click', () => ir('instalar'))
+for (const a of document.querySelectorAll('[data-descarga]')) a.addEventListener('click', () => { $('#instalar details').open = true; ir('instalar') })
+// El paso que cruza el centro de la pantalla manda sobre el panel fijo.
+const pasos = [...document.querySelectorAll('.relato li')]
+const mira = new IntersectionObserver((es) => {
+  const e = es.find((e) => e.isIntersecting)
+  if (!e) return
+  const n = pasos.indexOf(e.target.parentElement)
+  pasos.forEach((p, i) => { p.classList.toggle('activo', i === n); p.classList.toggle('leido', i <= n) })
+}, { rootMargin: '-50% 0px' })
+for (const p of pasos) mira.observe(p.firstElementChild)
 pinta()
 </script>
 <script src="assets/vidrio.js"></script>
