@@ -17,6 +17,7 @@
 <link rel="preload" href="assets/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   // Antes de pintar, para que no se vea el otro idioma.
+  document.documentElement.classList.add('js')
   let idioma
   try { idioma = localStorage.getItem('keepit-idioma') } catch {}
   document.documentElement.lang = idioma || (navigator.language.startsWith('es') ? 'es' : 'en')
@@ -194,8 +195,53 @@ main{display:grid;gap:10px}
 .cierre .boton.lleno:hover{background:#fff}
 footer{width:min(1120px,100% - 20px);margin:0 auto;padding:36px clamp(8px,2vw,24px) 48px;font-size:15px;color:var(--gris);display:grid;gap:10px}
 footer p{max-width:90ch}
-footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
-footer details p{padding-bottom:8px}
+.abre{display:inline-flex;align-items:center;min-height:44px}
+
+/* Créditos: la ventana nace del enlace; en el móvil es una hoja que sube. Sin JavaScript la abre :target. */
+#creditos{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 32px));height:fit-content;max-height:min(760px,calc(100dvh - 48px));padding:0;border:0;border-radius:24px;background:var(--papel);color:var(--tinta);box-shadow:0 40px 100px rgb(0 0 0/.4);overflow:hidden;
+  opacity:0;transform:scale(.3);transition:opacity .2s,transform .28s cubic-bezier(.4,0,.8,.4),overlay .28s allow-discrete,display .28s allow-discrete}
+#creditos[open]{opacity:1;transform:none;transition:opacity .25s,transform .55s var(--sale),overlay .55s allow-discrete,display .55s allow-discrete}
+@starting-style{#creditos[open]{opacity:0;transform:scale(.3)}}
+#creditos::backdrop{background:rgb(13 11 10/0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background-color .28s,backdrop-filter .28s,overlay .28s allow-discrete,display .28s allow-discrete}
+#creditos[open]::backdrop{background:rgb(13 11 10/.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@starting-style{#creditos[open]::backdrop{background:rgb(13 11 10/0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+html:not(.js) #creditos:target{display:block;z-index:20;opacity:1;transform:none;box-shadow:0 0 0 100vmax rgb(13 11 10/.7)}
+body:has(#creditos:modal){overflow:hidden}
+.hoja{display:flex;flex-direction:column;max-height:inherit}
+.hoja header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 12px clamp(20px,4vw,32px);border-bottom:1px solid var(--linea)}
+.hoja h2{font-size:30px}
+.hoja header :is(button,a){display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--hondo);color:var(--tinta);font-size:26px;line-height:1;text-decoration:none;cursor:pointer}
+.hoja header :is(button,a):hover{background:var(--linea)}
+html:not(.js) .hoja form{display:none}
+.cuerpo{overflow:auto;overscroll-behavior:contain;min-height:0;padding:4px clamp(20px,4vw,32px) 28px;font-size:15px}
+.cuerpo section{padding-top:20px;display:grid;gap:8px}
+.cuerpo h3{font-size:17px;color:var(--tinta)}
+.cuerpo h3::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:50%;background:var(--brasa)}
+.cuerpo p,.cuerpo ul{color:var(--gris)}
+.cuerpo ul{list-style:none;padding:0;display:grid;gap:6px}
+.obras li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;overflow-wrap:anywhere}
+.obras img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--hondo)}
+.obras b{display:block;font-weight:500;color:var(--tinta)}
+#creditos[open] .cuerpo section{animation:entra .5s var(--sale) backwards}
+#creditos[open] section:nth-child(1){animation-delay:.1s}#creditos[open] section:nth-child(2){animation-delay:.15s}#creditos[open] section:nth-child(3){animation-delay:.2s}#creditos[open] section:nth-child(n+4){animation-delay:.25s}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}}
+
+/* Movimiento: el muro respira y keepit va marcando; el titular sube y los botones se marcan igual que un archivo. */
+.hero h1,.hero .dicho>:not(h1){animation:sube .9s var(--sale) backwards}
+.hero .dicho>p{animation-delay:.14s}.hero .dicho>.botones{animation-delay:.24s}.hero .dicho>small{animation-delay:.32s}
+@keyframes sube{from{opacity:0;transform:translateY(34px);clip-path:inset(0 0 100% 0)}to{clip-path:inset(-20%)}}
+.muro>div{animation:deriva 13s ease-in-out infinite alternate}
+.muro>div:nth-child(even){animation-direction:alternate-reverse}
+.hero.fuera .muro>div{animation-play-state:paused}
+@keyframes deriva{from{translate:0 -26px}to{translate:0 26px}}
+.muro figure{transition:box-shadow .35s}
+.muro .marca.viva::after{animation-delay:0s}
+#galeria button::before{transition:transform .35s var(--sale) var(--d,0s),background-color .2s var(--d,0s)}
+#galeria button{transition-delay:var(--d,0s)}
+#galeria [aria-pressed=true]::before{transform:scale(1.2)}
+.boton.lleno{position:relative}
+.boton.lleno::after{content:"";position:absolute;inset:-6px;border:2px solid var(--brasa);border-radius:inherit;opacity:0;transform:scale(.94);transition:opacity .2s,transform .35s var(--sale);pointer-events:none}
+.boton.lleno:is(:hover,:focus-visible)::after{opacity:1;transform:none}
 
 @media(max-width:900px){
   .media,.breve,.dudas{grid-column:span 12}.media .dicho{min-height:0}
@@ -209,12 +255,15 @@ footer details p{padding-bottom:8px}
   .muro{inset:-4% -12% 42% -12%;gap:8px}.muro div{gap:8px}
   .muro figure{border-radius:12px}
   .hero::after{background:linear-gradient(0deg,var(--noche) 47%,rgb(20 17 15/.3) 66%,transparent)}
+  #creditos{margin:auto 0 0;width:100%;max-width:100%;max-height:88dvh;border-radius:24px 24px 0 0;transform:translateY(100%)}
+  #creditos[open]{transform:none}
+  @starting-style{#creditos[open]{transform:translateY(100%)}}
   nav{padding-left:16px}nav .seccion{display:none}nav img{margin-right:4px}
   #galeria{grid-template-columns:repeat(3,1fr);gap:8px}
   .boton{width:100%}
   .orden{margin-left:-8px;gap:0}.orden button{padding:0 8px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.dudas details::details-content{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after,::backdrop{animation:none!important;transition:none!important}.dudas details::details-content{transition:none}}
 </style>
 </head>
 <body>
@@ -360,22 +409,89 @@ footer details p{padding-bottom:8px}
 
 <footer>
   <p><span lang="es">Hecho por <a href="https://eyver.top/">eyverop</a>.</span><span lang="en">Made by <a href="https://eyver.top/">eyverop</a>.</span></p>
-  <p><span lang="es">Música del vídeo: Violin, de Infraction. Capturas de páginas públicas: Wikimedia Commons, Wikipedia (pavo real de Wilfredo Rodríguez, CC0) y YouTube (Big Buck Bunny y canal de Blender Foundation). keepit no tiene relación con los sitios que aparecen.</span><span lang="en">Video music: Violin by Infraction. Screenshots of public pages: Wikimedia Commons, Wikipedia (peacock by Wilfredo Rodríguez, CC0) and YouTube (Big Buck Bunny and the Blender Foundation channel). keepit is not affiliated with the sites shown.</span></p>
-  <details><summary><span lang="es">Créditos de las imágenes del muro</span><span lang="en">Credits for the wall images</span></summary><p id="creditos"></p>
-  <p><span lang="es">Todas en dominio público o CC0. «Más usados» cuenta los artículos de Wikimedia que usan cada archivo, a 23 de diciembre de 2026. En las capturas del lote: fotos de Islandia de Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0).</span><span lang="en">All public domain or CC0. “Most used” counts the Wikimedia articles using each file, as of 23 December 2026. In the batch screenshots: photos of Iceland by Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0).</span></p></details>
+  <p><a class="abre" href="#creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
 </footer>
+
+<dialog id="creditos" aria-labelledby="creditos-titulo">
+  <div class="hoja">
+    <header>
+      <h2 id="creditos-titulo"><span lang="es">Créditos</span><span lang="en">Credits</span></h2>
+      <form method="dialog"><button aria-label="Cerrar / Close" autofocus>×</button></form>
+      <noscript><a href="#_" aria-label="Cerrar / Close">×</a></noscript>
+    </header>
+    <div class="cuerpo" tabindex="-1">
+      <section>
+        <h3><span lang="es">Música</span><span lang="en">Music</span></h3>
+        <p><span lang="es">Música del vídeo: Violin, de Infraction.</span><span lang="en">Video music: Violin by Infraction.</span></p>
+      </section>
+      <section>
+        <h3><span lang="es">Capturas</span><span lang="en">Screenshots</span></h3>
+        <p><span lang="es">Capturas de páginas públicas: Wikimedia Commons, Wikipedia (pavo real de Wilfredo Rodríguez, CC0) y YouTube (Big Buck Bunny y canal de Blender Foundation).</span><span lang="en">Screenshots of public pages: Wikimedia Commons, Wikipedia (peacock by Wilfredo Rodríguez, CC0) and YouTube (Big Buck Bunny and the Blender Foundation channel).</span></p>
+      </section>
+      <section>
+        <h3><span lang="es">Imágenes del muro</span><span lang="en">Wall images</span></h3>
+        <p><span lang="es">Todas en dominio público o CC0. «Más usados» cuenta los artículos de Wikimedia que usan cada archivo, a 23 de diciembre de 2026.</span><span lang="en">All public domain or CC0. “Most used” counts the Wikimedia articles using each file, as of 23 December 2026.</span></p>
+        <ul class="obras">
+          <li><img src="assets/muro/webb.webp" alt="" width="44" height="44" loading="lazy"><span><b>James Webb Primary Mirror</b> NASA/MSFC/David Higginbotham</span></li>
+          <li><img src="assets/muro/tilos.webp" alt="" width="44" height="44" loading="lazy"><span><b>Les Tilleuls à Poissy</b> Claude Monet</span></li>
+          <li><img src="assets/muro/pluton.webp" alt="" width="44" height="44" loading="lazy"><span><b>Pluto-01 Stern 03 Pluto Color TXT</b> NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute</span></li>
+          <li><img src="assets/muro/flor.webp" alt="" width="44" height="44" loading="lazy"><span><b>Mature flower diagram</b> Mariana Ruiz LadyofHats</span></li>
+          <li><img src="assets/muro/columbia.webp" alt="" width="44" height="44" loading="lazy"><span><b>Space Shuttle Columbia launching</b> NASA</span></li>
+          <li><img src="assets/muro/teseracto.webp" alt="" width="44" height="44" loading="lazy"><span><b>8-cell-simple</b> JasonHise at English Wikipedia</span></li>
+          <li><img src="assets/muro/sol.webp" alt="" width="44" height="44" loading="lazy"><span><b>The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819</b> NASA/SDO (AIA)</span></li>
+          <li><img src="assets/muro/ciudades.webp" alt="" width="44" height="44" loading="lazy"><span><b>Earth's City Lights by DMSP, 1994-1995 (large)</b> Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; Image: Craig Mayhew and Robert Simmon/NASA GSFC</span></li>
+          <li><img src="assets/muro/nieve.webp" alt="" width="44" height="44" loading="lazy"><span><b>Snow crystals 2b</b> Electron and Confocal Microscopy Laboratory, Agricultural Research Service, U. S. Department of Agriculture</span></li>
+          <li><img src="assets/muro/fuegos.webp" alt="" width="44" height="44" loading="lazy"><span><b>NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image</b> NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team</span></li>
+          <li><img src="assets/muro/emir.webp" alt="" width="44" height="44" loading="lazy"><span><b>Prokudin-Gorskii-19-v2</b> Sergei Prokudin-Gorskii</span></li>
+          <li><img src="assets/muro/libracion.webp" alt="" width="44" height="44" loading="lazy"><span><b>Lunar libration with phase2</b> Tomruen</span></li>
+          <li><img src="assets/muro/luna.webp" alt="" width="44" height="44" loading="lazy"><span><b>A New View of the Moon</b> NASA</span></li>
+          <li><img src="assets/muro/mandelbrot.webp" alt="" width="44" height="44" loading="lazy"><span><b>Mandelbrot Set Image 94</b> Aokoroko</span></li>
+          <li><img src="assets/muro/machu.webp" alt="" width="44" height="44" loading="lazy"><span><b>Machu Picchu</b> Hiram Bingham III</span></li>
+          <li><img src="assets/muro/mapa.webp" alt="" width="44" height="44" loading="lazy"><span><b>Nueva Esparta Mapa Vial</b> Wilfredo Rodríguez (Wilfredor)</span></li>
+          <li><img src="assets/muro/aldrin.webp" alt="" width="44" height="44" loading="lazy"><span><b>Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927</b> Neil Armstrong</span></li>
+          <li><img src="assets/muro/saturno.webp" alt="" width="44" height="44" loading="lazy"><span><b>PIA17218 – A Farewell to Saturn, Brightened Version</b> NASA / JPL-Caltech / Space Science Institute</span></li>
+        </ul>
+      </section>
+      <section>
+        <h3><span lang="es">Fotos del lote</span><span lang="en">Batch photos</span></h3>
+        <p><span lang="es">En las capturas del lote: fotos de Islandia de <a href="https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland">Wikimedia Commons</a>.</span><span lang="en">In the batch screenshots: photos of Iceland from <a href="https://commons.wikimedia.org/wiki/Commons:Featured_pictures/Places/Natural/Iceland">Wikimedia Commons</a>.</span></p>
+        <ul>
+          <li>Chmee2 (CC BY 3.0)</li>
+          <li>Ira Goldstein (CC BY-SA 3.0)</li>
+          <li>Jakub Hałun (CC BY 4.0)</li>
+          <li>Martin Falbisoner (CC BY-SA 4.0)</li>
+          <li>Roger McLassus (CC BY-SA 3.0)</li>
+          <li>ThibautRe (CC BY-SA 4.0)</li>
+          <li>Bar Harel (CC BY-SA 4.0)</li>
+          <li>Villy Fink Isaksen (CC BY-SA 4.0)</li>
+        </ul>
+      </section>
+      <section>
+        <h3><span lang="es">Tipografía y código</span><span lang="en">Typeface and code</span></h3>
+        <ul>
+          <li>Host Grotesk, <a href="assets/OFL-host-grotesk.txt">SIL OFL</a></li>
+          <li>Liquid Glass <code>svgGlass</code>, <a href="licencias/liquid-glass-MIT.txt">MIT</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3><span lang="es">Avisos</span><span lang="en">Notices</span></h3>
+        <p><span lang="es">keepit no tiene relación con los sitios que aparecen.</span><span lang="en">keepit is not affiliated with the sites shown.</span></p>
+      </section>
+    </div>
+  </div>
+</dialog>
 
 <script>
 const D = [{"id": "webb", "f": "JPG", "w": 4256, "h": 2832, "mb": 10.1, "usos": 100, "fecha": "2017-11-16", "t": "James Webb Primary Mirror", "a": "NASA/MSFC/David Higginbotham"},
   {"id": "tilos", "f": "PNG", "w": 2214, "h": 2774, "mb": 11.4, "usos": 53, "fecha": "2015-07-20", "t": "Les Tilleuls à Poissy", "a": "Claude Monet"},
-  {"id": "pluton", "f": "JPG", "w": 8000, "h": 8000, "mb": 29.0, "usos": 358, "fecha": "2022-05-25", "t": "Pluto-01 Stern 03 Pluto Color TXT", "a": "NASA / Johns Hopkins University Applied Physics Laboratory /"},
+  {"id": "pluton", "f": "JPG", "w": 8000, "h": 8000, "mb": 29.0, "usos": 358, "fecha": "2022-05-25", "t": "Pluto-01 Stern 03 Pluto Color TXT", "a": "NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute"},
   {"id": "flor", "f": "SVG", "w": 739, "h": 427, "mb": 0.1, "usos": 173, "fecha": "2026-01-25", "t": "Mature flower diagram", "a": "Mariana Ruiz LadyofHats"},
   {"id": "columbia", "f": "JPG", "w": 6084, "h": 6084, "mb": 5.0, "usos": 1106, "fecha": "2019-10-02", "t": "Space Shuttle Columbia launching", "a": "NASA"},
   {"id": "teseracto", "f": "GIF", "w": 256, "h": 256, "mb": 0.7, "usos": 345, "fecha": "2007-02-27", "t": "8-cell-simple", "a": "JasonHise at English Wikipedia"},
   {"id": "sol", "f": "JPG", "w": 4044, "h": 3860, "mb": 12.4, "usos": 0, "fecha": "2010-08-31", "t": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819", "a": "NASA/SDO (AIA)"},
-  {"id": "ciudades", "f": "JPG", "w": 4800, "h": 2400, "mb": 4.2, "usos": 441, "fecha": "2014-04-02", "t": "Earth's City Lights by DMSP, 1994-1995 (large)", "a": "Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; "},
-  {"id": "nieve", "f": "PNG", "w": 2400, "h": 3600, "mb": 10.7, "usos": 108, "fecha": "2005-08-06", "t": "Snow crystals 2b", "a": "Electron and Confocal Microscopy Laboratory, Agricultural Re"},
-  {"id": "fuegos", "f": "JPG", "w": 8919, "h": 6683, "mb": 66.6, "usos": 149, "fecha": "2016-12-07", "t": "NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image", "a": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (E"},
+  {"id": "ciudades", "f": "JPG", "w": 4800, "h": 2400, "mb": 4.2, "usos": 441, "fecha": "2014-04-02", "t": "Earth's City Lights by DMSP, 1994-1995 (large)", "a": "Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; Image: Craig Mayhew and Robert Simmon/NASA GSFC"},
+  {"id": "nieve", "f": "PNG", "w": 2400, "h": 3600, "mb": 10.7, "usos": 108, "fecha": "2005-08-06", "t": "Snow crystals 2b", "a": "Electron and Confocal Microscopy Laboratory, Agricultural Research Service, U. S. Department of Agriculture"},
+  {"id": "fuegos", "f": "JPG", "w": 8919, "h": 6683, "mb": 66.6, "usos": 149, "fecha": "2016-12-07", "t": "NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image", "a": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (ESA/STScI), and the Westerlund 2 Science Team"},
   {"id": "emir", "f": "PNG", "w": 3307, "h": 2859, "mb": 15.1, "usos": 178, "fecha": "2005-04-11", "t": "Prokudin-Gorskii-19-v2", "a": "Sergei Prokudin-Gorskii"},
   {"id": "libracion", "f": "GIF", "w": 356, "h": 334, "mb": 1.0, "usos": 727, "fecha": "2005-09-16", "t": "Lunar libration with phase2", "a": "Tomruen"},
   {"id": "luna", "f": "JPG", "w": 5568, "h": 3712, "mb": 1.2, "usos": 8, "fecha": "2026-04-07", "t": "A New View of the Moon", "a": "NASA"},
@@ -398,7 +514,7 @@ const piezas = new Map(D.map((d) => {
   const li = document.createElement('li'), b = document.createElement('button'), i = new Image(), t = document.createElement('b')
   Object.assign(i, { src: `assets/muro/${d.id}.webp`, alt: d.t, loading: 'lazy' })
   b.type = 'button'; b.dataset.f = d.f; b.append(i, t); li.append(b)
-  b.onclick = () => { elegidos.has(d.id) ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
+  b.onclick = () => { li.style.removeProperty('--d'); elegidos.has(d.id) ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
   return [d.id, li]
 }))
 function cifras() {
@@ -427,8 +543,7 @@ for (const f of ['JPG', 'PNG', 'SVG', 'GIF']) {
   $('#fichas').append(b)
 }
 for (const b of $('#orden').children) b.onclick = () => { orden = b.dataset.o; pinta(true) }
-$('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
-$('#creditos').textContent = D.map((d) => `${d.t} (${d.a})`).join('; ') + '.'
+$('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); v.forEach((d, i) => piezas.get(d.id).style.setProperty('--d', `${i * 28}ms`)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
 $('.compara input').oninput = (e) => e.target.parentElement.style.setProperty('--x', e.target.value + '%')
 $('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('keepit-idioma', raiz.lang) } catch {} ; pinta() }
 // Los saltos no dejan # en la dirección. Quien descarga necesita los pasos justo después.
@@ -445,6 +560,76 @@ const mira = new IntersectionObserver((es) => {
 }, { rootMargin: '-50% 0px' })
 for (const p of pasos) mira.observe(p.firstElementChild)
 pinta()
+
+// Créditos en ventana: nace del enlace que la abre y el foco vuelve a él.
+const creditos = $('#creditos'), enlace = $('.abre')
+function abre() {
+  if (creditos.open) return
+  creditos.showModal()
+  $('#creditos .cuerpo').scrollTop = 0
+  const r = enlace.getBoundingClientRect(), ancho = creditos.offsetWidth, alto = creditos.offsetHeight
+  creditos.style.transformOrigin = innerWidth > 760 ? `${r.left + r.width / 2 - (innerWidth - ancho) / 2}px ${r.top + r.height / 2 - (innerHeight - alto) / 2}px` : ''
+}
+enlace.onclick = (e) => { e.preventDefault(); abre() }
+let fuera = false
+creditos.onpointerdown = (e) => { fuera = e.target === creditos }
+creditos.onclick = (e) => { if (fuera && e.target === creditos) creditos.close() }
+creditos.addEventListener('close', () => {
+  if (location.hash === '#creditos') history.replaceState(null, '', location.pathname + location.search)
+  enlace.focus({ preventScroll: true })
+})
+addEventListener('hashchange', () => { if (location.hash === '#creditos') abre() })
+if (location.hash === '#creditos') abre()
+
+// keepit sigue marcando el muro: una nueva cada poco, solo con la portada a la vista.
+const hero = $('.hero'), cuadros = [...document.querySelectorAll('.muro figure')], marcados = cuadros.filter((f) => f.classList.contains('marca'))
+new IntersectionObserver(([e]) => hero.classList.toggle('fuera', !e.isIntersecting)).observe(hero)
+if (!quieto) setInterval(() => {
+  if (document.hidden || hero.classList.contains('fuera')) return
+  const h = hero.getBoundingClientRect(), movil = innerWidth <= 760
+  const libres = cuadros.filter((f) => {
+    if (f.classList.contains('marca')) return false
+    const r = f.getBoundingClientRect(), x = (r.left + r.width / 2 - h.left) / h.width, y = (r.top + r.height / 2 - h.top) / h.height
+    return movil ? x > .08 && x < .92 && y > .14 && y < .4 : x > .62 && x < .96 && y > .08 && y < .92
+  })
+  if (!libres.length) return
+  const f = libres[Math.floor(Math.random() * libres.length)]
+  f.classList.add('marca', 'viva'); marcados.push(f)
+  while (marcados.length > 4) marcados.shift().classList.remove('marca', 'viva')
+}, 1500)
+
+// Una sola vez al llegar: la galería se llena y se marca, la comparación se barre y cada ficha recibe su punto.
+const alVer = (el, hace, threshold = .2) => {
+  const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); hace() } }, { threshold })
+  o.observe(el)
+}
+if (!quieto) {
+  const sale = 'cubic-bezier(.16,1,.3,1)'
+  alVer($('#galeria'), () => {
+    let k = 0
+    visibles().forEach((d, i) => {
+      const li = piezas.get(d.id)
+      li.animate([{ opacity: 0, transform: 'translateY(26px) scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 35, easing: sale, fill: 'backwards' })
+      if (elegidos.has(d.id)) li.firstChild.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.7)', offset: .6 }, { transform: 'scale(1.2)' }], { pseudoElement: '::before', duration: 450, delay: 650 + k++ * 220, easing: sale, fill: 'backwards' })
+    })
+  })
+  document.querySelectorAll('.breve').forEach((b, i) => alVer(b, () => b.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.8)', offset: .6 }, { transform: 'none' }], { pseudoElement: '::before', duration: 600, delay: (i % 3) * 140, easing: sale, fill: 'backwards' }), 1))
+  // El tirador va solo hasta ver cada versión; al primer toque manda la persona.
+  const compara = $('.compara'), tirador = compara.querySelector('input')
+  let suelto = false
+  for (const ev of ['pointerdown', 'keydown', 'input']) tirador.addEventListener(ev, () => { suelto = true })
+  alVer(compara, () => {
+    const puntos = [50, 92, 8, 50]
+    let t0
+    requestAnimationFrame(function paso(t) {
+      if (suelto) return
+      const p = Math.min(1, (t - (t0 ??= t)) / 2600) * 3, n = Math.min(2, Math.floor(p)), f = p - n
+      const x = puntos[n] + (puntos[n + 1] - puntos[n]) * f * f * (3 - 2 * f)
+      tirador.value = x; compara.style.setProperty('--x', x + '%')
+      if (p < 3) requestAnimationFrame(paso)
+    })
+  }, .6)
+}
 </script>
 <script src="assets/vidrio.js"></script>
 <script src="assets/autoplay.js"></script>
