@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keepit: save what you see</title>
+<meta name="description" content="Browser extension that saves the video, photo or whole page you are looking at, in its original quality. Guarda el vídeo, la foto o la página entera que estás viendo, en su calidad original.">
+<link rel="canonical" href="https://eyver.top/keepit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="keepit">
+<meta property="og:description" content="What you see, on your disk. Lo que ves, a tu disco.">
+<meta property="og:url" content="https://eyver.top/keepit/">
+<meta property="og:image" content="https://eyver.top/keepit/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preload" href="assets/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Antes de pintar, para que no se vea el otro idioma.
+  let idioma
+  try { idioma = localStorage.getItem('keepit-idioma') } catch {}
+  document.documentElement.lang = idioma || (navigator.language.startsWith('es') ? 'es' : 'en')
+</script>
+<style>
+@font-face{font-family:"Host Grotesk";src:url(assets/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{color-scheme:light dark;--brasa:#ff4a1c;--encima:#ff6a40;--noche:#14110f;--hueso:#f7f1ea;
+  --tinta:#14110f;--gris:#5f5954;--fondo:#eceae7;--papel:#f7f5f2;--hondo:#eceae7;--linea:#dcd8d3;--enlace:#c2360d;--sale:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root{--tinta:#f7f1ea;--gris:#a49c94;--fondo:#0d0b0a;--papel:#1c1815;--hondo:#2a2420;--linea:#37302b;--enlace:#ff7a52}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
+body{font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;color:var(--tinta);background:var(--fondo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(52px,7.4vw,112px);line-height:.94;letter-spacing:-.05em}
+h2{font-size:clamp(34px,4.3vw,58px)}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:500}
+p{text-wrap:pretty;max-width:52ch}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--enlace);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.gris{color:var(--gris)}
+code{font:400 .88em/1.4 ui-monospace,Consolas,monospace;background:var(--hondo);padding:2px 7px;border-radius:7px;overflow-wrap:anywhere}
+
+/* Barra de vidrio: refracta lo que pasa por debajo en Chromium; en los demás, desenfoque. El tinte mantiene el texto legible. */
+nav{position:fixed;z-index:9;top:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:60px;padding:0 8px 0 22px;border-radius:30px;width:max-content;max-width:calc(100% - 24px);
+  box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.5),inset -1px -1px 1px -.5px rgb(255 255 255/.25),0 12px 34px rgb(20 17 15/.22)}
+nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--papel) 76%,transparent)}
+nav.lg-css-glass{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+@media(prefers-reduced-transparency:reduce){nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav::before{background:var(--papel)}}
+nav img{height:27px;width:auto;margin-right:14px}
+nav a,nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;font-weight:500;font-size:15px;color:var(--tinta);text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}
+nav .lleno{background:var(--brasa);color:#14110f}
+nav .lleno:hover{background:var(--encima)}
+.oscuro{display:none!important}
+@media(prefers-color-scheme:dark){.claro{display:none!important}.oscuro{display:block!important}}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;font-weight:600;text-decoration:none;color:var(--tinta);background:var(--hondo);border:0;cursor:pointer;transition:background-color .15s,transform .15s}
+.boton:hover{background:var(--linea)}
+.boton:active{transform:scale(.98)}
+.boton.lleno{background:var(--brasa);color:#14110f}
+.boton.lleno:hover{background:var(--encima)}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Portada: el muro entra por la derecha y keepit lo va marcando. */
+.hero{position:relative;margin:10px;height:min(calc(100svh - 20px),980px);min-height:640px;border-radius:32px;background:var(--noche);color:var(--hueso);overflow:hidden;isolation:isolate}
+.hero .dicho{position:absolute;z-index:2;left:clamp(24px,4.4vw,72px);bottom:clamp(28px,4.4vw,68px);width:min(620px,48%);display:grid;gap:26px;justify-items:start}
+.hero .dicho p{font-size:19px;color:#cfc6bd;max-width:36ch}
+.hero small{font-size:15px;color:#a49c94}
+.muro{position:absolute;inset:-6% -4% -6% 47%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;transform:rotate(-7deg);transform-origin:60% 50%}
+.muro div{display:grid;gap:12px;align-content:start}
+.muro div:nth-child(1){margin-top:9vh}.muro div:nth-child(2){margin-top:-7vh}.muro div:nth-child(3){margin-top:3vh}.muro div:nth-child(4){margin-top:-11vh}
+.muro figure{position:relative;border-radius:18px;overflow:hidden;background:#2a0f12;animation:llega 1s var(--sale) calc(var(--i)*45ms) backwards}
+.muro img{width:100%;height:100%;object-fit:cover}
+.muro .marca{box-shadow:0 0 0 3px var(--noche),0 0 0 6px var(--brasa)}
+.muro .marca::after{content:"";position:absolute;top:12px;left:12px;width:18px;height:18px;border-radius:50%;background:var(--brasa);border:3px solid #fff;animation:punto .45s var(--sale) calc(1s + var(--i)*60ms) backwards}
+@keyframes llega{from{opacity:0;transform:translateY(90px) scale(.92)}}
+@keyframes punto{from{transform:scale(0)}60%{transform:scale(1.35)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--noche) 34%,rgb(20 17 15/.72) 50%,transparent 68%)}
+
+/* Columna de tarjetas */
+main{display:grid;gap:10px}
+.col{width:min(1120px,100% - 20px);margin-inline:auto;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.tarjeta{grid-column:span 12;position:relative;border-radius:24px;background:var(--papel);padding:clamp(24px,3.4vw,44px);overflow:hidden}
+.abre{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.abre .tela{margin:calc(-1*clamp(24px,3.4vw,44px));margin-left:0;height:clamp(460px,52vw,620px)}
+.abre h2{font-size:clamp(38px,5vw,68px);line-height:.98;max-width:12ch}
+.abre p{margin-top:28px;font-size:20px;color:var(--gris);max-width:46ch}
+.media{grid-column:span 6;display:grid;grid-template-rows:auto 1fr;gap:28px;padding-bottom:0}
+.media .dicho{display:grid;gap:12px;align-content:start;min-height:clamp(0px,12vw,146px)}
+.media h2{font-size:clamp(30px,3.1vw,42px)}
+.tela{margin:0 calc(-1*clamp(24px,3.4vw,44px));height:clamp(400px,42vw,500px);background:center/cover;display:grid;justify-items:center;padding:36px 24px 0;overflow:hidden}
+.tela img{width:min(100%,370px);border-radius:20px 20px 0 0;box-shadow:0 30px 70px rgb(42 15 18/.34)}
+.tela.abajo{padding:0 24px 36px;align-content:end}
+.tela.abajo img{border-radius:0 0 20px 20px}
+
+/* Demostración */
+.demo{padding-inline:clamp(16px,3.4vw,44px)}
+.demo header{display:grid;gap:14px;margin-bottom:28px}
+.controles{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--hondo);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .15s,color .15s}
+.fichas button span{margin-left:6px;font-weight:400;color:var(--gris);font-variant-numeric:tabular-nums}
+.fichas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.fichas button[aria-pressed=true] span{color:inherit;opacity:.75}
+.orden button{background:none;padding:0 12px;font-weight:500;color:var(--gris)}
+.orden button[aria-pressed=true]{background:none;color:var(--enlace);font-weight:600}
+#galeria{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;list-style:none;padding:3px}
+#galeria button{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--hondo);cursor:pointer;box-shadow:0 0 0 0 var(--brasa);transition:box-shadow .18s}
+#galeria img{width:100%;height:100%;object-fit:cover}
+#galeria [data-f=SVG] img{object-fit:contain;background:#fff;padding:8px}
+#galeria button::before{content:"";position:absolute;z-index:1;top:9px;left:9px;width:16px;height:16px;border-radius:50%;background:rgb(255 255 255/.86);border:2px solid #fff;box-shadow:0 1px 4px rgb(20 17 15/.35)}
+#galeria [aria-pressed=true]{box-shadow:0 0 0 3px var(--brasa)}
+#galeria [aria-pressed=true]::before{background:var(--brasa)}
+#galeria b{position:absolute;right:7px;bottom:7px;padding:2px 9px;border-radius:999px;background:rgb(20 17 15/.84);color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.suma{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.suma p{font-variant-numeric:tabular-nums}
+.suma strong{font-weight:600}
+
+/* El original */
+.original{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--noche);color:var(--hueso)}
+.original .gris{color:#a49c94}
+.original>div:first-child{display:grid;gap:16px}
+.dir{font:400 14px/1.6 ui-monospace,Consolas,monospace;color:#cfc6bd;overflow-wrap:anywhere}
+.dir s{color:#ff7a52;text-decoration-thickness:2px}
+.compara{position:relative;isolation:isolate;aspect-ratio:3/2;border-radius:18px;overflow:hidden;--x:50%}
+.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compara img:first-child{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.compara i{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.compara i::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--brasa);border:4px solid #fff;box-shadow:0 4px 16px rgb(0 0 0/.4)}
+.compara input:focus-visible+i::after{outline:3px solid #fff;outline-offset:3px}
+.compara span{position:absolute;top:12px;padding:4px 12px;border-radius:999px;background:rgb(20 17 15/.82);color:#fff;font-size:14px;font-weight:500;pointer-events:none}
+.compara .a{left:12px}.compara .b{right:12px}
+
+.cine{padding:0;background:var(--noche)}
+.cine video{width:100%;aspect-ratio:16/9}
+
+.breve{grid-column:span 4;display:grid;gap:10px;align-content:start;min-height:210px}
+.breve::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--brasa);margin-bottom:44px}
+.breve p{color:var(--gris)}
+
+.dos{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,72px);align-items:start}
+.pasos,.dos dl{list-style:none;padding:0;display:grid}
+.pasos{counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:4px 8px;padding-block:22px;border-top:1px solid var(--linea)}
+.pasos li:first-child,.dos dl div:first-child{border-top:0;padding-top:4px}
+.pasos li::before{content:counter(p);font-size:22px;line-height:1.15;font-weight:500;color:var(--enlace);grid-row:span 2}
+.pasos p{grid-column:2;color:var(--gris)}
+dl div{padding-block:22px;border-top:1px solid var(--linea);display:grid;gap:6px}
+dt{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:500}
+dd{color:var(--gris);max-width:60ch}
+
+.cierre{background:linear-gradient(90deg,rgb(20 17 15/.34),rgb(20 17 15/.05)),var(--noche) url(assets/brasa-noche.webp) center/cover;color:var(--hueso);min-height:min(620px,80vh);display:grid;align-content:space-between;justify-items:start;gap:60px}
+.cierre h2{font-size:clamp(44px,7.4vw,104px);line-height:.95;letter-spacing:-.05em;max-width:9ch}
+.cierre img{height:clamp(30px,4vw,44px);width:auto}
+.cierre .boton:not(.lleno){background:var(--noche);color:var(--hueso)}
+.cierre .boton.lleno{background:var(--hueso)}
+.cierre .boton.lleno:hover{background:#fff}
+footer{width:min(1120px,100% - 20px);margin:0 auto;padding:36px clamp(8px,2vw,24px) 48px;font-size:15px;color:var(--gris);display:grid;gap:10px}
+footer p{max-width:90ch}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+footer details p{padding-bottom:8px}
+
+@media(max-width:900px){
+  .media,.breve{grid-column:span 12}.media .dicho{min-height:0}
+  .original,.dos,.abre{grid-template-columns:1fr}
+  .abre .tela{margin:0 calc(-1*clamp(24px,3.4vw,44px)) calc(-1*clamp(24px,3.4vw,44px))}
+  #galeria{grid-template-columns:repeat(4,1fr)}
+  .breve{min-height:0}.breve::before{margin-bottom:18px}
+}
+@media(max-width:760px){
+  .hero{height:auto;min-height:calc(100svh - 20px);display:grid;align-content:end}
+  .hero .dicho{position:relative;left:auto;bottom:auto;width:auto;padding:0 22px 26px;gap:20px}
+  .muro{inset:-4% -12% 42% -12%;gap:8px}.muro div{gap:8px}
+  .muro figure{border-radius:12px}
+  .hero::after{background:linear-gradient(0deg,var(--noche) 47%,rgb(20 17 15/.3) 66%,transparent)}
+  nav{padding-left:16px}nav .seccion{display:none}nav img{margin-right:4px}
+  #galeria{grid-template-columns:repeat(3,1fr);gap:8px}
+  .boton{width:100%}
+  .orden{margin-left:-8px;gap:0}.orden button{padding:0 8px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav data-refract="18" aria-label="keepit">
+  <img class="claro" src="assets/keepit.svg" alt="keepit" width="98" height="27">
+  <img class="oscuro" src="assets/keepit-oscuro.svg" alt="keepit" width="98" height="27">
+  <a class="seccion" href="#probar" data-ir><span lang="es">Probar</span><span lang="en">Try it</span></a>
+  <a class="seccion" href="#instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
+  <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
+  <a class="lleno" href="keepit.zip" data-descarga><span lang="es">Descargar</span><span lang="en">Download</span></a>
+</nav>
+
+<main>
+<div class="hero">
+  <div class="muro" aria-hidden="true"><div><figure class=marca style="--i:0;aspect-ratio:4/3"><img src="assets/muro/luna.webp" alt=""></figure><figure style="--i:1;aspect-ratio:4/5"><img src="assets/brasa-ciruela.webp" alt=""></figure><figure style="--i:2;aspect-ratio:1"><img src="assets/muro/emir.webp" alt=""></figure><figure class=marca style="--i:3;aspect-ratio:4/5"><img src="assets/muro/fuegos.webp" alt=""></figure></div><div><figure style="--i:4;aspect-ratio:1"><img src="assets/brasa-brasa.webp" alt=""></figure><figure class=marca style="--i:5;aspect-ratio:4/3"><img src="assets/muro/webb.webp" alt=""></figure><figure style="--i:6;aspect-ratio:4/3"><img src="assets/muro/machu.webp" alt=""></figure><figure style="--i:7;aspect-ratio:1"><img src="assets/brasa-clara.webp" alt=""></figure><figure style="--i:8;aspect-ratio:1"><img src="assets/muro/sol.webp" alt=""></figure></div><div><figure class=marca style="--i:9;aspect-ratio:1"><img src="assets/muro/pluton.webp" alt=""></figure><figure style="--i:10;aspect-ratio:4/5"><img src="assets/brasa-noche.webp" alt=""></figure><figure class=marca style="--i:11;aspect-ratio:4/5"><img src="assets/muro/tilos.webp" alt=""></figure><figure style="--i:12;aspect-ratio:4/3"><img src="assets/muro/ciudades.webp" alt=""></figure><figure style="--i:13;aspect-ratio:4/5"><img src="assets/muro/aldrin.webp" alt=""></figure></div><div><figure style="--i:14;aspect-ratio:1"><img src="assets/brasa-mixta.webp" alt=""></figure><figure class=marca style="--i:15;aspect-ratio:4/5"><img src="assets/muro/nieve.webp" alt=""></figure><figure style="--i:16;aspect-ratio:4/3"><img src="assets/brasa-cielo.webp" alt=""></figure><figure style="--i:17;aspect-ratio:1"><img src="assets/muro/columbia.webp" alt=""></figure><figure style="--i:18;aspect-ratio:1"><img src="assets/muro/mandelbrot.webp" alt=""></figure></div></div>
+  <div class="dicho">
+    <h1><span lang="es">Lo que ves, a tu disco.</span><span lang="en">What you see, on your disk.</span></h1>
+    <p><span lang="es">keepit guarda el vídeo, la foto o la página entera que tienes abierta. El archivo original siempre que exista, no la miniatura.</span><span lang="en">keepit saves the video, the photo or the whole page you have open. The original file whenever there is one, not the thumbnail.</span></p>
+    <div class="botones">
+      <a class="boton lleno" href="keepit.zip" data-descarga><span lang="es">Descargar keepit</span><span lang="en">Download keepit</span></a>
+    </div>
+    <small><span lang="es">Gratis y sin cuenta. Versión 3.0.0 para Chrome y Edge.</span><span lang="en">Free, no account. Version 3.0.0 for Chrome and Edge.</span></small>
+  </div>
+</div>
+
+<div class="col">
+  <section class="tarjeta abre">
+    <div><h2><span lang="es">Baja hasta el final. keepit lo recuerda todo.</span><span lang="en">Scroll to the end. keepit remembers it all.</span></h2>
+    <p><span lang="es">Muchas webs borran lo que ya pasó por la pantalla. keepit lo va apuntando mientras bajas, o baja solo por ti, y te entrega el lote completo.</span><span lang="en">Many sites drop whatever has scrolled past. keepit keeps a list while you scroll, or scrolls for you, and hands you the complete batch.</span></p></div>
+    <div class="tela abajo" style="background-image:url(assets/brasa-brasa.webp)"><img src="assets/lote-listo.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit al terminar: un ZIP con diez fotos originales de Wikimedia Commons"></div>
+  </section>
+
+  <section class="tarjeta demo" id="probar" tabindex="-1" style="outline:none">
+    <header>
+      <h2><span lang="es">Pruébalo en este muro</span><span lang="en">Try it on this wall</span></h2>
+      <p class="gris"><span lang="es">Dieciocho archivos reales de Wikimedia Commons con sus datos de verdad. Elige formatos, cambia el orden y marca los que quieras, como en el panel.</span><span lang="en">Eighteen real files from Wikimedia Commons with their actual data. Pick formats, change the order and tick the ones you want, as in the panel.</span></p>
+    </header>
+    <div class="controles">
+      <div class="fichas" id="fichas" role="group" aria-label="Formato / Format"></div>
+      <div class="fichas orden" id="orden" role="group" aria-label="Orden / Order">
+        <button type="button" data-o="pagina"><span lang="es" style="all:unset">Página</span><span lang="en" style="all:unset">Page</span></button>
+        <button type="button" data-o="usos"><span lang="es" style="all:unset">Más usados</span><span lang="en" style="all:unset">Most used</span></button>
+        <button type="button" data-o="fecha"><span lang="es" style="all:unset">Más recientes</span><span lang="en" style="all:unset">Newest</span></button>
+        <button type="button" data-o="mb"><span lang="es" style="all:unset">Más grandes</span><span lang="en" style="all:unset">Largest</span></button>
+      </div>
+    </div>
+    <ul id="galeria"></ul>
+    <div class="suma">
+      <p aria-live="polite" id="suma"></p>
+      <button class="boton" type="button" id="todos"></button>
+    </div>
+  </section>
+
+  <section class="tarjeta original">
+    <div>
+      <h2><span lang="es">La web enseña una copia. keepit baja el original.</span><span lang="en">The site shows a copy. keepit gets the original.</span></h2>
+      <p class="gris"><span lang="es">Reconoce la dirección de la miniatura y le quita lo que la encoge. Si el original no existe, guarda la mejor copia que haya.</span><span lang="en">It recognises the thumbnail’s address and strips what shrinks it. If there is no original, it saves the best copy available.</span></p>
+      <p class="dir">cdn.cosmos.so/b5b1e220…<s>?format=webp&amp;w=400</s></p>
+    </div>
+    <div class="compara">
+      <img src="assets/vista.webp" width="141" height="94" loading="lazy" alt="">
+      <img src="assets/nitida.webp" width="1200" height="800" loading="lazy" alt="Espejo del telescopio James Webb y un técnico, ampliado / James Webb telescope mirror and a technician, enlarged" style="z-index:-1">
+      <input type="range" min="2" max="98" value="50" aria-label="Comparar la miniatura con el original / Compare thumbnail and original">
+      <i></i>
+      <span class="a">400 px</span><span class="b">Original, 4256 px</span>
+    </div>
+  </section>
+
+  <section class="tarjeta media">
+    <div class="dicho">
+      <h2><span lang="es">Lo más visto, primero</span><span lang="en">Most viewed first</span></h2>
+      <p class="gris"><span lang="es">Ordena un perfil o un canal por vistas, likes, comentarios o fecha, y baja solo los diez mejores. Los archivos salen numerados en ese orden.</span><span lang="en">Sort a profile or a channel by views, likes, comments or date, and download just the top ten. Files come out numbered in that order.</span></p>
+    </div>
+    <div class="tela" style="background-image:url(assets/brasa-cielo.webp)"><img src="assets/orden-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con los vídeos del canal de Blender ordenados por vistas"></div>
+  </section>
+  <section class="tarjeta media">
+    <div class="dicho">
+      <h2><span lang="es">Solo el formato que buscas</span><span lang="en">Only the format you need</span></h2>
+      <p class="gris"><span lang="es">JPG, PNG, WebP, SVG, GIF o MP4: uno o varios a la vez, según el archivo de verdad y no por lo que diga su nombre.</span><span lang="en">JPG, PNG, WebP, SVG, GIF or MP4: one or several at once, read from the actual file and not from its name.</span></p>
+    </div>
+    <div class="tela" style="background-image:url(assets/brasa-ciruela.webp)"><img src="assets/lote-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con 52 fotos JPG de Islandia elegidas en Wikimedia Commons"></div>
+  </section>
+
+  <section class="tarjeta cine" id="video">
+    <video lang="es" data-sonido controls muted playsinline preload="none" poster="assets/keepit-es.webp" src="assets/keepit-es.mp4" aria-label="Vídeo de presentación de keepit, con música y sin voz"></video>
+    <video lang="en" data-sonido controls muted playsinline preload="none" poster="assets/keepit-en.webp" src="assets/keepit-en.mp4" aria-label="keepit presentation video, music only"></video>
+  </section>
+
+  <section class="tarjeta media">
+    <div class="dicho">
+      <h2><span lang="es">El vídeo que estás viendo</span><span lang="en">The video you are watching</span></h2>
+      <p class="gris"><span lang="es">Un botón lo guarda en la mejor calidad que haya, o en la que marques. YouTube, Instagram, TikTok, X, Vimeo, Reddit y las demás webs que conoce yt-dlp.</span><span lang="en">One button saves it in the best quality there is, or the one you set. YouTube, Instagram, TikTok, X, Vimeo, Reddit and the other sites yt-dlp knows.</span></p>
+    </div>
+    <div class="tela abajo" style="background-image:url(assets/brasa-mixta.webp)"><img src="assets/youtube-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con Big Buck Bunny abierto en YouTube y el botón Grabar este vídeo"></div>
+  </section>
+  <section class="tarjeta media">
+    <div class="dicho">
+      <h2><span lang="es">La foto abierta, arriba</span><span lang="en">The open photo, on top</span></h2>
+      <p class="gris"><span lang="es">keepit mira qué ocupa el centro de la pantalla y lo pone lo primero, ya marcado. Un clic y está guardada.</span><span lang="en">keepit looks at what fills the centre of the screen and puts it first, already ticked. One click and it is saved.</span></p>
+    </div>
+    <div class="tela" style="background-image:url(assets/brasa-clara.webp)"><img src="assets/wikipedia-panel.webp" width="760" height="1448" loading="lazy" alt="Panel de keepit con la foto de un pavo real abierta en Wikipedia"></div>
+  </section>
+
+  <section class="tarjeta breve"><h3><span lang="es">Biblioteca local</span><span lang="en">Local library</span></h3><p><span lang="es">Guarda medios y textos en carpetas, muévelos en lote y encuéntralos sin conexión.</span><span lang="en">Keep media and text in folders, move them in batches and find them offline.</span></p></section>
+  <section class="tarjeta breve"><h3><span lang="es">Voz a texto</span><span lang="en">Speech to text</span></h3><p><span lang="es">Transcribe en tu equipo, o baja los subtítulos de YouTube en TXT o SRT.</span><span lang="en">Transcribe on your computer, or save YouTube captions as TXT or SRT.</span></p></section>
+  <section class="tarjeta breve"><h3><span lang="es">Hasta 16 trozos a la vez</span><span lang="en">Up to 16 parts at once</span></h3><p><span lang="es">Cada vídeo se parte, baja en paralelo y se une al final, si el sitio lo permite.</span><span lang="en">Each video is split, downloaded in parallel and joined at the end, if the site allows it.</span></p></section>
+
+  <section class="tarjeta dos" id="instalar" tabindex="-1" style="outline:none">
+    <h2><span lang="es">Instalar</span><span lang="en">Install</span></h2>
+    <ol class="pasos">
+      <li><h3><span lang="es">Descarga y descomprime</span><span lang="en">Download and unzip</span></h3><p><span lang="es">Deja la carpeta en un sitio fijo: el navegador la usa desde ahí.</span><span lang="en">Keep the folder somewhere permanent: the browser runs it from there.</span></p></li>
+      <li><h3><span lang="es">Activa el modo de desarrollador</span><span lang="en">Turn on Developer mode</span></h3><p><span lang="es">Está en <code>chrome://extensions</code>, o en <code>edge://extensions</code> si usas Edge.</span><span lang="en">It is in <code>chrome://extensions</code>, or <code>edge://extensions</code> on Edge.</span></p></li>
+      <li><h3><span lang="es">Carga la carpeta</span><span lang="en">Load the folder</span></h3><p><span lang="es">Pulsa «Cargar descomprimida» y elige la carpeta <code>keepit</code>.</span><span lang="en">Press “Load unpacked” and choose the <code>keepit</code> folder.</span></p></li>
+      <li><h3><span lang="es">Activa los vídeos</span><span lang="en">Enable videos</span></h3><p><span lang="es">En Windows, abre una vez <code>motor\instalar.bat</code> y vuelve a cargar la extensión. Necesita <a href="https://www.python.org/downloads/">Python</a>.</span><span lang="en">On Windows, open <code>motor\instalar.bat</code> once and reload the extension. It needs <a href="https://www.python.org/downloads/">Python</a>.</span></p></li>
+      <li><h3><span lang="es">Abre el panel</span><span lang="en">Open the panel</span></h3><p><span lang="es">Con el icono o con <code>Alt+Shift+A</code>.</span><span lang="en">With the icon or <code>Alt+Shift+A</code>.</span></p></li>
+    </ol>
+  </section>
+
+  <section class="tarjeta dos">
+    <h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2>
+    <dl>
+      <div><dt><span lang="es">Qué no baja</span><span lang="en">What it can’t download</span></dt><dd><span lang="es">Vídeos con DRM como los de Netflix o Disney+, emisiones en directo y vídeos que exigen iniciar sesión, salvo los de Instagram.</span><span lang="en">DRM-protected videos such as Netflix or Disney+, live broadcasts and videos that need you to sign in, except Instagram’s.</span></dd></div>
+      <div><dt><span lang="es">Las cifras</span><span lang="en">The numbers</span></dt><dd><span lang="es">El orden por vistas o likes usa lo que la propia web ya ha cargado. Si un sitio no enseña un dato, esa orden sale desactivada.</span><span lang="en">Sorting by views or likes uses what the site has already loaded. If a site doesn’t show a figure, that order is turned off.</span></dd></div>
+      <div><dt><span lang="es">Sin Windows</span><span lang="en">Without Windows</span></dt><dd><span lang="es">Bajan las imágenes, los GIF y los archivos de vídeo directos. El motor para YouTube y similares solo se instala en Windows.</span><span lang="en">Images, GIFs and direct video files still download. The engine for YouTube and similar sites installs only on Windows.</span></dd></div>
+      <div><dt><span lang="es">Tus datos</span><span lang="en">Your data</span></dt><dd><span lang="es">keepit no tiene servidor ni analítica. Para encontrar los medios puede leer las páginas que visitas, y las descargas van directas del sitio a tu equipo.</span><span lang="en">keepit has no server and no analytics. To find media it can read the pages you visit, and downloads go straight from the site to your computer.</span></dd></div>
+      <div><dt><span lang="es">Uso responsable</span><span lang="en">Fair use</span></dt><dd><span lang="es">Guarda solo lo que tengas derecho a guardar y respeta las normas de cada sitio. El panel está en español.</span><span lang="en">Save only what you have the right to save, and follow each site’s rules. The panel is in Spanish for now.</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="tarjeta cierre">
+    <img src="assets/keepit-oscuro.svg" alt="" width="160" height="44">
+    <h2><span lang="es">Quédate con lo que ves.</span><span lang="en">Keep what you see.</span></h2>
+    <div class="botones">
+      <a class="boton lleno" href="keepit.zip" data-descarga><span lang="es">Descargar keepit</span><span lang="en">Download keepit</span></a>
+      <a class="boton" href="mailto:eyverop@gmail.com?subject=Acceso%20a%20keepit"><span lang="es">Pedir acceso al código</span><span lang="en">Request the source code</span></a>
+      <a class="boton" href="mailto:eyverop@gmail.com?subject=keepit%20-%20Error"><span lang="es">Avisar de un error</span><span lang="en">Report a bug</span></a>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p><span lang="es">Hecho por <a href="https://eyver.top/">eyverop</a>.</span><span lang="en">Made by <a href="https://eyver.top/">eyverop</a>.</span></p>
+  <p><span lang="es">Música del vídeo: Violin, de Infraction. Capturas de páginas públicas: Wikimedia Commons, Wikipedia (pavo real de Wilfredo Rodríguez, CC0) y YouTube (Big Buck Bunny y canal de Blender Foundation). keepit no tiene relación con los sitios que aparecen.</span><span lang="en">Video music: Violin by Infraction. Screenshots of public pages: Wikimedia Commons, Wikipedia (peacock by Wilfredo Rodríguez, CC0) and YouTube (Big Buck Bunny and the Blender Foundation channel). keepit is not affiliated with the sites shown.</span></p>
+  <details><summary><span lang="es">Créditos de las imágenes del muro</span><span lang="en">Credits for the wall images</span></summary><p id="creditos"></p>
+  <p><span lang="es">Todas en dominio público o CC0. «Más usados» cuenta los artículos de Wikimedia que usan cada archivo, a 23 de diciembre de 2026. En las capturas del lote: fotos de Islandia de Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0).</span><span lang="en">All public domain or CC0. “Most used” counts the Wikimedia articles using each file, as of 23 December 2026. In the batch screenshots: photos of Iceland by Chmee2 (CC BY 3.0), Ira Goldstein (CC BY-SA 3.0), Jakub Hałun (CC BY 4.0), Martin Falbisoner (CC BY-SA 4.0), Roger McLassus (CC BY-SA 3.0), ThibautRe (CC BY-SA 4.0), Bar Harel (CC BY-SA 4.0), Villy Fink Isaksen (CC BY-SA 4.0).</span></p></details>
+</footer>
+
+<script>
+const D = [{"id": "webb", "f": "JPG", "w": 4256, "h": 2832, "mb": 10.1, "usos": 100, "fecha": "2017-11-16", "t": "James Webb Primary Mirror", "a": "NASA/MSFC/David Higginbotham"},
+  {"id": "tilos", "f": "PNG", "w": 2214, "h": 2774, "mb": 11.4, "usos": 53, "fecha": "2015-07-20", "t": "Les Tilleuls à Poissy", "a": "Claude Monet"},
+  {"id": "pluton", "f": "JPG", "w": 8000, "h": 8000, "mb": 29.0, "usos": 358, "fecha": "2022-05-25", "t": "Pluto-01 Stern 03 Pluto Color TXT", "a": "NASA / Johns Hopkins University Applied Physics Laboratory /"},
+  {"id": "flor", "f": "SVG", "w": 739, "h": 427, "mb": 0.1, "usos": 173, "fecha": "2026-01-25", "t": "Mature flower diagram", "a": "Mariana Ruiz LadyofHats"},
+  {"id": "columbia", "f": "JPG", "w": 6084, "h": 6084, "mb": 5.0, "usos": 1106, "fecha": "2019-10-02", "t": "Space Shuttle Columbia launching", "a": "NASA"},
+  {"id": "teseracto", "f": "GIF", "w": 256, "h": 256, "mb": 0.7, "usos": 345, "fecha": "2007-02-27", "t": "8-cell-simple", "a": "JasonHise at English Wikipedia"},
+  {"id": "sol", "f": "JPG", "w": 4044, "h": 3860, "mb": 12.4, "usos": 0, "fecha": "2010-08-31", "t": "The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819", "a": "NASA/SDO (AIA)"},
+  {"id": "ciudades", "f": "JPG", "w": 4800, "h": 2400, "mb": 4.2, "usos": 441, "fecha": "2014-04-02", "t": "Earth's City Lights by DMSP, 1994-1995 (large)", "a": "Data: Marc Imhoff/NASA GSFC, Christopher Elvidge/NOAA NGDC; "},
+  {"id": "nieve", "f": "PNG", "w": 2400, "h": 3600, "mb": 10.7, "usos": 108, "fecha": "2005-08-06", "t": "Snow crystals 2b", "a": "Electron and Confocal Microscopy Laboratory, Agricultural Re"},
+  {"id": "fuegos", "f": "JPG", "w": 8919, "h": 6683, "mb": 66.6, "usos": 149, "fecha": "2016-12-07", "t": "NASA Unveils Celestial Fireworks as Official Hubble 25th Anniversary Image", "a": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), A. Nota (E"},
+  {"id": "emir", "f": "PNG", "w": 3307, "h": 2859, "mb": 15.1, "usos": 178, "fecha": "2005-04-11", "t": "Prokudin-Gorskii-19-v2", "a": "Sergei Prokudin-Gorskii"},
+  {"id": "libracion", "f": "GIF", "w": 356, "h": 334, "mb": 1.0, "usos": 727, "fecha": "2005-09-16", "t": "Lunar libration with phase2", "a": "Tomruen"},
+  {"id": "luna", "f": "JPG", "w": 5568, "h": 3712, "mb": 1.2, "usos": 8, "fecha": "2026-04-07", "t": "A New View of the Moon", "a": "NASA"},
+  {"id": "mandelbrot", "f": "PNG", "w": 10000, "h": 10000, "mb": 38.3, "usos": 9, "fecha": "2026-05-19", "t": "Mandelbrot Set Image 94", "a": "Aokoroko"},
+  {"id": "machu", "f": "PNG", "w": 3072, "h": 1910, "mb": 6.7, "usos": 65, "fecha": "2024-08-24", "t": "Machu Picchu", "a": "Hiram Bingham III"},
+  {"id": "mapa", "f": "SVG", "w": 3612, "h": 2508, "mb": 1.5, "usos": 73, "fecha": "2016-03-11", "t": "Nueva Esparta Mapa Vial", "a": "Wilfredo Rodríguez (Wilfredor)"},
+  {"id": "aldrin", "f": "JPG", "w": 10569, "h": 12612, "mb": 115.3, "usos": 82, "fecha": "2025-07-28", "t": "Buzz Aldrin and Apollo 11 Lunar Lander, AS11-40-5927", "a": "Neil Armstrong"},
+  {"id": "saturno", "f": "JPG", "w": 6000, "h": 2500, "mb": 2.2, "usos": 25, "fecha": "2018-02-20", "t": "PIA17218 – A Farewell to Saturn, Brightened Version", "a": "NASA / JPL-Caltech / Space Science Institute"}]
+const raiz = document.documentElement, $ = (s) => document.querySelector(s), es = () => raiz.lang === 'es'
+const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
+const formatos = new Set(), elegidos = new Set(['pluton', 'webb', 'nieve'])
+let orden = 'pagina'
+const num = (n, d = 0) => n.toLocaleString(raiz.lang, { minimumFractionDigits: d, maximumFractionDigits: d })
+const dato = (d) => (orden === 'usos' ? num(d.usos) : orden === 'fecha' ? new Date(d.fecha + 'T12:00').toLocaleDateString(raiz.lang, { month: 'short', year: 'numeric' }) : orden === 'mb' ? `${num(d.mb, 1)} MB` : d.f)
+const visibles = () => {
+  const v = D.filter((d) => !formatos.size || formatos.has(d.f))
+  return orden === 'pagina' ? v : v.sort((a, b) => (b[orden] > a[orden] ? 1 : -1))
+}
+const piezas = new Map(D.map((d) => {
+  const li = document.createElement('li'), b = document.createElement('button'), i = new Image(), t = document.createElement('b')
+  Object.assign(i, { src: `assets/muro/${d.id}.webp`, alt: d.t, loading: 'lazy' })
+  b.type = 'button'; b.dataset.f = d.f; b.append(i, t); li.append(b)
+  b.onclick = () => { elegidos.has(d.id) ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
+  return [d.id, li]
+}))
+function cifras() {
+  const v = visibles(), m = v.filter((d) => elegidos.has(d.id)), mb = m.reduce((s, d) => s + d.mb, 0)
+  for (const [id, li] of piezas) li.firstChild.setAttribute('aria-pressed', elegidos.has(id))
+  $('#suma').innerHTML = es() ? `<strong>${m.length} de ${v.length}</strong> elegidos, ${num(mb, 1)} MB en originales` : `<strong>${m.length} of ${v.length}</strong> selected, ${num(mb, 1)} MB of originals`
+  const todo = m.length === v.length
+  $('#todos').textContent = es() ? (todo ? 'Quitar todos' : `Elegir los ${v.length}`) : (todo ? 'Clear all' : `Select all ${v.length}`)
+}
+function pinta(mueve) {
+  const antes = new Map([...piezas].filter(([, li]) => li.isConnected).map(([id, li]) => [id, li.getBoundingClientRect()]))
+  const v = visibles()
+  $('#galeria').replaceChildren(...v.map((d) => { const li = piezas.get(d.id); li.querySelector('b').textContent = dato(d); return li }))
+  if (mueve && !quieto) for (const d of v) {
+    const li = piezas.get(d.id), a = antes.get(d.id), z = li.getBoundingClientRect()
+    li.animate(a ? [{ transform: `translate(${a.left - z.left}px,${a.top - z.top}px)` }, { transform: 'none' }] : [{ opacity: 0, transform: 'scale(.86)' }, { opacity: 1, transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' })
+  }
+  for (const b of $('#fichas').children) b.setAttribute('aria-pressed', formatos.has(b.dataset.f))
+  for (const b of $('#orden').children) b.setAttribute('aria-pressed', b.dataset.o === orden)
+  cifras()
+}
+for (const f of ['JPG', 'PNG', 'SVG', 'GIF']) {
+  const b = document.createElement('button')
+  b.type = 'button'; b.dataset.f = f; b.innerHTML = `${f}<span>${D.filter((d) => d.f === f).length}</span>`
+  b.onclick = () => { formatos.has(f) ? formatos.delete(f) : formatos.add(f); pinta(true) }
+  $('#fichas').append(b)
+}
+for (const b of $('#orden').children) b.onclick = () => { orden = b.dataset.o; pinta(true) }
+$('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
+$('#creditos').textContent = D.map((d) => `${d.t} (${d.a})`).join('; ') + '.'
+$('.compara input').oninput = (e) => e.target.parentElement.style.setProperty('--x', e.target.value + '%')
+$('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('keepit-idioma', raiz.lang) } catch {} ; pinta() }
+// Los saltos no dejan # en la dirección. Quien descarga necesita los pasos justo después.
+const ir = (id) => { const s = document.getElementById(id); s.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }) }
+for (const a of document.querySelectorAll('[data-ir]')) a.onclick = (e) => { e.preventDefault(); ir(a.hash.slice(1)) }
+for (const a of document.querySelectorAll('[data-descarga]')) a.addEventListener('click', () => ir('instalar'))
+pinta()
+</script>
+<script src="assets/vidrio.js"></script>
+<script src="assets/autoplay.js"></script>
+</body>
+</html>

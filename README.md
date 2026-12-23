@@ -31,6 +31,7 @@ The site is one static page with no build step and no framework. The index lists
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
+| Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -42,6 +43,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Talktype](https://eyver.top/talktype/).** Local voice dictation for Windows, in Rust: press a key, speak, and the text lands wherever the cursor is, with no account or server.
 
 **[Checkout](https://eyver.top/checkout/).** The till for a neighbourhood shop, on a phone: scan, charge, hand over the receipt and close the day, even offline.
+
+**[Keepit](https://eyver.top/keepit/).** A Chrome extension that saves the video, the photo or the whole page you have open, in the original files and ordered by views, likes or date.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">

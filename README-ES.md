@@ -31,6 +31,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
 | Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
+| Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -42,6 +43,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Talktype](https://eyver.top/talktype/).** Dictado por voz local para Windows, en Rust: pulsas una tecla, hablas y el texto aparece donde esté el cursor, sin cuenta ni servidor.
 
 **[Checkout](https://eyver.top/checkout/).** La caja de una tienda de barrio, en el celular: escanear, cobrar, entregar el recibo y cerrar el día, incluso sin conexión.
+
+**[Keepit](https://eyver.top/keepit/).** Extensión de Chrome que guarda el vídeo, la foto o la página entera que tienes abierta, en los archivos originales y por orden de vistas, likes o fecha.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

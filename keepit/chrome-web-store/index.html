@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>keepit · Chrome Web Store</title>
+  <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Host Grotesk"; src: url(../assets/host-grotesk.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100dvh; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 5vw, 64px); color: #f7f1ea; background: linear-gradient(90deg, rgb(20 17 15 / .82), rgb(20 17 15 / .3)), #14110f url(../assets/brasa-noche.webp) center/cover; font: 400 19px/1.45 "Host Grotesk", system-ui, sans-serif; }
+    img { display: block; height: 40px; }
+    h1 { font-size: clamp(56px, 13vw, 168px); font-weight: 400; line-height: .95; letter-spacing: -.05em; }
+    p { max-width: 40ch; margin: 26px 0 30px; }
+    .bajar { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 28px; background: #ff4a1c; color: #14110f; font-weight: 600; text-decoration: none; }
+    .bajar:hover { background: #ff6941; }
+    a:focus-visible { outline: 3px solid #f7f1ea; outline-offset: 4px; }
+    html[lang="es"] [lang="en"], html[lang="en"] [lang="es"] { display: none; }
+  </style>
+</head>
+<body>
+  <a href="../" aria-label="keepit"><img src="../assets/keepit-oscuro.svg" alt=""></a>
+  <main>
+    <h1><span lang="es">Muy pronto.</span><span lang="en">Coming soon.</span></h1>
+    <p><span lang="es">keepit todavía no está en Chrome Web Store. Mientras tanto se instala desde el ZIP en un minuto.</span><span lang="en">keepit is not on the Chrome Web Store yet. Meanwhile, you can install it from the ZIP in a minute.</span></p>
+    <a class="bajar" href="../keepit.zip" download><span lang="es">Descargar keepit</span><span lang="en">Download keepit</span></a>
+  </main>
+  <script>if (new URLSearchParams(location.search).get('lang') === 'en' || (!location.search && !navigator.language.startsWith('es'))) document.documentElement.lang = 'en'</script>
+</body>
+</html>
