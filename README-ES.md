@@ -30,6 +30,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | :-- | :-- |
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
+| Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -39,6 +40,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Monad](https://monad.lat).** App web instalable para entrenadores de fuerza y sus atletas: programación, competencias, nutrición y cobros para el entrenador; registro de series y comidas para el atleta, sin conexión.
 
 **[Talktype](https://eyver.top/talktype/).** Dictado por voz local para Windows, en Rust: pulsas una tecla, hablas y el texto aparece donde esté el cursor, sin cuenta ni servidor.
+
+**[Checkout](https://eyver.top/checkout/).** La caja de una tienda de barrio, en el celular: escanear, cobrar, entregar el recibo y cerrar el día, incluso sin conexión.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

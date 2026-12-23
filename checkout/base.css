@@ -1,0 +1,66 @@
+/* Tokens, texto, botones y el recibo: los comparten la portada y la app. */
+@font-face { font-family: Inter; src: url(fuentes/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --fondo: #f5f5f7; --carta: #ffffff; --relleno: #ececf0; --linea: #e2e2e7;
+  --tinta: #1d1d1f; --tinta-2: #6e6e73;
+  --verde: #0a7a4f; --sobre-verde: #ffffff; --verde-suave: #e3f2eb;
+  --alerta: #c4320a;
+  --mostrador: #07583a;
+  --r-s: 12px; --r-m: 18px; --r-l: 28px;
+  --mv-sale: cubic-bezier(.32, .72, 0, 1);
+  --mv-portada: cubic-bezier(.45, 0, .55, 1);
+  --fuente: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #000000; --carta: #1c1c1e; --relleno: #2c2c2e; --linea: #333336;
+    --tinta: #f5f5f7; --tinta-2: #a1a1a6;
+    --verde: #30d18c; --sobre-verde: #04130c; --verde-suave: #12301f;
+    --alerta: #ff8a66;
+    --mostrador: #063f2a;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--fondo); color: var(--tinta); font: 400 1rem/1.5 var(--fuente); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -.025em; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+a { color: var(--verde); }
+small { font-size: .8125rem; color: var(--tinta-2); }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--relleno); color: var(--tinta); font-weight: 600; text-decoration: none; cursor: pointer; transition: transform 150ms var(--mv-sale), background-color 150ms var(--mv-sale), opacity 150ms; }
+.btn:hover { background: color-mix(in srgb, var(--relleno), var(--tinta) 7%); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { border-radius: 999px; }
+.btn:disabled { opacity: .45; cursor: default; transform: none; }
+.btn.p { background: var(--verde); color: var(--sobre-verde); }
+.btn.p:hover { background: color-mix(in srgb, var(--verde), #000 10%); }
+.btn.peligro { color: var(--alerta); }
+.btn.grande { min-height: 54px; padding: 14px 28px; font-size: 1.0625rem; }
+.ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* El recibo: la firma de Checkout. Sale de una ranura y termina en dientes. */
+.ranura { position: relative; width: 100%; max-width: 320px; padding-top: 7px; }
+.ranura::before { content: ""; position: absolute; inset: 0 -14px auto; height: 14px; border-radius: 7px; background: #011a10; box-shadow: inset 0 1px 2px #0008; }
+.ranura > div { position: relative; overflow: hidden; padding-bottom: 14px; }
+.tira { padding: 26px 22px 30px; background: #fff; color: #1d1d1f; font-size: .875rem; line-height: 1.35; font-variant-numeric: tabular-nums;
+  --d: 9px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--d)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--d)) 100%; }
+.tira b { font-weight: 650; }
+.tira p { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.tira .c { display: block; text-align: center; }
+.tira small { color: #6e6e73; }
+.tira hr { border: 0; border-top: 1.5px dashed #c7c7cc; margin: 12px 0; }
+.tira .t { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.imprime .tira { animation: imprime 1.5s linear both; }
+@keyframes imprime { /* a tirones, como una térmica */
+  0% { transform: translateY(-100%); } 14% { transform: translateY(-80%); } 20% { transform: translateY(-80%); }
+  38% { transform: translateY(-52%); } 44% { transform: translateY(-52%); } 64% { transform: translateY(-24%); }
+  70% { transform: translateY(-24%); } 100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

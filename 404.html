@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>EYVER GOMEZ</title>
 <script>
-// Any unknown path opens the portfolio, which reads the route from the URL.
-fetch('/index.html').then(r => r.text()).then(h => { document.open(); document.write(h); document.close(); });
+// Apps published inside this site keep their own routes (rutas.json); any other unknown path opens the portfolio, which reads the route from the URL.
+const p = location.pathname, app = ['checkout'].find(a => p.startsWith(`/${a}/`));
+const pagina = app
+  ? fetch(`/${app}/rutas.json`).then(r => r.json()).then(R => R.find(([g]) => new RegExp(g).test(p.slice(app.length + 1)))?.[1])
+  : Promise.resolve('/index.html');
+pagina.then(u => u ? fetch(u).then(r => r.text()) : '<h1>404</h1>').then(h => { document.open(); document.write(h); document.close(); });
 </script></head></html>

@@ -30,6 +30,7 @@
 | :-- | :-- |
 | Monad | [`/p/monad`](https://eyver.top/p/monad/) |
 | Talktype | [`/p/talktype`](https://eyver.top/p/talktype/) |
+| Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -39,6 +40,8 @@
 **[Monad](https://monad.lat)。** 面向力量教练及其运动员的可安装网页应用：教练端负责训练计划、比赛、营养和收费，运动员端可离线记录训练组和饮食。
 
 **[Talktype](https://eyver.top/talktype/)。** 用 Rust 编写的 Windows 本地语音输入：按下按键、说话，文字就出现在光标处，无需账号或服务器。
+
+**[Checkout](https://eyver.top/checkout/)。** 社区小店的手机收银台：扫码、收款、出小票、日结，断网也能用。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">

@@ -1,0 +1,43 @@
+// Tienda ficticia para probar sin cuenta, para las capturas y para el video.
+import { mover } from './caja.js';
+import { PRUEBA_VACIA, vender } from './logica.js';
+
+export const cuentaDemo = () => ({
+  v: 1, demo: true,
+  usuarios: [{ id: 'u0', nombre: 'Camila', rol: 'dueno' }, { id: 'u1', nombre: 'Andrés', rol: 'vendedor' }, { id: 'u2', nombre: 'Laura', rol: 'vendedor' }],
+});
+
+export function demo() {
+  const db = PRUEBA_VACIA();
+  db.tienda = { nombre: 'Tienda La Esquina', nit: '900.000.000-0', direccion: 'Calle 10 # 4-21', telefono: '300 000 0000', papel: 58 };
+  const P = [
+    ['Arroz 500 g', '7700001', 2600, 0, 90], ['Panela 1 kg', '7700002', 5200, 0, 60], ['Café molido 250 g', '7700003', 9800, 5, 44],
+    ['Gaseosa 1,5 L', '7700004', 6500, 19, 25], ['Jabón de baño', '7700005', 3200, 19, 70], ['Leche 1 L', '7700006', 4300, 0, 33],
+    ['Galletas surtidas', '7700007', 4800, 19, 80], ['Aceite 900 ml', '7700008', 11500, 19, 48], ['Huevos x 12', '7700009', 8900, 0, 40],
+  ];
+  db.productos = P.map(([nombre, codigo, precio, iva, stock], i) => ({ id: 'p' + i, nombre, codigo, precio, iva, stock, minimo: 5 }));
+  db.clientes = [{ id: 'c0', nombre: 'Doña Marta', telefono: '3000000001' }, { id: 'c1', nombre: 'Don Julio', telefono: '3000000002' }];
+  const { usuarios } = cuentaDemo();
+  const hoy = new Date();
+  const venta = (ids, metodo, cliente, dias, u) => {
+    const items = ids.map(([i, cant]) => ({ ...db.productos[i], cant }));
+    const total = items.reduce((s, x) => s + x.precio * x.cant, 0);
+    // Las de hoy, a esta misma hora: nunca caen en ayer
+    const fecha = dias ? new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() - dias, 11, 20).getTime() : hoy.getTime();
+    vender(db, items, { efectivo: 0, tarjeta: 0, transferencia: 0, fiado: 0, [metodo]: total }, cliente, fecha, { id: usuarios[u].id, nombre: usuarios[u].nombre });
+  };
+  venta([[2, 4], [8, 6], [0, 10]], 'efectivo', null, 6, 1);
+  venta([[7, 5], [6, 8]], 'tarjeta', null, 5, 2);
+  venta([[1, 6], [4, 8], [0, 12]], 'efectivo', null, 4, 1);
+  venta([[2, 7], [5, 10]], 'transferencia', null, 3, 0);
+  venta([[8, 8], [3, 9], [7, 3]], 'efectivo', null, 2, 2);
+  venta([[2, 9], [6, 10], [1, 8]], 'tarjeta', null, 1, 1);
+  mover(db, { tipo: 'conteo', piezas: { 20000: 2, 10000: 3, 5000: 4, 2000: 5, 1000: 12, 500: 10, 200: 15 }, quien: { id: 'u1', nombre: 'Andrés' }, fecha: hoy.getTime() - 1 });
+  venta([[0, 6], [1, 4], [2, 2]], 'efectivo', null, 0, 1);
+  venta([[8, 3], [6, 4]], 'transferencia', null, 0, 2);
+  venta([[7, 2], [5, 4]], 'fiado', 'c0', 0, 1);
+  venta([[3, 5], [4, 2]], 'tarjeta', null, 0, 0);
+  venta([[3, 7], [5, 15]], 'efectivo', null, 0, 2);
+  venta([[0, 2], [1, 1]], 'fiado', 'c1', 0, 1);
+  return db;
+}
