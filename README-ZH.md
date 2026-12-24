@@ -33,6 +33,7 @@
 | Checkout | [`/p/checkout`](https://eyver.top/p/checkout/) |
 | Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
+| Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -48,6 +49,8 @@
 **[Keepit](https://eyver.top/keepit/)。** Chrome 扩展：保存你打开的视频、照片或整个页面的原始文件，并可按播放量、点赞或日期排序。
 
 **[Voice Studio](https://voicestudioes.web.app/)。** 像聊天一样使用的语音工作室：写好脚本，选择 ElevenLabs 声音或在浏览器中克隆的声音，每次生成的音频都连同字幕一起保存。
+
+**[Offtune](https://offtunefm.web.app/)。** 网页音乐播放器：把音乐保存在你的电脑上，离线播放，歌词同步，并按风格和情绪生成混音。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
