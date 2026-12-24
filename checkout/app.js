@@ -273,16 +273,16 @@ const fechaHora = f => new Date(f).toLocaleString('es-CO', { dateStyle: 'short',
 // La foto propia manda; la del catálogo guardada antes cede a su versión sobre blanco.
 const fotoDe = p => { const c = p.codigo && K.deCodigo(p.codigo)?.foto; return K.fotoSegura(p.foto && !p.foto.startsWith('data:') && c?.startsWith('/') ? c : p.foto ?? c); };
 const mini = p => {
-  const f = fotoDe(p), i = esc(([...p.nombre][0] || '').toUpperCase());
-  return f ? `<img class="mini" src="${f}" alt="" loading="lazy" data-i="${i}">` : `<span class="mini" aria-hidden="true">${i}</span>`;
+  const f = fotoDe(p), tipo = K.tipoDe(p.nombre);
+  return f ? `<img class="mini" src="${f}" alt="" loading="lazy" data-tipo="${tipo}">` : `<span class="mini" aria-hidden="true">${ic(tipo)}</span>`;
 };
 document.addEventListener('load', e => { if (e.target.matches?.('img.mini')) e.target.classList.add('cargada'); }, true);
-document.addEventListener('error', e => { // sin internet o sin foto: queda la inicial
+document.addEventListener('error', e => { // sin internet: queda el dibujo
   if (!e.target.matches?.('img.mini')) return;
   const s = document.createElement('span');
   s.className = 'mini';
   s.ariaHidden = 'true';
-  s.textContent = e.target.dataset.i;
+  s.innerHTML = ic(e.target.dataset.tipo);
   e.target.replaceWith(s);
 }, true);
 const soloDueno = () => { if (!soyDueno()) throw new Error('Esto solo lo hace quien administra la tienda'); };
@@ -527,7 +527,7 @@ function pintarCatalogo(q, despues) {
   const hay = K.buscar(q, 24, mios);
   $('#catalogo').innerHTML = hay.length ? `<section><h2>Del catálogo</h2><p class="ayuda">${K.cuantos().toLocaleString('es-CO')} productos de Latinoamérica con su código. Toca uno y ponle tu precio.</p>
     <div class="teclas">${hay.map(p => `<button data-codigo="${esc(p.codigo)}">${mini(p)}<b>${esc(p.nombre)}</b><small>Poner precio</small></button>`).join('')}</div>
-    <p><small>Datos y fotos de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> y sus proyectos hermanos, con licencias ODbL y CC BY-SA.</small></p></section>`
+    <p><small>Datos de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> y sus proyectos hermanos, con licencia ODbL. Las fotos son de tiendas en línea: <a href="/#creditos" target="_blank">créditos</a>.</small></p></section>`
     : q && !$('#lista [data-id]') ? '<p class="ayuda">Tampoco está en el catálogo. Escanea su código o créalo en Productos.</p>' : '';
   clic('#catalogo button', b => proponer(b.dataset.codigo, despues));
 }
@@ -873,7 +873,7 @@ function editarProducto(p = {}, despues) {
     }
     despues?.(nuevo);
   });
-  const verFoto = () => { $('#foto').innerHTML = mini({ nombre: p.nombre || '?', foto: K.fotoGrande(foto) }); $('#sin-foto').hidden = !foto; };
+  const verFoto = () => { $('#foto').innerHTML = mini({ nombre: p.nombre || '?', foto }); $('#sin-foto').hidden = !foto; };
   $('#archivo').onchange = async e => {
     if (!e.target.files[0]) return;
     try { foto = await achicar(e.target.files[0]); verFoto(); } catch (x) { $('.error', form).textContent = x.message; }

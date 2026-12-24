@@ -11,12 +11,13 @@ export function demo() {
   const db = PRUEBA_VACIA();
   db.tienda = { nombre: 'Tienda La Esquina', nit: '900.000.000-0', direccion: 'Calle 10 # 4-21', telefono: '300 000 0000', papel: 58 };
   const P = [
-    ['Arroz 500 g', '7700001', 2600, 0, 90], ['Panela 1 kg', '7700002', 5200, 0, 60], ['Café molido 250 g', '7700003', 9800, 5, 44],
-    ['Gaseosa 1,5 L', '7700004', 6500, 19, 25], ['Jabón de baño', '7700005', 3200, 19, 70], ['Leche 1 L', '7700006', 4300, 0, 33],
-    ['Galletas surtidas', '7700007', 4800, 19, 80], ['Aceite 900 ml', '7700008', 11500, 19, 48], ['Huevos x 12', '7700009', 8900, 0, 40],
+    ['Arroz 500 g', '7700001', 2600, 0, 90, '7702511000014'], ['Panela 1 kg', '7700002', 5200, 0, 60, '7709990514032'], ['Café molido 300 g', '7700003', 9800, 5, 44, '7702032109227'],
+    ['Gaseosa 1,75 L', '7700004', 6500, 19, 25, '7702535025482'], ['Jabón de baño x 3', '7700005', 3200, 19, 70, '7702010920615'], ['Leche 900 ml', '7700006', 4300, 0, 33, '7707361719802'],
+    ['Galletas surtidas', '7700007', 4800, 19, 80, '7702025143894'], ['Aceite 900 ml', '7700008', 11500, 19, 48, '7701018065991'], ['Huevos x 12', '7700009', 8900, 0, 40, '7709678011495'],
   ];
-  db.productos = P.map(([nombre, codigo, precio, iva, stock], i) => ({ id: 'p' + i, nombre, codigo, precio, iva, stock, minimo: 5 }));
-  db.clientes = [{ id: 'c0', nombre: 'Doña Marta', telefono: '3000000001' }, { id: 'c1', nombre: 'Don Julio', telefono: '3000000002' }];
+  db.productos = P.map(([nombre, codigo, precio, iva, stock, foto], i) => ({ id: 'p' + i, nombre, codigo, precio, iva, stock, minimo: 5, foto: `/checkout/catalogo/fotos/${foto}.webp` }));
+  db.clientes = [{ id: 'c0', nombre: 'Doña Marta', telefono: '3000000001' }, { id: 'c1', nombre: 'Don Julio', telefono: '3000000002' },
+    { id: 'c2', nombre: 'Rosa, la del 3', telefono: '3000000003' }, { id: 'c3', nombre: 'Taller Gómez', telefono: '3000000004' }, { id: 'c4', nombre: 'Profe Nidia', telefono: '3000000005' }];
   const { usuarios } = cuentaDemo();
   const hoy = new Date();
   const venta = (ids, metodo, cliente, dias, u) => {
@@ -29,6 +30,9 @@ export function demo() {
   venta([[2, 4], [8, 6], [0, 10]], 'efectivo', null, 6, 1);
   venta([[7, 5], [6, 8]], 'tarjeta', null, 5, 2);
   venta([[1, 6], [4, 8], [0, 12]], 'efectivo', null, 4, 1);
+  venta([[0, 2], [7, 1]], 'fiado', 'c2', 4, 1);
+  venta([[3, 2], [6, 3]], 'fiado', 'c3', 3, 2);
+  venta([[8, 1], [5, 2]], 'fiado', 'c4', 3, 1);
   venta([[2, 7], [5, 10]], 'transferencia', null, 3, 0);
   venta([[8, 8], [3, 9], [7, 3]], 'efectivo', null, 2, 2);
   venta([[2, 9], [6, 10], [1, 8]], 'tarjeta', null, 1, 1);

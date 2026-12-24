@@ -6,7 +6,7 @@ const entra = new IntersectionObserver(vistos => {
     v.target.classList.remove('espera');
   }
 }, { rootMargin: '0px 0px -12% 0px' });
-for (const el of document.querySelectorAll('.bloque h2, .carta, .bloque video, .partes dl div, details, .precio h2, [data-imprime]'))
+for (const el of document.querySelectorAll('.titulo, .carta, .doble, .emblema, .bloque video, .menudo div, .paisaje, .preguntas h2, details, .final > *, [data-imprime]'))
   if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('espera'); entra.observe(el); }
 // Quien ya tiene tienda en este equipo entra directo.
 if (localStorage.getItem('checkout-cuenta')) document.querySelectorAll('a[href="/checkout/entrar"].grande').forEach(a => a.innerHTML = '<span lang="es">Abrir mi tienda</span><span lang="en">Open my shop</span>');
