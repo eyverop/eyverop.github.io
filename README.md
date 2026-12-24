@@ -34,6 +34,7 @@ The site is one static page with no build step and no framework. The index lists
 | Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
+| Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -51,6 +52,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Voice Studio](https://voicestudioes.web.app/).** A voice studio that works like a chat: write the script, pick an ElevenLabs voice or one cloned in the browser, and keep every take with its subtitles.
 
 **[Offtune](https://offtunefm.web.app/).** A web player that keeps the music on your computer and plays it offline, with synced lyrics and mixes by genre and mood.
+
+**[Apple Rebuild](https://apple-rebuild.eyverop.workers.dev/).** An unofficial study of apple.com rebuilt from scratch in React and TypeScript: 22 pages with scroll-driven scenes. Access by request; not affiliated with Apple.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">

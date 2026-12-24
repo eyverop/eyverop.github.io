@@ -34,6 +34,7 @@
 | Keepit | [`/p/keepit`](https://eyver.top/p/keepit/) |
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
+| Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -51,6 +52,8 @@
 **[Voice Studio](https://voicestudioes.web.app/)。** 像聊天一样使用的语音工作室：写好脚本，选择 ElevenLabs 声音或在浏览器中克隆的声音，每次生成的音频都连同字幕一起保存。
 
 **[Offtune](https://offtunefm.web.app/)。** 网页音乐播放器：把音乐保存在你的电脑上，离线播放，歌词同步，并按风格和情绪生成混音。
+
+**[Apple Rebuild](https://apple-rebuild.eyverop.workers.dev/)。** 用 React 和 TypeScript 从零重建 apple.com 的非官方学习项目：22 个页面，带滚动驱动的场景。需申请访问；与 Apple 无关。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
