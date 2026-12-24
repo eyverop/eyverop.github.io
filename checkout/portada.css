@@ -55,6 +55,43 @@ footer span { flex: 1; min-width: 100px; }
 .portada .texto > :nth-child(3) { animation-delay: 180ms; }
 @keyframes sube { from { opacity: 0; transform: translateY(24px); } }
 
+/* Créditos: la ventana nace del enlace del pie. portada.js pone --dx y --dy (del centro al enlace) y --w y --h (su tamaño) */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+#creditos { --dx: 0px; --dy: 24px; --w: 100%; --h: 100%; width: min(600px, 100% - 48px); max-width: none; max-height: min(720px, 100dvh - 48px); margin: auto; border: 0; border-radius: var(--r-l); background: var(--carta); color: var(--tinta); overflow: hidden; pointer-events: none;
+  opacity: 0; transform: translate(var(--dx), var(--dy)); clip-path: inset(calc(50% - var(--h) / 2) calc(50% - var(--w) / 2) round var(--r-l));
+  transition: transform 300ms var(--mv-sale), clip-path 300ms var(--mv-sale), opacity 120ms 160ms, display 300ms allow-discrete, overlay 300ms allow-discrete; }
+#creditos[open] { display: flex; pointer-events: auto; opacity: 1; transform: none; clip-path: inset(0 round var(--r-l)); transition-duration: 560ms, 560ms, 140ms, 560ms, 560ms; transition-delay: 0s; }
+#creditos::backdrop { background: color-mix(in srgb, var(--mostrador) 55%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transition: opacity 300ms, display 300ms allow-discrete, overlay 300ms allow-discrete; }
+#creditos[open]::backdrop { opacity: 1; }
+.hoja { flex: 1; min-width: 0; padding: 0 32px 16px; overflow-y: auto; overscroll-behavior: contain; outline: 0; }
+.hoja header { position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0 16px; background: var(--carta); }
+.hoja h2 { font-size: 1.75rem; }
+.hoja section { padding: 20px 0; border-top: 1px solid var(--linea); }
+.hoja h3 { margin-bottom: 6px; font-size: 1.0625rem; }
+.hoja li { color: var(--tinta-2); }
+.hoja li + li { margin-top: 8px; }
+.hoja > * { opacity: 0; transition: opacity 120ms, transform 120ms; }
+.hoja > section { transform: translateY(20px); }
+[open] > .hoja > * { opacity: 1; transform: none; transition: opacity 360ms var(--mv-sale) var(--t, 120ms), transform 560ms var(--mv-sale) var(--t, 120ms); }
+.hoja > :nth-child(2) { --t: 170ms; } .hoja > :nth-child(3) { --t: 215ms; } .hoja > :nth-child(4) { --t: 255ms; } .hoja > :nth-child(5) { --t: 290ms; }
+@starting-style {
+  #creditos[open] { opacity: 0; transform: translate(var(--dx), var(--dy)); clip-path: inset(calc(50% - var(--h) / 2) calc(50% - var(--w) / 2) round var(--r-l)); }
+  #creditos[open]::backdrop, [open] > .hoja > * { opacity: 0; }
+  [open] > .hoja > section { transform: translateY(20px); }
+}
+@media (max-width: 599px) { /* hoja desde abajo */
+  #creditos { width: 100%; max-height: 88dvh; margin: auto 0 0; border-radius: var(--r-l) var(--r-l) 0 0; opacity: 1; transform: translateY(100%); }
+  #creditos, #creditos[open] { clip-path: none; }
+  .hoja { padding: 0 24px calc(16px + env(safe-area-inset-bottom)); }
+  footer span { flex-basis: 100%; } /* los tres enlaces quedan juntos en su renglón */
+  @starting-style { #creditos[open] { opacity: 1; transform: translateY(100%); clip-path: none; } }
+}
+@media (scripting: none) { /* sin JavaScript, los créditos van al final de la página */
+  #creditos { display: block; position: static; max-height: none; margin: 0 auto 48px; pointer-events: auto; }
+  #creditos, .hoja > * { opacity: 1; transform: none !important; clip-path: none; }
+  .hoja button { display: none; }
+}
+
 @media (max-width: 899px) { .ancha img { width: min(300px, 100%); height: 560px; margin: 0 auto; border-radius: 32px 32px 0 0; object-fit: cover; object-position: bottom; } }
 @media (min-width: 900px) {
   .portada { grid-template-columns: 1fr 380px; gap: 48px; min-height: min(100dvh, 900px); padding: 120px max(24px, calc((100vw - 1152px) / 2)) 72px; }
@@ -67,4 +104,4 @@ footer span { flex: 1; min-width: 100px; }
   .partes, .preguntas { grid-template-columns: 1fr 1.4fr; align-items: start; }
   .partes h2, .preguntas h2 { position: sticky; top: 64px; font-size: clamp(2rem, 3.6vw, 3rem); }
 }
-@media (prefers-reduced-motion: reduce) { .espera, .espera .tira { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .espera, .espera .tira { opacity: 1; transform: none; } #creditos::backdrop { transition: none; } }

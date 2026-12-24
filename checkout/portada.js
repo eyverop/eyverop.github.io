@@ -22,3 +22,29 @@ document.querySelector('#idioma').onclick = () => {
   ajusta();
 };
 ajusta();
+// Créditos: #creditos en la dirección abre la ventana; al cerrarla, sale de la dirección.
+const creditos = document.querySelector('#creditos'), enlace = document.querySelector('a[href="#creditos"]');
+// La ventana sale del enlace y vuelve a él; si no está a la vista, sube desde el centro.
+const origen = () => {
+  const r = enlace.getBoundingClientRect(), visible = r.bottom > 0 && r.top < innerHeight;
+  const v = visible ? { dx: r.x + r.width / 2 - raiz.clientWidth / 2, dy: r.y + r.height / 2 - innerHeight / 2, w: r.width + 24, h: r.height + 12 } : {};
+  for (const k of ['dx', 'dy', 'w', 'h']) visible ? creditos.style.setProperty('--' + k, v[k] + 'px') : creditos.style.removeProperty('--' + k);
+};
+const cerrar = () => { origen(); creditos.close(); };
+const segunDireccion = () => {
+  if (location.hash !== '#creditos') { if (creditos.open) cerrar(); }
+  else if (!creditos.open) { origen(); creditos.showModal(); }
+};
+addEventListener('hashchange', segunDireccion);
+creditos.querySelector('button').onclick = cerrar;
+// Al entrar con #creditos el navegador enfoca la ventana: el foco va a la hoja, que es la que se desplaza.
+creditos.onfocus = () => creditos.querySelector('.hoja').focus();
+creditos.oncancel = origen; // Escape
+let fuera; // seleccionar texto y soltar fuera no la cierra
+creditos.onpointerdown = e => { fuera = e.target === creditos; };
+creditos.onclick = e => { if (fuera && e.target === creditos) cerrar(); };
+creditos.onclose = () => {
+  if (location.hash === '#creditos') history.replaceState(history.state, '', location.pathname + location.search);
+  enlace.focus({ preventScroll: true }); // Safari no enfoca el enlace al hacer clic
+};
+segunDireccion();
