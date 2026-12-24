@@ -5,7 +5,7 @@
 // <script src="autoplay.js" data-solo-aviso>: la página decide cuándo arranca cada video; aquí van los mandos y la pausa.
 // Los estilos van en una hoja construida: la CSP de alguna web no admite <style>.
 (() => {
-  const ACENTO = '#30d18c'
+  const ACENTO = '#ff3d8b'
   const solo = document.currentScript?.hasAttribute('data-solo-aviso')
   const TEXTO = {
     es: { activar: 'Activar sonido', silenciar: 'Silenciar', volumen: 'Volumen', completa: 'Pantalla completa', salir: 'Salir de pantalla completa' },

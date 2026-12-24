@@ -37,7 +37,7 @@ export function tipoDe(nombre) {
 
 let lineas = [], textos = [], codigos = new Map(), cargando;
 export function leer(tsv) {
-  lineas = tsv.split('\n').filter(Boolean);
+  lineas = tsv.split(/\r?\n/).filter(Boolean); // un checkout en Windows lo deja con CRLF
   textos = lineas.map(l => llano(l.split('\t', 4).join(' ')));
   codigos = new Map(lineas.map((l, i) => [codigoLimpio(l.slice(0, l.indexOf('\t'))), i]));
 }

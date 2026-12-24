@@ -16,9 +16,11 @@ export async function guardarClave(clave, vueltas = VUELTAS) {
 }
 export const esClave = async (clave, reg) => await derivar(clave, reg.sal, reg.vueltas) === reg.hash;
 
-export function revisarNueva(clave, repetida) {
-  if (clave.length < 8) throw new Error('La clave necesita al menos 8 caracteres');
-  if (clave !== repetida) throw new Error('Las claves no coinciden');
+export function revisarPin(pin, repetido = pin) {
+  if (typeof pin !== 'string' || !/^\d{6}$/.test(pin)) throw new Error('El PIN son 6 cifras');
+  if (pin !== repetido) throw new Error('Los dos PIN no coinciden');
+  if (/^(\d)\1+$/.test(pin) || '01234567890'.includes(pin) || '09876543210'.includes(pin) || /^(\d\d)\1\1$/.test(pin) || /^(\d{3})\1$/.test(pin)) throw new Error('Ese PIN es muy fácil de adivinar. Elige otro');
+  return pin;
 }
 
 export function nuevoCodigo() {

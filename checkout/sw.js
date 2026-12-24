@@ -1,8 +1,8 @@
 // Sin internet y rápido: la app se abre desde el teléfono. VERSION la pone scripts/version.mjs al publicar y trae todos los archivos juntos.
-const VERSION = 'a1a7ff9c74';
+const VERSION = '7cbfa42333';
 const CACHE = 'checkout-' + VERSION;
 const FOTOS = 'checkout-fotos-2'; // la 1 guardaba fotos que ya no se muestran
-const ARCHIVOS = ['app.html', 'base.css', 'app.css', 'app.js', 'logica.js', 'caja.js', 'correo.js', 'catalogo.js', 'acceso.js', 'nube.js', 'firebase.js', 'demo.js', 'iconos.js', 'camara.js', 'icono.svg', 'icono-180.png', 'icono-512.png', 'fuentes/inter.woff2', 'manifest.webmanifest'];
+const ARCHIVOS = ['app.html', 'base.css', 'app.css', 'app.js', 'logica.js', 'mezcla.js', 'almacen.js', 'caja.js', 'correo.js', 'pagos.js', 'lector.js', 'catalogo.js', 'acceso.js', 'nube.js', 'porteria.js', 'negocios.js', 'firebase.js', 'demo.js', 'iconos.js', 'camara.js', 'icono.svg', 'simbolo.svg', 'icono-180.png', 'icono-512.png', 'fuentes/lilita-one.woff2', 'fuentes/atkinson.woff2', 'manifest.webmanifest'];
 const APARTE = ['catalogo/latam.tsv', 'zxing/reader/index.js', 'zxing/share.js', 'zxing/zxing_reader.wasm']; // pesados: se guardan al usarlos
 const LECTOR = APARTE.slice(1); // 1 MB: solo donde el navegador no lee códigos por su cuenta
 const RUTAS = new Set([...ARCHIVOS, ...APARTE].map(a => new URL(a, location).pathname));

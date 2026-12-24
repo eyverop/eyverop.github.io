@@ -68,8 +68,13 @@ export function dinero(t) {
 const ENTRA = /\b(recibiste|has recibido|te (?:enviaron|transfirieron|consignaron|pagaron|lleg[oó])|te (?:envi[oó]|transfiri[oó]|consign[oó]|pag[oó]|yape[oó])|recibimos un (?:abono|pago)|(?:transferencia|consignaci[oó]n|abono|pago|dinero|plata) recibid[oa])/i;
 const SALE = /\b(compraste|pagaste|enviaste|transferiste|retiraste|realizaste|hiciste|yapeaste)\b/i;
 const VALOR = /(?:\$|\bCOP|\bS\/\.?|\bMXN|\bUSD)\s*\$?\s*(\d[\d.,]*)/i;
+// El número que el cliente muestra en su comprobante. Fechas, valores, horas, cuentas y celulares no cuentan.
+const REF = /\b(?:comprobante|referencia|ref\b\.?|transacci[oó]n|aprobaci[oó]n|autorizaci[oó]n|operaci[oó]n|CUS\b)(?:\s+(?:de\s+)?(?:la\s+)?(?:pago|transacci[oó]n|operaci[oó]n|aprobaci[oó]n))?(?:\s*(?:n[uú]mero\b|num\b\.?|nro\b\.?|no\b\.?|n[°º]|#|:|\.|es\b))*\s*([a-z0-9][a-z0-9-]{3,29})(?![\p{L}\d-]|[.,/:]\d)/giu;
+const refDe = t => [...t.matchAll(REF)].map(m => m[1]).find(r => r.replace(/\D/g, '').length >= 4 && !/^(3\d{9}|\d{4}-\d\d?-\d\d?|\d\d?-\d\d?-\d{2,4})$/.test(r));
+// Con varios negocios en un mismo correo: el aviso debe nombrar los 4 últimos de la cuenta o celular que recibe.
+const paraCuenta = (t, c) => !c || /^\d{4}$/.test(c) && new RegExp(`(?:\\*|\\b(?:cuenta|cta|celular|llave|producto|ahorros|corriente|terminad[ao] en)\\b[^\\d$]{0,20}?)\\s*\\d*${c}(?!\\d|[.,]\\d)|(?<!\\d)3\\d{5}${c}(?!\\d)`, 'i').test(t);
 // Solo avisos de plata que entra: los de compras y retiros no interesan.
-export function leerAviso(texto) {
+export function leerAviso(texto, cuenta) {
   const t = texto.replace(/[\s ]+/g, ' ');
   const e = ENTRA.exec(t);
   if (!e) return null;
@@ -77,31 +82,35 @@ export function leerAviso(texto) {
   const v = VALOR.exec(desde);
   if (!v || SALE.test(desde.slice(0, v.index)) || SALE.test(t.slice(Math.max(0, e.index - 60), e.index))) return null;
   const monto = dinero(v[1]);
-  if (!monto) return null;
+  if (!monto || !paraCuenta(t, cuenta)) return null;
   const N = '([A-ZÁÉÍÓÚÑ][\\p{L}.\'*]*(?: [\\p{L}.\'*]+){0,5}?)';
   const FIN = '(?=\\s+(?:en|a|por|el|desde|con|hacia|al|te|ha|su|tu)\\b|\\s*[,.:;*\\d$]|\\s*$)';
   const quien = new RegExp(`(?<!\\p{L})de (?!la cuenta|tu|una|un )${N}${FIN}`, 'u').exec(desde)?.[1]
     || new RegExp(`(?<!\\p{L})${N} te (?:envi|transfiri|consign|pag|yape)`, 'u').exec(t.slice(Math.max(0, e.index - 60), e.index + 14))?.[1] || '';
-  return { monto, quien: quien.trim().slice(0, 60) };
+  const ref = refDe(t);
+  return { monto, quien: quien.trim().slice(0, 60), ...(ref && { ref }) };
 }
 
 const deBase64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 const sinEtiquetas = h => h.replace(/<(style|script|head)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|&#160;/gi, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Math.min(n, 0x10ffff))).replace(/&([aeiou])acute;/gi, (_, l) => ({ a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' })[l.toLowerCase()]).replace(/&ntilde;/gi, 'ñ').replace(/&dollar;/g, '$').replace(/&amp;/g, '&');
-export function cuerpoDe(parte) {
+// decodificar: Apps Script no tiene atob ni TextDecoder; el lector pasa el suyo.
+export function cuerpoDe(parte, decodificar = deBase64) {
   const hojas = p => p.parts ? p.parts.flatMap(hojas) : [p];
-  const de = tipo => hojas(parte).filter(p => p.mimeType === tipo && p.body?.data).map(p => deBase64(p.body.data)).join(' ');
+  const de = tipo => hojas(parte).filter(p => p.mimeType === tipo && p.body?.data).map(p => decodificar(p.body.data)).join(' ');
   return `${de('text/plain')} ${sinEtiquetas(de('text/html'))}`;
 }
 
 // Mensaje de Gmail → { id, banco, monto, quien, fecha, duda } o null si no es un aviso fiable de plata recibida.
-export function transferenciaDe(mensaje, bancos, miCorreo) {
+export function transferenciaDe(mensaje, bancos, miCorreo, cuenta, decodificar) {
   const cabeceras = mensaje.payload.headers;
   const banco = bancoDe(cabeceras, bancos);
   if (!banco) return null;
-  const aviso = leerAviso(cuerpoDe(mensaje.payload));
+  const aviso = leerAviso(cuerpoDe(mensaje.payload, decodificar), cuenta);
   if (!aviso) return null;
   // Un aviso verdadero de otra persona, reenviado tal cual, conserva la firma: se delata por el destinatario.
-  const para = cabeceras.filter(c => c.name.toLowerCase() === 'to').flatMap(c => c.value.split(',')).map(correoDe).filter(Boolean);
-  return { id: mensaje.id, banco: banco.nombre, ...aviso, fecha: Number(mensaje.internalDate), duda: !para.some(p => buzon(p) === buzon(miCorreo)) };
+  // Un segundo «To» se puede agregar encima sin romper la firma: también se duda.
+  const tos = cabeceras.filter(c => c.name.toLowerCase() === 'to');
+  const para = tos.flatMap(c => c.value.split(',')).map(correoDe).filter(Boolean);
+  return { id: mensaje.id, banco: banco.nombre, ...aviso, fecha: Number(mensaje.internalDate), duda: tos.length !== 1 || !para.some(p => buzon(p) === buzon(miCorreo)) };
 }

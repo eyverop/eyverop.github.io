@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>Checkout</title><script>
-const p=location.pathname.slice(9)||'/',r=[["^/(entrar|inicio|vender|productos|fiado|ventas|caja|ajustes)$","/checkout/app.html"],["^/demo$","/checkout/app.html"],["^/demo/.*$","/checkout/app.html"]].find(([g])=>new RegExp(g).test(p));
+<!doctype html><meta charset="utf-8"><title>checkout</title><script>
+const p=location.pathname.slice(9)||'/',r=[["^/(entrar|inicio|vender|productos|fiado|ventas|caja|pagos|ajustes)$","/checkout/app.html"],["^/demo$","/checkout/app.html"],["^/demo/.*$","/checkout/app.html"]].find(([g])=>new RegExp(g).test(p));
 if(r)fetch(r[1]).then(x=>x.text()).then(h=>{document.open();document.write(h);document.close()});else document.title='404';
 </script>

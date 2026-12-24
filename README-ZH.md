@@ -45,7 +45,7 @@
 
 **[Talktype](https://eyver.top/talktype/)。** 用 Rust 编写的 Windows 本地语音输入：按下按键、说话，文字就出现在光标处，无需账号或服务器。
 
-**[Checkout](https://eyver.top/checkout/)。** 社区小店的手机收银台：扫码、收款、出小票、日结，断网也能用。
+**[Checkout](https://eyver.top/checkout/)。** 社区小店的手机收银台：扫码、收款、确认转账到账、日结，断网也能用。
 
 **[Keepit](https://eyver.top/keepit/)。** Chrome 扩展：保存你打开的视频、照片或整个页面的原始文件，并可按播放量、点赞或日期排序。
 

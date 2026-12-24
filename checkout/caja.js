@@ -1,5 +1,6 @@
 // Caja registradora: qué billetes y monedas hay y con cuáles dar el vuelto. Sin DOM.
 // El número del identificador es el valor; 1000b es el billete de mil, que convive con la moneda.
+const numeroDe = v => (v.equipo || '') + v.n; // la misma de logica.js, que ya importa este archivo
 export const BILLETES = ['100000', '50000', '20000', '10000', '5000', '2000', '1000b'];
 export const MONEDAS = ['1000', '500', '200', '100', '50'];
 export const PIEZAS = [...BILLETES, ...MONEDAS];
@@ -40,9 +41,10 @@ export function movimientos(db, desde = 0) {
     if (!v.pago.efectivo) continue;
     const { entra, sale } = v.piezas || {};
     const valor = entra ? sumar(entra) - sumar(sale) : v.pago.efectivo;
-    r.push({ tipo: 'venta', n: v.n, fecha: v.fecha, valor, entra, sale, texto: `Venta #${v.n}`, quien: v.vendedor });
+    r.push({ tipo: 'venta', n: v.n, fecha: v.fecha, valor, entra, sale, texto: `Venta #${numeroDe(v)}`, quien: v.vendedor });
+    // Se devuelve lo recibido y se recupera el vuelto: la venta al revés.
     // Una anulada antes de que existiera la caja no trae fecha: se toma como devuelta en el momento
-    if (v.anulada) r.push({ tipo: 'anulada', n: v.n, fecha: v.anuladaEn || v.fecha, valor: -v.pago.efectivo, texto: `Devolución de la venta #${v.n}`, quien: v.vendedor });
+    if (v.anulada) r.push({ tipo: 'anulada', n: v.n, fecha: v.anuladaEn || v.fecha, valor: -valor, entra: sale, sale: entra, texto: `Devolución de la venta #${numeroDe(v)}`, quien: v.vendedor });
   }
   for (const a of db.abonos) if ((a.metodo || 'efectivo') === 'efectivo') r.push({ tipo: 'abono', fecha: a.fecha, valor: a.valor, texto: `Abono de ${db.clientes.find(c => c.id === a.clienteId)?.nombre || 'cliente'}`, quien: a.vendedor });
   return r.filter(m => m.fecha >= desde).sort((a, b) => a.fecha - b.fecha);
@@ -64,7 +66,7 @@ export function estado(db) {
   return { desde: conteo.fecha, total, piezas: hay, suelto: total - sumar(hay) };
 }
 
-export function mover(db, { tipo, valor, piezas, motivo, quien, fecha = Date.now() }) {
+export function mover(db, { tipo, valor, piezas, motivo, quien, id, fecha = Date.now() }) {
   if (!['conteo', 'entra', 'sale'].includes(tipo)) throw new Error('Movimiento inválido');
   if (piezas && !validas(piezas)) throw new Error('Cantidad de billetes inválida');
   const detalle = piezas && limpiar(piezas);
@@ -73,7 +75,7 @@ export function mover(db, { tipo, valor, piezas, motivo, quien, fecha = Date.now
   if (tipo !== 'conteo' && !motivo) throw new Error('Escribe el motivo');
   const antes = estado(db);
   if (tipo === 'sale' && antes && total > antes.total) throw new Error('En la caja no hay tanto dinero');
-  const m = { tipo, fecha, valor: total, motivo: motivo || (antes ? 'Conteo' : 'Apertura'), quien, ...(detalle && (Object.keys(detalle).length || tipo === 'conteo') && { piezas: detalle }) };
+  const m = { id: id || 'c' + fecha + '-' + (db.caja || []).length, tipo, fecha, valor: total, motivo: motivo || (antes ? 'Conteo' : 'Apertura'), quien, ...(detalle && (Object.keys(detalle).length || tipo === 'conteo') && { piezas: detalle }) };
   if (tipo === 'conteo' && antes) m.esperado = antes.total;
   (db.caja ||= []).push(m);
   return m;

@@ -1,66 +1,79 @@
-/* Tokens, texto, botones y el recibo: los comparten la portada y la app. */
-@font-face { font-family: Inter; src: url(fuentes/inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+/* Marca «Rótulo»: el cartel de precio en cartulina, escrito con marcador. Tokens, texto, botones, carteles y recibo: los comparten la portada y la app. */
+@font-face { font-family: 'Lilita One'; src: url(fuentes/lilita-one.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url(fuentes/atkinson.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
 :root {
   color-scheme: light dark;
-  --fondo: #f5f5f7; --carta: #ffffff; --relleno: #ececf0; --linea: #e2e2e7;
-  --tinta: #1d1d1f; --tinta-2: #6e6e73;
-  --verde: #0a7a4f; --sobre-verde: #ffffff; --verde-suave: #e3f2eb;
-  --alerta: #c4320a;
-  --mostrador: #07583a;
-  --r-s: 12px; --r-m: 18px; --r-l: 28px;
-  --mv-sale: cubic-bezier(.32, .72, 0, 1);
-  --mv-portada: cubic-bezier(.45, 0, .55, 1);
-  --fuente: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fondo: #ffffff; --carta: #ffffff; --relleno: #f3eee8; --linea: #16120f;
+  --tinta: #16120f; --tinta-2: #574e47; --alerta: #9e0f38;
+  /* los fosforescentes son cartulina: solo fondos, con --negro encima, nunca color de letra */
+  --rosa: #ff3d8b; --ama: #ffe500; --negro: #16120f; --apagado: #efeae4; --mostrador: var(--rosa);
+  /* nombres de antes: botones y enlaces van en tinta */
+  --verde: var(--tinta); --sobre-verde: var(--fondo); --verde-suave: var(--relleno);
+  --r-s: 0px; --r-m: 0px; --r-l: 0px;
+  --mv-sale: cubic-bezier(.32, .72, 0, 1); --mv-pega: cubic-bezier(.3, 1.5, .5, 1);
+  --rotulo: 'Lilita One', 'Arial Narrow', Impact, sans-serif;
+  --fuente: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
+  /* corte a tijera: tres siluetas, no un estallido */
+  --c1: polygon(0 3%, 31% 0, 100% 2%, 98.5% 46%, 100% 97%, 57% 100%, 52% 95%, 46% 100%, 1% 98%);
+  --c2: polygon(1% 0, 99% 3%, 100% 60%, 97% 100%, 40% 97%, 0 99%, 2% 40%);
+  --c3: polygon(0 2%, 100% 0, 99% 36%, 94% 50%, 100% 64%, 98% 100%, 2% 97%);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #000000; --carta: #1c1c1e; --relleno: #2c2c2e; --linea: #333336;
-    --tinta: #f5f5f7; --tinta-2: #a1a1a6;
-    --verde: #30d18c; --sobre-verde: #04130c; --verde-suave: #12301f;
-    --alerta: #ff8a66;
-    --mostrador: #063f2a;
-  }
+@media (prefers-color-scheme: dark) { /* la tienda de noche: las cartulinas siguen encendidas */
+  :root { --fondo: #17110e; --carta: #241b16; --relleno: #33271f; --linea: #5a4a3e; --tinta: #fbf5ec; --tinta-2: #c9bbae; --alerta: #ff9db9; --apagado: #fbf5ec; }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--fondo); color: var(--tinta); font: 400 1rem/1.5 var(--fuente); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { letter-spacing: -.025em; line-height: 1.12; font-weight: 700; text-wrap: balance; }
+body { background: var(--fondo); color: var(--tinta); font: 400 1.0625rem/1.5 var(--fuente); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--rotulo); font-weight: 400; line-height: 1.04; text-wrap: balance; overflow-wrap: anywhere; }
 ul { list-style: none; }
 img, video { display: block; max-width: 100%; }
-button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
-a { color: var(--verde); }
-small { font-size: .8125rem; color: var(--tinta-2); }
-:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--tinta); text-underline-offset: .2em; }
+small { font-size: .875rem; color: var(--tinta-2); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 .num { font-variant-numeric: tabular-nums; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--relleno); color: var(--tinta); font-weight: 600; text-decoration: none; cursor: pointer; transition: transform 150ms var(--mv-sale), background-color 150ms var(--mv-sale), opacity 150ms; }
-.btn:hover { background: color-mix(in srgb, var(--relleno), var(--tinta) 7%); }
-.btn:active { transform: scale(.97); }
-.btn:focus-visible { border-radius: 999px; }
-.btn:disabled { opacity: .45; cursor: default; transform: none; }
-.btn.p { background: var(--verde); color: var(--sobre-verde); }
-.btn.p:hover { background: color-mix(in srgb, var(--verde), #000 10%); }
-.btn.peligro { color: var(--alerta); }
-.btn.grande { min-height: 54px; padding: 14px 28px; font-size: 1.0625rem; }
-.ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px 18px; border: 0; background: none; box-shadow: inset 0 0 0 3px var(--tinta); color: var(--tinta); font-family: var(--rotulo); font-size: 1.1875rem; font-weight: 400; line-height: 1.15; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--relleno); }
+.btn:active { translate: 0 2px; }
+.btn:disabled { opacity: .5; cursor: default; translate: none; }
+.btn.p { background: var(--tinta); color: var(--fondo); box-shadow: none; }
+.btn.p:hover { background: color-mix(in srgb, var(--tinta), var(--fondo) 14%); }
+.btn.peligro { color: var(--alerta); box-shadow: none; border: 3px dashed var(--alerta); }
+.btn.grande { min-height: 60px; padding: 12px 28px; font-size: 1.5rem; }
+.btn small { font-family: var(--fuente); color: inherit; }
+.ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
 
-/* El recibo: la firma de Checkout. Sale de una ranura y termina en dientes. */
-.ranura { position: relative; width: 100%; max-width: 320px; padding-top: 7px; }
-.ranura::before { content: ""; position: absolute; inset: 0 -14px auto; height: 14px; border-radius: 7px; background: #011a10; box-shadow: inset 0 1px 2px #0008; }
-.ranura > div { position: relative; overflow: hidden; padding-bottom: 14px; }
-.tira { padding: 26px 22px 30px; background: #fff; color: #1d1d1f; font-size: .875rem; line-height: 1.35; font-variant-numeric: tabular-nums;
-  --d: 9px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--d)) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--d)) 100%; }
-.tira b { font-weight: 650; }
+/* Cartel: rosado (lo que se cobra), amarillo (lo que se cuenta) o apagado. Uno de color por pantalla. */
+.cartel { --ang: -3deg; background: var(--rosa); color: var(--negro); padding: 18px 20px 24px; text-align: center; clip-path: var(--c1); transform: rotate(var(--ang)); }
+.cartel.ama { background: var(--ama); }
+.cartel.apagado { background: var(--apagado); }
+.cartel small, .cartel a { color: inherit; }
+.cartel :focus-visible { outline-color: var(--negro); }
+.c2 { clip-path: var(--c2); }
+.c3 { clip-path: var(--c3); }
+.pega { animation: pega 260ms var(--mv-pega) both; }
+@keyframes pega { from { transform: translateY(-22px) rotate(2deg) scale(1.05); } to { transform: rotate(var(--ang, -3deg)); } }
+
+/* veredicto de una transferencia: se distingue por la palabra, el icono y la forma, no solo por el color */
+.veredicto { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; padding: 16px 18px; overflow-wrap: anywhere; }
+.veredicto .ic { grid-row: span 2; width: 40px; height: 40px; }
+.veredicto b { font-family: var(--rotulo); font-size: 1.75rem; font-weight: 400; line-height: 1.1; }
+.veredicto small { color: inherit; }
+.veredicto.llego { background: var(--ama); color: var(--negro); clip-path: var(--c1); }
+.veredicto.todavia { border: 4px dashed var(--tinta); }
+.veredicto.usado { border-block: 8px double var(--alerta); color: var(--alerta); }
+.veredicto.sin-vigilar { background: repeating-linear-gradient(-45deg, var(--relleno) 0 10px, var(--fondo) 10px 20px); box-shadow: inset 0 0 0 2px var(--tinta); }
+
+/* El recibo: papel a una tinta */
+.ranura { position: relative; width: 100%; max-width: 340px; }
+.tira { padding: 20px 18px 24px; background: #fff; color: #16120f; font-size: .9375rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.tira b { font-weight: 700; }
 .tira p { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
 .tira .c { display: block; text-align: center; }
-.tira small { color: #6e6e73; }
-.tira hr { border: 0; border-top: 1.5px dashed #c7c7cc; margin: 12px 0; }
-.tira .t { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
-.imprime .tira { animation: imprime 1.5s linear both; }
-@keyframes imprime { /* a tirones, como una térmica */
-  0% { transform: translateY(-100%); } 14% { transform: translateY(-80%); } 20% { transform: translateY(-80%); }
-  38% { transform: translateY(-52%); } 44% { transform: translateY(-52%); } 64% { transform: translateY(-24%); }
-  70% { transform: translateY(-24%); } 100% { transform: none; }
-}
+.tira small { color: #574e47; }
+.tira hr { border: 0; border-top: 2px dashed #16120f; margin: 10px 0; }
+.tira .t { align-items: baseline; font-family: var(--rotulo); font-size: 1.75rem; }
+.tira .t b { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
