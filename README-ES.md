@@ -71,7 +71,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 
 **[Rialto](https://rialto.eyverop.workers.dev/).** Para tiendas que despachan contraentrega en Colombia: estima qué pedidos pueden volver, muestra cuánto cuesta cada devolución y dice si conviene despachar, confirmar o pedir anticipo.
 
-**[Skillset](https://eyver.top/p/skillset/).** Las 15 skills de Claude Code con las que se hacen estos proyectos: 41 estilos de interfaz, videos dibujados en HTML, voz y sonido, animación, seguridad y lanzamientos. El repositorio es privado.
+**[Skillset](https://eyver.top/p/skillset/).** Las 15 skills de Claude Code con las que se hacen estos proyectos: 47 estilos de interfaz, videos dibujados en HTML, voz y sonido, animación, seguridad y lanzamientos. El repositorio es privado.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

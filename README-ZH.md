@@ -71,7 +71,7 @@
 
 **[Rialto](https://rialto.eyverop.workers.dev/)。** 面向哥伦比亚货到付款的商店：估算哪些订单可能被退回，显示每次退货的成本，并建议直接发货、先确认还是收取定金。
 
-**[Skillset](https://eyver.top/p/skillset/)。** 制作这些项目所用的 15 个 Claude Code 技能：41 种界面风格、用 HTML 绘制的视频、配音与音效、动画、安全检查和发布流程。仓库为私有。
+**[Skillset](https://eyver.top/p/skillset/)。** 制作这些项目所用的 15 个 Claude Code 技能：47 种界面风格、用 HTML 绘制的视频、配音与音效、动画、安全检查和发布流程。仓库为私有。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">

@@ -71,7 +71,7 @@ The site is one static page with no build step and no framework. The index lists
 
 **[Rialto](https://rialto.eyverop.workers.dev/).** For stores that ship cash on delivery in Colombia: it estimates which orders may come back, shows what each return costs and says whether to ship, confirm or ask for a deposit.
 
-**[Skillset](https://eyver.top/p/skillset/).** The 15 Claude Code skills used to make these projects: 41 interface styles, videos drawn in HTML, voice and sound, animation, security and releases. The repository is private.
+**[Skillset](https://eyver.top/p/skillset/).** The 15 Claude Code skills used to make these projects: 47 interface styles, videos drawn in HTML, voice and sound, animation, security and releases. The repository is private.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
