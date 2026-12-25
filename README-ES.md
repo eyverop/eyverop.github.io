@@ -40,6 +40,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | Datini | [`/p/datini`](https://eyver.top/p/datini/) |
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
+| Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -69,6 +70,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Datini](https://datini.eyverop.workers.dev/).** Una herramienta web que pasa extractos bancarios de PDF a Excel y los comprueba al centavo: si no cuadra, señala la fila y propone el arreglo. El archivo no sale del equipo.
 
 **[Rialto](https://rialto.eyverop.workers.dev/).** Para tiendas que despachan contraentrega en Colombia: estima qué pedidos pueden volver, muestra cuánto cuesta cada devolución y dice si conviene despachar, confirmar o pedir anticipo.
+
+**[Skillset](https://eyver.top/p/skillset/).** Las 15 skills de Claude Code con las que se hacen estos proyectos: 41 estilos de interfaz, videos dibujados en HTML, voz y sonido, animación, seguridad y lanzamientos. El repositorio es privado.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

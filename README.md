@@ -40,6 +40,7 @@ The site is one static page with no build step and no framework. The index lists
 | Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | Datini | [`/p/datini`](https://eyver.top/p/datini/) |
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
+| Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -69,6 +70,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Datini](https://datini.eyverop.workers.dev/).** A browser tool that turns bank statement PDFs into Excel and checks them to the cent: when the balance does not add up, it points to the row and suggests the fix. The file never leaves the computer.
 
 **[Rialto](https://rialto.eyverop.workers.dev/).** For stores that ship cash on delivery in Colombia: it estimates which orders may come back, shows what each return costs and says whether to ship, confirm or ask for a deposit.
+
+**[Skillset](https://eyver.top/p/skillset/).** The 15 Claude Code skills used to make these projects: 41 interface styles, videos drawn in HTML, voice and sound, animation, security and releases. The repository is private.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
