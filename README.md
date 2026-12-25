@@ -35,6 +35,8 @@ The site is one static page with no build step and no framework. The index lists
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
+| FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
+| Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -54,6 +56,10 @@ The site is one static page with no build step and no framework. The index lists
 **[Offtune](https://offtunefm.web.app/).** A web player that keeps the music on your computer and plays it offline, with synced lyrics and mixes by genre and mood.
 
 **[Apple Rebuild](https://apple-rebuild.eyverop.workers.dev/).** An unofficial study of apple.com rebuilt from scratch in React and TypeScript: 22 pages with scroll-driven scenes. Access by request; not affiliated with Apple.
+
+**[FaceGate](https://eyver.top/facegate/).** Face access control for a gym turnstile: it recognizes each member, checks that a live person is there and opens only when the plan is paid.
+
+**[Editstyles](https://eyver.top/editstyles/).** A catalogue of 52 video editing styles with a moving sample for each one: filter by type and feeling, copy one as a prompt or blend three.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">

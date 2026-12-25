@@ -35,6 +35,8 @@
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
+| FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
+| Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -54,6 +56,10 @@
 **[Offtune](https://offtunefm.web.app/)。** 网页音乐播放器：把音乐保存在你的电脑上，离线播放，歌词同步，并按风格和情绪生成混音。
 
 **[Apple Rebuild](https://apple-rebuild.eyverop.workers.dev/)。** 用 React 和 TypeScript 从零重建 apple.com 的非官方学习项目：22 个页面，带滚动驱动的场景。需申请访问；与 Apple 无关。
+
+**[FaceGate](https://eyver.top/facegate/)。** 健身房闸机的人脸门禁：识别每位会员，确认是真人在场，只有套餐已缴费时才开闸。
+
+**[Editstyles](https://eyver.top/editstyles/)。** 收录 52 种视频剪辑风格的目录，每种都有动态样片：可按类型和情绪筛选，复制为提示词，或混合三种风格。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">

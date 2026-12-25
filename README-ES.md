@@ -35,6 +35,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | Voice Studio | [`/p/voice-studio`](https://eyver.top/p/voice-studio/) |
 | Offtune | [`/p/offtune`](https://eyver.top/p/offtune/) |
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
+| FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
+| Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -54,6 +56,10 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Offtune](https://offtunefm.web.app/).** Un reproductor web que guarda la música en tu equipo y la reproduce sin conexión, con letra sincronizada y mezclas por género y ánimo.
 
 **[Apple Rebuild](https://apple-rebuild.eyverop.workers.dev/).** Un estudio no oficial de apple.com reconstruido desde cero en React y TypeScript: 22 páginas con escenas ligadas al scroll. Acceso con solicitud; sin relación con Apple.
+
+**[FaceGate](https://eyver.top/facegate/).** Control de acceso facial para el torniquete de un gimnasio: reconoce a cada socio, comprueba que sea una persona presente y abre solo si el plan está al día.
+
+**[Editstyles](https://eyver.top/editstyles/).** Un catálogo de 52 estilos de edición de video con una muestra en movimiento de cada uno: se filtra por tipo y emoción, se copia como prompt o se mezclan tres.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">
