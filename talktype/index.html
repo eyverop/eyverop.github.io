@@ -207,8 +207,8 @@ html:has(#creditos[open]){overflow:hidden}
 <nav data-refract="18" aria-label="Talktype">
   <img class="claro" src="assets/talktype.svg" alt="Talktype" width="98" height="26">
   <img class="oscuro" src="assets/talktype-oscuro.svg" alt="Talktype" width="98" height="26">
-  <a class="seccion" href="#funciones" data-ir><span lang="es">Funciones</span><span lang="en">Features</span></a>
-  <a class="seccion" href="#instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
+  <a class="seccion" href="funciones" data-ir><span lang="es">Funciones</span><span lang="en">Features</span></a>
+  <a class="seccion" href="instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
   <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
   <a class="lleno" href="talktype-setup.exe"><span lang="es">Descargar</span><span lang="en">Download</span></a>
 </nav>
@@ -306,7 +306,7 @@ html:has(#creditos[open]){overflow:hidden}
 </main>
 
 <footer class="ancho">
-  <p><span lang="es">Hecho por <a href="/">eyverop</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverop</a>. MIT licence.</span> · <a href="#creditos" id="abre-creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
+  <p><span lang="es">Hecho por <a href="/">eyverop</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverop</a>. MIT licence.</span> · <a href="creditos" id="abre-creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
 </footer>
 
 <dialog id="creditos" aria-labelledby="creditos-titulo">
@@ -354,11 +354,7 @@ html:has(#creditos[open]){overflow:hidden}
 const $ = (s) => document.querySelector(s), raiz = document.documentElement
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
 $('#cambia').onclick = () => { raiz.lang = raiz.lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('talktype-idioma', raiz.lang) } catch {} ; n = -1 }
-// Va a la sección sin dejar «#» en la dirección.
-for (const a of document.querySelectorAll('[data-ir]')) a.onclick = (e) => {
-  e.preventDefault()
-  const s = $(a.getAttribute('href')); s.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); s.focus({ preventScroll: true })
-}
+const ir = (id, behavior = quieto ? 'auto' : 'smooth') => { const s = document.getElementById(id); s.scrollIntoView({ behavior }); s.focus({ preventScroll: true }) }
 
 // Demostración: se oye la frase palabra a palabra y, al soltar, el texto cae entero.
 const FRASES = {
@@ -408,24 +404,38 @@ if (!quieto && 'IntersectionObserver' in window) {
 
 const creditos = $('#creditos'), enlace = $('#abre-creditos')
 const abre = () => {
-  if (location.hash !== '#creditos') return creditos.open && creditos.close()
   if (creditos.open) return
   const r = enlace.getBoundingClientRect(), dentro = r.top < innerHeight && r.bottom > 0
   creditos.style.setProperty('--dx', dentro ? r.x + r.width / 2 - innerWidth / 2 + 'px' : '0px')
   creditos.style.setProperty('--dy', dentro ? r.y + r.height / 2 - innerHeight / 2 + 'px' : '24px')
   creditos.showModal()
 }
-enlace.onclick = (e) => { e.preventDefault(); history.replaceState(null, '', '#creditos'); abre() }
-addEventListener('hashchange', abre); abre()
 creditos.querySelector('button').onclick = () => creditos.close()
 // Fuera: el clic que empieza y acaba en el fondo.
 let fuera = false
 creditos.onpointerdown = (e) => { fuera = e.target === creditos }
 creditos.onclick = (e) => { if (fuera && e.target === creditos) creditos.close() }
 creditos.onclose = () => {
-  if (location.hash === '#creditos') history.replaceState(null, '', location.pathname + location.search)
+  if (ruta() === 'creditos') history.state?.dentro ? history.back() : history.replaceState(null, '', './')
   enlace.focus({ preventScroll: true })
 }
+// Rutas limpias (/talktype/funciones), nunca «#»: cada una tiene su .html, que trae aquí a quien entra directo o recarga.
+const RUTAS = ['funciones', 'instalar', 'creditos'], ruta = () => location.pathname.split('/').pop()
+for (const a of document.querySelectorAll('[data-ir],#abre-creditos')) a.onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return // pestaña o ventana nueva: lo hace el navegador
+  e.preventDefault()
+  if (a.href !== location.href) history.pushState({ dentro: true }, '', a.href)
+  a === enlace ? abre() : ir(ruta())
+}
+addEventListener('popstate', () => { ruta() === 'creditos' ? abre() : creditos.close() })
+const entra = () => {
+  let id = location.hash.slice(1) // enlaces viejos con #
+  try { id = sessionStorage.talktypeRuta || id; sessionStorage.removeItem('talktypeRuta') } catch {}
+  if (!RUTAS.includes(id)) return
+  history.replaceState(null, '', id)
+  id === 'creditos' ? abre() : ir(id, 'instant')
+}
+addEventListener('hashchange', entra); entra()
 </script>
 <script src="assets/vidrio.js"></script>
 <script src="assets/autoplay.js"></script>
