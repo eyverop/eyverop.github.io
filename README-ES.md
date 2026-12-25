@@ -38,6 +38,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
 | Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
 | Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
+| Datini | [`/p/datini`](https://eyver.top/p/datini/) |
+| Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -63,6 +65,10 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Editstyles](https://eyver.top/editstyles/).** Un catálogo de 80 estilos de edición de video con una muestra en movimiento de cada uno: se filtra por tipo y emoción, se copia como prompt o se mezclan tres.
 
 **[Telstar](https://eyver.top/telstar/).** Una GPU de Google Colab para todos los proyectos de Claude Code, con instalación en una línea: Claude manda allá el trabajo pesado, y un video de 10 segundos vuelve en 27 con la máquina ya encendida.
+
+**[Datini](https://datini.eyverop.workers.dev/).** Una herramienta web que pasa extractos bancarios de PDF a Excel y los comprueba al centavo: si no cuadra, señala la fila y propone el arreglo. El archivo no sale del equipo.
+
+**[Rialto](https://rialto.eyverop.workers.dev/).** Para tiendas que despachan contraentrega en Colombia: estima qué pedidos pueden volver, muestra cuánto cuesta cada devolución y dice si conviene despachar, confirmar o pedir anticipo.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">
