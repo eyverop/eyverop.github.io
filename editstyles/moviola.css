@@ -120,6 +120,12 @@ code{font:.92em var(--mono)}
 .caps.entra .cap button{animation:crece .4s var(--ease) both;animation-delay:calc(var(--i)*22ms);transform-origin:0 50%}
 @keyframes crece{from{transform:scaleX(.6);opacity:0}}
 
+.caps.libre .cap{align-items:center;gap:6px}
+.rot{flex:none;margin-right:6px;font-size:14px;color:var(--mu)}
+.caps.libre .cap button{justify-content:center;border:1px solid var(--line2);border-radius:99px;background:transparent;line-height:calc(var(--h) - 2px)}
+.caps.libre .cap button:hover{background:var(--bg2)}
+.caps.libre .cap button[aria-pressed=true]{background:var(--tx);border-color:var(--tx)}
+
 /* mando: lo que filtra la tira, pegado a la tira */
 .mando{grid-row:5;display:flex;align-items:center;gap:6px;padding:0 var(--m) 8px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .mando::-webkit-scrollbar{display:none}
@@ -175,32 +181,57 @@ kbd{display:inline-block;min-width:26px;padding:1px 6px;text-align:center;font:1
 /* pantallas bajas */
 @media (max-height:720px) and (min-width:761px){:root{--techo:64px;--rollo:92px}.cel>i{height:56px}.caps{padding-block:6px}.cap{--h:36px}.lee{padding-top:14px}.lee h1{font-size:clamp(30px,calc(130cqi / var(--n,8)),56px)}.lee h1.tit{font-size:clamp(28px,10cqi,42px)}.gesto{font-size:17px;margin-top:8px}.ahora{margin-top:10px;padding-top:8px}.ac{padding-block:8px}}
 
-/* teléfono: pantalla, partes, ficha, mando y rollo; la ficha es lo único que se desplaza */
-@media (max-width:760px){
-  :root{--m:16px;--techo:64px;--rollo:94px}
-  body{grid-template-rows:var(--techo) auto auto auto minmax(0,1fr) auto calc(var(--rollo) + env(safe-area-inset-bottom))}
+/* teléfono y tableta en vertical: se desplaza la página entera; el video y las partes quedan arriba */
+@media (max-width:760px), (orientation:portrait) and (max-width:1024px), (max-height:500px) and (max-width:1000px){
+  :root{--m:16px;--techo:64px;--rollo:94px;--pant:min(56.25vw,max(180px,30dvh))}
+  html,body{height:auto}
+  html{scroll-padding:calc(var(--pant) + 64px) 0 72px}
+  body{display:flex;flex-direction:column;height:auto;min-height:100dvh;overflow:visible;overflow-x:clip}
+  .techo{order:1;flex:none;height:var(--techo)}.espera{order:2}
   .techo{padding:0 8px}.bar{width:100%}
   .search{flex:1;width:auto}
   .logo{padding:0 8px}.logo span,#azar span{display:none}#azar{padding:0 14px}
   .sala{display:contents}
-  .pant{grid-row:3;height:clamp(200px,34dvh,56.25vw)}
+  .pant{order:3;position:sticky;top:0;z-index:4;flex:none;height:var(--pant)}
   /* al ver un estilo, la ficha necesita el sitio del mando: los filtros están en el inicio y el buscador siempre a mano */
   body:has(.pant:not(.portada)) .mando{display:none}
-  .lado{grid-row:5}.caps{grid-row:4;border-top:0;padding:8px var(--m) 0}.mando{grid-row:6;padding:8px var(--m)}.rollo{grid-row:7}
-  .cap{--h:44px}.caps:not(.libre) .cap button{font-size:0}.caps.libre{overflow-x:auto;scrollbar-width:none}.caps.libre .cap{width:max-content;--h:44px}.caps.libre .cap button{flex:none;padding:0 14px}
+  .caps{order:4;position:sticky;top:var(--pant);z-index:4;flex:none;border-top:0;padding:8px var(--m)}
+  .lado{order:5;flex:1 0 auto}
+  .lee{flex:none;overflow:visible;mask-image:none}
+  .ac{position:sticky;bottom:0;z-index:3;background:var(--bg)}
+  .mando{order:6;flex:none;padding:8px var(--m)}
+  .rollo{order:7;flex:none;height:calc(var(--rollo) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg)}
+  .caps{grid-template-columns:minmax(0,1fr)}.cap{--h:44px;overflow:auto hidden;scrollbar-width:none}.cap button{flex:1 0 auto;flex-wrap:nowrap;min-width:44px;padding:0 14px}.cap i{top:0;bottom:0}
   .espera{flex-wrap:wrap;padding-block:8px}.espera p{flex-basis:100%}.espera .btn{flex:1}
-  .lee{padding:14px var(--m) 56px}
+  .lee{padding:14px var(--m) 16px}
   .lee h1{font-size:clamp(34px,calc(120cqi / var(--n,8)),52px)}.lee h1.tit{font-size:34px}
   .gesto{font-size:17px;margin-top:8px}.ahora{margin-top:12px;padding-top:10px;min-height:5.4em}
   .ac{padding:8px var(--m);grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(0,auto)}
   .ac:has([data-usar]){grid-template-columns:1fr 1fr 1fr;grid-auto-flow:row}
   .ac .todo:not([data-usar]){grid-column:auto}.ac .btn{padding:0 8px;font-size:14px}
   .cel>i{height:58px}
-  .seg,.filtro,.limpiar,.ayuda{height:44px}
+  .seg,.filtro,.limpiar,.ayuda{height:44px}.ayuda{width:44px}
   .ct{right:8px;bottom:8px}.rotulo{left:8px;bottom:8px}
   .par .ct{top:8px;bottom:auto}.par [data-ver]{display:none}
   .rotulo.hueco{left:12px;bottom:12px;font-size:15px}.viva .rotulo.hueco{font-size:26px}
   .lee h1.par{font-size:26px}.chip,.logo{min-width:44px;min-height:44px}.logo{justify-content:center}
   .menu{left:12px!important;right:12px;width:auto}
+}
+@media (min-width:600px) and (max-width:1024px){.logo span,#azar span{display:inline}}
+/* solo si hay altura de sobra la tira de estilos se queda fija abajo */
+@media (max-width:760px) and (min-height:760px), (orientation:portrait) and (max-width:1024px) and (min-height:760px){
+  html{scroll-padding-bottom:172px}
+  .rollo{position:sticky;bottom:0;z-index:5}
+  .ac{bottom:calc(var(--rollo) + env(safe-area-inset-bottom))}
+}
+/* teléfono tumbado: video a la izquierda, fijo; texto a la derecha */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+  html{scroll-padding:64px 0 72px}
+  body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto}
+  .techo{grid-area:1/1/2/-1}.espera{grid-area:2/1/3/-1}
+  .pant{grid-area:3/1/5/2;align-self:start;top:0;height:calc(100dvh - var(--techo))}
+  .caps{grid-area:3/2;min-width:0;top:0;background:var(--bg)}
+  .lado{grid-area:4/2}
+  .mando{grid-area:5/1/6/-1}.rollo{grid-area:6/1/7/-1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
