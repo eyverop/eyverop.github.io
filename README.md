@@ -38,6 +38,8 @@ The site is one static page with no build step and no framework. The index lists
 | FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
 | Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
 | Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
+| Datini | [`/p/datini`](https://eyver.top/p/datini/) |
+| Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -63,6 +65,10 @@ The site is one static page with no build step and no framework. The index lists
 **[Editstyles](https://eyver.top/editstyles/).** A catalogue of 80 video editing styles with a moving sample for each one: filter by type and feeling, copy one as a prompt or blend three.
 
 **[Telstar](https://eyver.top/telstar/).** A Google Colab GPU for every Claude Code project, installed with one line: Claude sends the heavy work there, and a 10-second video comes back in 27 seconds with the machine already on.
+
+**[Datini](https://datini.eyverop.workers.dev/).** A browser tool that turns bank statement PDFs into Excel and checks them to the cent: when the balance does not add up, it points to the row and suggests the fix. The file never leaves the computer.
+
+**[Rialto](https://rialto.eyverop.workers.dev/).** For stores that ship cash on delivery in Colombia: it estimates which orders may come back, shows what each return costs and says whether to ship, confirm or ask for a deposit.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
