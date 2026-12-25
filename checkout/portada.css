@@ -59,7 +59,7 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; max
 footer a { display: inline-flex; align-items: center; min-height: 44px; }
 footer span:first-child { flex: 1; min-width: 100px; font-family: var(--rotulo); font-weight: 400; font-size: 1.25rem; }
 
-/* Créditos: #creditos en la dirección abre la ventana (portada.js) */
+/* Créditos: /creditos en la dirección abre la ventana (portada.js) */
 #creditos { width: min(600px, 100% - 32px); max-width: none; max-height: min(720px, 100dvh - 32px); margin: auto; border: 3px solid var(--tinta); background: var(--carta); color: var(--tinta); overflow: hidden; }
 #creditos[open] { display: flex; }
 #creditos::backdrop { background: #16120fb3; }

@@ -1277,7 +1277,7 @@ function pintarCatalogo(q, despues) {
   const hay = K.buscar(q, 24, mios);
   $('#catalogo').innerHTML = hay.length ? `<section><h2>Del catálogo</h2><p class="ayuda">${K.cuantos().toLocaleString('es-CO')} productos de Latinoamérica con su código. Toca uno y ponle tu precio.</p>
     <div class="teclas">${hay.map(p => `<button data-codigo="${esc(p.codigo)}">${mini(p)}<b>${esc(p.nombre)}</b><small>Poner precio</small></button>`).join('')}</div>
-    <p><small>Datos de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> y sus proyectos hermanos, con licencia ODbL. Las fotos son de tiendas en línea: <a href="/#creditos" target="_blank">créditos</a>.</small></p></section>`
+    <p><small>Datos de <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> y sus proyectos hermanos, con licencia ODbL. Las fotos son de tiendas en línea: <a href="/checkout/creditos" target="_blank">créditos</a>.</small></p></section>`
     : q && !$('#lista [data-id]') ? '<p class="ayuda">Tampoco está en el catálogo. Escanea su código o créalo en Productos.</p>' : '';
   clic('#catalogo button', b => proponer(b.dataset.codigo, despues));
 }

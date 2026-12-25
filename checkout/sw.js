@@ -1,6 +1,6 @@
 // Sin internet y rápido: la app se abre desde el teléfono. VERSION la pone scripts/version.mjs al publicar y trae todos los archivos juntos.
-const VERSION = '5a66ac4e4f';
-const HUELLAS = {"app.html":"8c20328318305d9e","base.css":"56a4f735dbd38fa9","app.css":"71265f927e26de1c","app.js":"02d619fed3710ccf","logica.js":"a66e711bb0e6b067","mezcla.js":"9bc95e709bc28170","almacen.js":"ec172381ab852abf","caja.js":"eda49883c122f1cd","correo.js":"4e0bf989fc689e5e","pagos.js":"fdc911fa418cf155","lector.js":"e7facaa468f0d62e","catalogo.js":"17341f71f25aaf11","acceso.js":"a088b43c463c1bc4","nube.js":"84d9ef33d921c920","porteria.js":"4d9554c6bd05827e","negocios.js":"0df3d3598f7d5c58","firebase.js":"032a306389f7074c","demo.js":"fbfddaec6787ccd8","iconos.js":"04f877966656c3aa","camara.js":"f7d52f1e67f858c9","icono.svg":"3d35d1a45a112faa","simbolo.svg":"5832addadb58b348","icono-180.png":"e874e361c6f43d5b","icono-512.png":"0cc733d7b15816ed","fuentes/lilita-one.woff2":"9f413240ce917f63","fuentes/atkinson.woff2":"a08caa5110e0cbd8","manifest.webmanifest":"9a662c459d40e544","catalogo/latam.tsv":"a98fa3896dd1e94c","zxing/reader/index.js":"c22e2ef77f107112","zxing/share.js":"3fda73084acfcc32","zxing/zxing_reader.wasm":"98354cd653ca45dd"};
+const VERSION = '0a671d512c';
+const HUELLAS = {"app.html":"8c20328318305d9e","base.css":"56a4f735dbd38fa9","app.css":"71265f927e26de1c","app.js":"ff8901db4d60fb96","logica.js":"a66e711bb0e6b067","mezcla.js":"9bc95e709bc28170","almacen.js":"ec172381ab852abf","caja.js":"eda49883c122f1cd","correo.js":"4e0bf989fc689e5e","pagos.js":"fdc911fa418cf155","lector.js":"e7facaa468f0d62e","catalogo.js":"17341f71f25aaf11","acceso.js":"a088b43c463c1bc4","nube.js":"84d9ef33d921c920","porteria.js":"4d9554c6bd05827e","negocios.js":"0df3d3598f7d5c58","firebase.js":"032a306389f7074c","demo.js":"fbfddaec6787ccd8","iconos.js":"04f877966656c3aa","camara.js":"f7d52f1e67f858c9","icono.svg":"3d35d1a45a112faa","simbolo.svg":"5832addadb58b348","icono-180.png":"e874e361c6f43d5b","icono-512.png":"0cc733d7b15816ed","fuentes/lilita-one.woff2":"9f413240ce917f63","fuentes/atkinson.woff2":"a08caa5110e0cbd8","manifest.webmanifest":"9a662c459d40e544","catalogo/latam.tsv":"a98fa3896dd1e94c","zxing/reader/index.js":"c22e2ef77f107112","zxing/share.js":"3fda73084acfcc32","zxing/zxing_reader.wasm":"98354cd653ca45dd"};
 const CACHE = 'checkout-app-' + VERSION;
 const FOTOS = 'checkout-fotos-2'; // la 1 guardaba fotos que ya no se muestran
 const ARCHIVOS = ['app.html', 'base.css', 'app.css', 'app.js', 'logica.js', 'mezcla.js', 'almacen.js', 'caja.js', 'correo.js', 'pagos.js', 'lector.js', 'catalogo.js', 'acceso.js', 'nube.js', 'porteria.js', 'negocios.js', 'firebase.js', 'demo.js', 'iconos.js', 'camara.js', 'icono.svg', 'simbolo.svg', 'icono-180.png', 'icono-512.png', 'fuentes/lilita-one.woff2', 'fuentes/atkinson.woff2', 'manifest.webmanifest'];
@@ -44,8 +44,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (url.origin === location.origin && url.pathname.startsWith('/checkout/catalogo/fotos/')) return e.respondWith(foto(e));
-  // /inicio, /demo/vender y demás son la misma página
-  const ruta = e.request.mode === 'navigate' && url.pathname !== PORTADA && /^\/[a-z/]+$/.test(url.pathname) ? '/checkout/app.html' : url.pathname;
+  // /inicio, /demo/vender y demás son la misma página; /creditos es de la portada, que no se guarda
+  const ruta = e.request.mode === 'navigate' && url.pathname !== PORTADA && url.pathname !== PORTADA + 'creditos' && /^\/[a-z/]+$/.test(url.pathname) ? '/checkout/app.html' : url.pathname;
   if (url.origin !== location.origin || !RUTAS.has(ruta)) return;
   const guardado = () => caches.open(CACHE).then(c => c.match(ruta));
   e.respondWith(PROBANDO ? traer(e, ruta, CACHE).catch(guardado) : guardado().then(r => r || traer(e, ruta, CACHE)));

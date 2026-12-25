@@ -1,1 +1,1 @@
-[["^/(entrar|inicio|vender|productos|fiado|ventas|caja|pagos|ajustes)$","/checkout/app.html"],["^/demo$","/checkout/app.html"],["^/demo/.*$","/checkout/app.html"]]
+[["^/creditos$","/checkout/index.html"],["^/(entrar|inicio|vender|productos|fiado|ventas|caja|pagos|ajustes)$","/checkout/app.html"],["^/demo$","/checkout/app.html"],["^/demo/.*$","/checkout/app.html"]]
