@@ -40,6 +40,7 @@
 | Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | Datini | [`/p/datini`](https://eyver.top/p/datini/) |
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
+| Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -69,6 +70,8 @@
 **[Datini](https://datini.eyverop.workers.dev/)。** 在浏览器中把银行对账单 PDF 转为 Excel，并核对到分：余额对不上时，指出出错的那一行并给出修正建议。文件不会离开电脑。
 
 **[Rialto](https://rialto.eyverop.workers.dev/)。** 面向哥伦比亚货到付款的商店：估算哪些订单可能被退回，显示每次退货的成本，并建议直接发货、先确认还是收取定金。
+
+**[Skillset](https://eyver.top/p/skillset/)。** 制作这些项目所用的 15 个 Claude Code 技能：41 种界面风格、用 HTML 绘制的视频、配音与音效、动画、安全检查和发布流程。仓库为私有。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
