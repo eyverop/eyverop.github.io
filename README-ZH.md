@@ -37,6 +37,7 @@
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
 | FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
 | Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
+| Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -60,6 +61,8 @@
 **[FaceGate](https://eyver.top/facegate/)。** 健身房闸机的人脸门禁：识别每位会员，确认是真人在场，只有套餐已缴费时才开闸。
 
 **[Editstyles](https://eyver.top/editstyles/)。** 收录 80 种视频剪辑风格的目录，每种都有动态样片：可按类型和情绪筛选，复制为提示词，或混合三种风格。
+
+**[Telstar](https://eyver.top/telstar/)。** 让每个 Claude Code 项目都能使用 Google Colab 的 GPU，一行命令即可安装：Claude 把繁重的工作交给云端，机器已开启时，10 秒的视频 27 秒即可返回。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">

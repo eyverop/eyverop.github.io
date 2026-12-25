@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EYVER GOMEZ</title>
+<meta name="description" content="eyverop, design-driven software engineer. Frontend, automation and data, from Santa Rosa de Osos, Colombia, for clients worldwide.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="EYVER GOMEZ">
+<meta property="og:description" content="Design-driven software engineer. Frontend, automation and data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eyver.top/">
+<link rel="icon" href="assets/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fff; --fg: #111; --muted: #767676; --line: #e6e6e6; --accent: #1f1fff; --panel: #fff; --pad: 12px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html[lang="es"] .en, html[lang="en"] .es { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--fg); font: 500 13px/1.32 "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.005em; min-height: 100vh; display: flex; flex-direction: column; padding: var(--pad); }
+  a { color: inherit; text-decoration: none; }
+  a:hover, .row:hover .title { color: var(--accent); }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; letter-spacing: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  img, video { display: block; max-width: 100%; }
+  strong { font-weight: 600; }
+
+  /* Dos columnas, como un pliego */
+  .header, main, .footer { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--pad); }
+  .header { position: sticky; top: 0; z-index: 5; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding: var(--pad); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  @media (prefers-reduced-transparency: reduce) { .header { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  .logo { text-transform: uppercase; letter-spacing: .02em; }
+  .right { display: flex; justify-content: space-between; gap: 16px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .nav a.is-active { color: var(--accent); }
+  .lang button { padding: 0; }
+  .lang button + button { margin-left: 8px; }
+  .lang button[aria-pressed="false"] { color: var(--muted); }
+  .lang button[aria-pressed="false"]:hover { color: var(--fg); }
+
+  main { flex: 1; padding: 56px 0 96px; align-items: start; }
+  .side { position: sticky; top: 56px; }
+  .side img { width: clamp(120px, 11vw, 190px); height: auto; aspect-ratio: 1; image-rendering: pixelated; }
+  .collapses { min-width: 0; max-width: 640px; }
+  .intro { margin-bottom: 28px; max-width: 34ch; }
+  .contacts { display: grid; margin-bottom: 28px; }
+  .contacts a { width: max-content; }
+
+  /* Índice: una línea por entrada */
+  .item[data-group="work"] + .item:not([data-group="work"]), .item[data-group="profile"] + .item[data-group="archive"], .item[data-group="archive"] + .item[data-group="contact"] { margin-top: 20px; }
+  .item { scroll-margin-top: 48px; }
+  .row { display: flex; gap: 8px; width: 100%; padding: 1px 0; min-height: 20px; align-items: baseline; }
+  .row .title > span:first-child { display: none; }
+  .tag { color: var(--muted); }
+  .item.open .row .title { color: var(--accent); }
+  .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.65,0,.35,1); }
+  .panel > .inner { overflow: hidden; min-height: 0; }
+  .item.open .panel { grid-template-rows: 1fr; }
+  .body { padding: 12px 0 28px; display: grid; gap: 16px; }
+  .text { display: grid; gap: 10px; max-width: 52ch; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0 10px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .links a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .links a.red { color: var(--accent); }
+
+  /* Carrusel */
+  .slider { position: relative; aspect-ratio: 16 / 9; background: #f2f2f2; overflow: hidden; }
+  .track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
+  .slide img, .slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide.contain img { object-fit: contain; padding: 14px 14px 40px; cursor: zoom-in; }
+  .nav-btns { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); display: flex; z-index: 2; color: #fff; }
+  .nav-btns.on-light { color: #111; }
+  .nav-btns button { width: 44px; height: 44px; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .nav-btns button:hover { opacity: .6; }
+  .cert-caption { display: flex; gap: 8px; }
+  .cert-caption span { color: var(--muted); }
+
+  /* Perfil */
+  .stats { display: flex; gap: 24px; }
+  .stats div { display: grid; }
+  .stats b { font-weight: 600; font-size: 22px; letter-spacing: -.02em; }
+  .stats span { color: var(--muted); }
+  .list { list-style: none; display: grid; gap: 14px; }
+  .list li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; }
+  .when { color: var(--muted); }
+  .list h3 { font: inherit; }
+  .where { color: var(--muted); margin-bottom: 4px; }
+  .plain { display: flex; flex-wrap: wrap; gap: 0 10px; }
+
+  /* Contacto */
+  form { display: grid; gap: 10px; max-width: 420px; }
+  label { display: grid; gap: 2px; color: var(--muted); }
+  input, textarea { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0; border-radius: 0; }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  textarea { min-height: 88px; resize: vertical; }
+  form button { width: max-content; padding: 10px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  form button:disabled { opacity: .5; cursor: progress; }
+  .form-status.ok { color: var(--accent); }
+  .form-status.err { color: #d33; }
+
+  .footer { padding-top: 12px; }
+  .footer .right a + a { margin-left: 14px; }
+
+  /* Visores */
+  dialog { border: 0; padding: 0; background: transparent; max-width: 92vw; max-height: 90vh; margin: auto; color: var(--fg); }
+  dialog::backdrop { background: color-mix(in srgb, var(--bg) 95%, transparent); }
+  dialog img { max-width: 92vw; max-height: 82vh; }
+  dialog .close { display: block; margin: 0 0 10px auto; min-height: 44px; }
+  dialog.cv { width: 100%; height: 100%; max-width: none; max-height: none; background: var(--panel); overflow-y: auto; overscroll-behavior: contain; }
+  .cv-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--pad); background: var(--panel); border-bottom: 1px solid var(--line); }
+  .cv-bar b { font-weight: 500; }
+  .cv-bar span { display: flex; gap: 16px; align-items: center; }
+  .cv-bar .close { margin: 0; }
+  .cv-pages { width: min(820px, 100% - 32px); margin: 32px auto; }
+  .cv-pages figure { margin-bottom: 32px; }
+  .cv-pages img { width: 100%; max-width: none; max-height: none; height: auto; aspect-ratio: 612 / 792; background: #fff; }
+  .cv-pages figcaption { margin-top: 8px; text-align: center; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .header, main, .footer { grid-template-columns: 1fr; }
+    .header { row-gap: 6px; }
+    .item { scroll-margin-top: 88px; }
+    main { padding-top: 32px; }
+    .side { position: static; margin-bottom: 28px; }
+    .side img { width: 120px; }
+    .list li { grid-template-columns: 1fr; gap: 2px; }
+    .footer { row-gap: 4px; }
+    .nav a, .lang button, .row, .contacts a { min-height: 32px; display: inline-flex; align-items: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .panel { transition: none; } .track { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="/" aria-label="Eyver Gomez">Eyver Gomez</a>
+  <div class="right">
+    <nav class="nav" aria-label="Principal">
+      <a href="/" data-group="work"><span class="es">Índice</span><span class="en">Index</span></a>
+      <a href="/about" data-group="profile"><span class="es">Perfil</span><span class="en">Profile</span></a>
+      <a href="/certificates" data-group="archive"><span class="es">Archivo</span><span class="en">Archive</span></a>
+      <a href="/contact" data-group="contact"><span class="es">Contacto</span><span class="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <aside class="side"><img src="assets/eyver.webp?v=1" width="800" height="800" alt="Eyver Gomez, pixel-art portrait in blue"></aside>
+  <section class="collapses">
+    <p class="intro"><span class="es">Ingeniero de software en Santa Rosa de Osos, Colombia. Diseño y construyo productos digitales: frontend, IA y automatización.</span><span class="en">Software engineer based in Santa Rosa de Osos, Colombia, designing and building digital products across frontend, AI and automation.</span></p>
+    <div class="contacts">
+      <a href="mailto:eyverop@gmail.com">eyverop@gmail.com</a>
+      <a href="https://github.com/eyverop" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://wa.me/573127115299" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+
+    <article class="item" id="monad" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-monad">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 01:</span><span>Monad</span></span>
+        <span class="tag"><span class="es">(PWA de coaching de fuerza)</span><span class="en">(Strength coaching PWA)</span></span>
+      </button>
+      <div class="panel" inert id="p-monad"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/monad/anuncio.mp4?v=202" poster="assets/work/monad/anuncio.webp?v=202" muted loop playsinline preload="none" aria-label="Monad: product film, from programming the block to the athlete app"></video></div>
+          <div class="slide"><video src="assets/work/monad/loop-a.mp4?v=201" poster="assets/work/monad/loop-a.webp?v=201" muted loop playsinline preload="none" aria-label="Monad: the coach publishes a training week"></video></div>
+          <div class="slide"><video src="assets/work/monad/loop-b.mp4?v=201" poster="assets/work/monad/loop-b.webp?v=201" muted loop playsinline preload="none" aria-label="Monad: the athlete app on three iPhones"></video></div>
+          <div class="slide"><video src="assets/work/monad/loop-c.mp4?v=201" poster="assets/work/monad/loop-c.webp?v=201" muted loop playsinline preload="none" aria-label="Monad: the training block timeline, phase by phase"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>App web instalable para entrenadores de fuerza, sus atletas y las competencias.</strong> Reúne en un solo lugar la programación, la nutrición, los cobros y el día del meet, que antes vivían repartidos entre hojas de cálculo, chats y transferencias.</p>
+          <p class="es">El entrenador programa semanas y bloques completos, planifica fases y competencias y ve en una lista quién necesita atención hoy. Puede pegar un programa desde Excel, compartir el atleta con otro entrenador, avisar a grupos de difusión y cobrar por Mercado Pago: un pago abre la semana que corresponde.</p>
+          <p class="es">El atleta registra cada serie, comida y medida desde el teléfono, incluso sin conexión, con autorregulación por RPE y una comparación con su sesión anterior. Las comidas se anotan con una foto o una nota de voz que lee Gemini, o desde un catálogo de más de 37.000 productos de tiendas de 19 países de Latinoamérica.</p>
+          <p class="es">El día del meet, Monad lleva pesaje, declaraciones, mesa de jueces, pantalla de tarima, overlays para la transmisión y una página pública con avisos de turno, además de rankings y récords por federación.</p>
+          <p class="es">Está en inglés y español, con avisos según el momento del día, correo propio y una barra de navegación de vidrio.</p>
+          <p class="en"><strong>Installable web app for strength coaches, their athletes and their meets.</strong> It brings programming, nutrition, billing and meet day into one place, where before they were spread across spreadsheets, chats and bank transfers.</p>
+          <p class="en">The coach programs full weeks and blocks, plans phases and competitions and sees in one list who needs attention today. They can paste a program from Excel, share an athlete with another coach, message broadcast groups and bill through Mercado Pago: a payment opens the week it covers.</p>
+          <p class="en">The athlete logs every set, meal and measurement from their phone, even offline, with RPE autoregulation and a comparison against the previous session. Meals are logged from a photo or a voice note read by Gemini, or from a catalog of more than 37,000 store products from 19 Latin American countries.</p>
+          <p class="en">On meet day, Monad runs weigh-in, attempt declarations, the judges' table, the platform screen, stream overlays and a public page with turn alerts, plus federation rankings and records.</p>
+          <p class="en">It works in English and Spanish, with reminders timed to the athlete's day, its own email and a glass navigation bar.</p>
+          <div class="chips"><span>JavaScript</span><span>Vite</span><span>PWA</span><span>Firebase</span><span>Firestore</span><span>Cloudflare Workers</span><span>Mercado Pago</span><span>Gemini</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://monad.lat" target="_blank" rel="noopener"><span class="es">Abrir Monad ↗</span><span class="en">Open Monad ↗</span></a>
+          <a href="https://inaudio.org/" target="_blank" rel="noopener"><span class="es">Música: Violin, Infraction (InAudio) ↗</span><span class="en">Music: Violin by Infraction (InAudio) ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="talktype" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-talktype">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 02:</span><span>Talktype</span></span>
+        <span class="tag"><span class="es">(App de Windows, dictado por voz)</span><span class="en">(Windows app, voice dictation)</span></span>
+      </button>
+      <div class="panel" inert id="p-talktype"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/talktype/video.mp4?v=203" poster="assets/work/talktype/video.webp?v=203" muted loop playsinline preload="none" aria-label="Talktype · Dictado en vivo para Windows"></video></div>
+          <div class="slide"><video src="assets/work/talktype/loop-a.mp4?v=203" poster="assets/work/talktype/loop-a.webp?v=203" muted loop playsinline preload="none" aria-label="Talktype: the words appear while you speak and land in the message"></video></div>
+          <div class="slide"><video src="assets/work/talktype/loop-b.mp4?v=203" poster="assets/work/talktype/loop-b.webp?v=203" muted loop playsinline preload="none" aria-label="Talktype: history, models and settings in the app"></video></div>
+          <div class="slide"><video src="assets/work/talktype/loop-c.mp4?v=203" poster="assets/work/talktype/loop-c.webp?v=203" muted loop playsinline preload="none" aria-label="Talktype · Gratis para Windows"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>App de dictado por voz para Windows, en Rust.</strong> Pulsas una tecla, hablas y el texto aparece donde tengas el cursor: en un correo, un chat, un documento o el editor de código.</p>
+          <p class="es">Con Nemotron Streaming ves las palabras mientras hablas, en una tarjeta flotante que muestra el texto provisional. Al soltar la tecla se pega el texto final, en menos de un tercio de segundo en un portátil con un i5 y sin tarjeta gráfica.</p>
+          <p class="es">La voz se procesa en el equipo, sin servidor ni cuenta, y nada se graba fuera de él. Hay 78 modelos de voz para elegir según la velocidad y la precisión que necesites, 29 idiomas y un historial con lo dictado. Para audios largos, Parakeet Ultra muestra un avance y procesa la grabación completa al final.</p>
+          <p class="es">La interfaz está hecha con egui, la tarjeta de dictado con Direct2D y el reconocimiento con ggml y Vulkan. El instalador es animado y la app se actualiza sola desde la última versión publicada.</p>
+          <p class="es">La marca, unas comillas con forma de alas en rojo, la web y el anuncio son propios.</p>
+          <p class="en"><strong>Voice dictation app for Windows, built in Rust.</strong> Press a key, speak, and the text lands wherever your cursor is: an email, a chat, a document or a code editor.</p>
+          <p class="en">With Nemotron Streaming, you see words as you speak, on a floating card that shows the provisional text. Release the key and the final text is pasted in under a third of a second, on an i5 laptop with no graphics card.</p>
+          <p class="en">Your voice is processed on the computer, with no server or account, and nothing is recorded anywhere else. There are 78 speech models to choose from depending on the speed and accuracy you need, 29 languages and a history of what you dictated. For long audio, Parakeet Ultra shows a preview and processes the full recording at the end.</p>
+          <p class="en">The interface is built with egui, the dictation card with Direct2D and recognition with ggml and Vulkan. The installer is animated and the app updates itself from the latest release.</p>
+          <p class="en">The brand, quotation marks shaped like wings in red, the website and the ad are made in house.</p>
+          <div class="chips"><span>Rust</span><span>egui</span><span>Direct2D</span><span>Tauri</span><span>ggml</span><span>Vulkan</span><span>Windows</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/talktype/" target="_blank" rel="noopener"><span class="es">Ver la web y descargar ↗</span><span class="en">Website and download ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="checkout" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-checkout">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 03:</span><span>Checkout</span></span>
+        <span class="tag"><span class="es">(App web, punto de venta)</span><span class="en">(Web app, point of sale)</span></span>
+      </button>
+      <div class="panel" inert id="p-checkout"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/checkout/video.mp4?v=210" poster="assets/work/checkout/video.webp?v=210" muted loop playsinline preload="none" aria-label="Checkout: product film, from “Did you get it?” to a till that squares up"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>La caja de una tienda de barrio, en el celular que ya tiene.</strong> Se escanea, se cobra, se entrega el recibo y se cierra el día con la caja cuadrada.</p>
+          <p class="es">Lee códigos con la cámara o con un lector USB o Bluetooth, calcula el cambio billete por billete y acepta efectivo, tarjeta, transferencia, fiado o una mezcla en la misma venta. Si le pagan por transferencia, avisa cuando el banco confirma que llegó: no hace falta pedir la captura.</p>
+          <p class="es">Trae un catálogo de 51.954 productos latinoamericanos con código y foto, así que solo falta poner el precio. Cada persona entra con su PIN, los celulares nuevos los aprueba el dueño y cada venta guarda quién la hizo.</p>
+          <p class="es">Funciona sin internet. Varios celulares venden a la vez, sus ventas se juntan solas y una misma cuenta lleva varios negocios.</p>
+          <p class="en"><strong>The till for a neighbourhood shop, on the phone it already has.</strong> Scan, charge, hand over the receipt and close the day with the till adding up.</p>
+          <p class="en">It reads barcodes with the camera or a USB or Bluetooth scanner, works out the change bill by bill and takes cash, card, transfer, store credit or a mix in one sale. When someone pays by transfer, it says when the bank confirms the money arrived, with no screenshot needed.</p>
+          <p class="en">A catalog of 51,954 Latin American products with barcode and photo comes built in, so the only thing left is the price. Each person has their own PIN, the owner approves every new phone, and each sale records who made it.</p>
+          <p class="en">It works offline. Several phones sell at the same time, their sales merge on their own, and one account can run several shops.</p>
+          <div class="chips"><span>JavaScript</span><span>PWA</span><span>Firebase</span><span>Cloudflare Workers</span><span>Web Bluetooth</span><span>ZXing</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/checkout/" target="_blank" rel="noopener"><span class="es">Abrir la caja ↗</span><span class="en">Open the till ↗</span></a>
+          <a href="https://www.youtube.com/watch?v=Zi_XLOBDo_Y" target="_blank" rel="noopener"><span class="es">Música: Billie Jean, Michael Jackson ↗</span><span class="en">Music: Billie Jean by Michael Jackson ↗</span></a>
+          <a href="https://github.com/eyverop/checkout/blob/main/marca/video/CREDITOS.md" target="_blank" rel="noopener"><span class="es">Créditos del video ↗</span><span class="en">Video credits ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="keepit" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-keepit">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 04:</span><span>Keepit</span></span>
+        <span class="tag"><span class="es">(Extensión de Chrome, descargas)</span><span class="en">(Chrome extension, downloads)</span></span>
+      </button>
+      <div class="panel" inert id="p-keepit"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/keepit/video.mp4?v=300" poster="assets/work/keepit/video.webp?v=300" muted loop playsinline preload="none" aria-label="Keepit: product film, from the open photo to a whole page saved in one ZIP"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Extensión de Chrome que guarda el vídeo, la foto o la página entera que tienes abierta.</strong> Baja hasta el final por ti y recuerda todo lo que se cargó, aunque la web lo quite al pasar.</p>
+          <p class="es">Si la página enseña una copia reducida, busca el archivo original. Se filtra por uno o varios formatos y se ordena por vistas, likes, comentarios, fecha o tamaño, con los datos que la propia web ya cargó.</p>
+          <p class="es">Los vídeos pasan por un motor en Python con yt-dlp y ffmpeg que el navegador arranca y cierra solo. También transcribe audio en el equipo con Whisper. No tiene servidor, cuenta ni analítica.</p>
+          <p class="es">El símbolo, una k hecha con una barra y dos hojas, la web y el anuncio son propios.</p>
+          <p class="en"><strong>Chrome extension that saves the video, the photo or the whole page you have open.</strong> It scrolls to the end for you and remembers everything that loaded, even when the site removes it on the way.</p>
+          <p class="en">When a page shows a reduced copy, it looks for the original file. You can filter by one or several formats and order by views, likes, comments, date or size, using the data the site already loaded.</p>
+          <p class="en">Videos go through a Python engine with yt-dlp and ffmpeg that the browser starts and stops by itself. It also transcribes audio on the computer with Whisper. There is no server, account or analytics.</p>
+          <p class="en">The symbol, a k made of a bar and two leaves, the website and the ad are made in house.</p>
+          <div class="chips"><span>JavaScript</span><span>Chrome MV3</span><span>Native Messaging</span><span>Python</span><span>yt-dlp</span><span>Whisper</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/keepit/" target="_blank" rel="noopener"><span class="es">Ver la web y descargar ↗</span><span class="en">Website and download ↗</span></a>
+          <a href="mailto:eyverop@gmail.com?subject=Acceso%20a%20keepit" target="_blank" rel="noopener"><span class="es">Solicitar acceso ↗</span><span class="en">Request access ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="voice-studio" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-voice-studio">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 05:</span><span>Voice Studio</span></span>
+        <span class="tag"><span class="es">(App web, estudio de voz)</span><span class="en">(Web app, voice studio)</span></span>
+      </button>
+      <div class="panel" inert id="p-voice-studio"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/voice-studio/video.mp4?v=220" poster="assets/work/voice-studio/video.webp?v=220" muted loop playsinline preload="none" aria-label="Voice Studio: product film, from the script to a corrected take"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Un estudio de voz que funciona como un chat.</strong> Se escribe el guion, se elige una voz y se escucha; si una palabra cambia, se corrige el texto y se regenera la toma.</p>
+          <p class="es">Trabaja con las voces de ElevenLabs mediante la clave de cada persona, o con una voz clonada en el propio equipo a partir de 15 a 25 segundos de muestra. En ese caso la síntesis corre en el navegador, gratis y sin enviar el guion a ningún servidor.</p>
+          <p class="es">Admite guiones de hasta 100.000 caracteres y archivos SRT o VTT para doblar un video línea por línea. Cada toma se queda en la conversación con su reproductor, la descarga en WAV y los subtítulos.</p>
+          <p class="es">La interfaz está en español e inglés, para celular y escritorio. La marca, la web y el video son propios.</p>
+          <p class="en"><strong>A voice studio that works like a chat.</strong> Write the script, pick a voice and listen; when a word changes, edit the text and regenerate the take.</p>
+          <p class="en">It works with ElevenLabs voices through each person's own key, or with a voice cloned on the computer from a 15 to 25 second sample. In that case the speech is generated in the browser, free and without sending the script to any server.</p>
+          <p class="en">It takes scripts of up to 100,000 characters and SRT or VTT files to dub a video line by line. Every take stays in the conversation with its player, WAV download and subtitles.</p>
+          <p class="en">The interface comes in Spanish and English, for phone and desktop. The brand, the website and the video are made in house.</p>
+          <div class="chips"><span>JavaScript</span><span>ONNX</span><span>WebAssembly</span><span>ElevenLabs API</span><span>Firebase</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://voicestudioes.web.app/" target="_blank" rel="noopener"><span class="es">Abrir Voice Studio ↗</span><span class="en">Open Voice Studio ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="offtune" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-offtune">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 06:</span><span>Offtune</span></span>
+        <span class="tag"><span class="es">(App web, música sin conexión)</span><span class="en">(Web app, offline music)</span></span>
+      </button>
+      <div class="panel" inert id="p-offtune"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/offtune/video.mp4?v=142" poster="assets/work/offtune/video.webp?v=142" muted loop playsinline preload="none" aria-label="Offtune: product film, a half-remembered song found, saved and played without signal"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Un reproductor web que guarda la música en tu equipo y la reproduce sin conexión.</strong> Busca en Deezer, Apple Music y YouTube Music a la vez, y muestra una sola vez la canción que aparece en varios.</p>
+          <p class="es">Las descargas las hace un motor en Python que se instala en el computador y escucha solo en la dirección local. Empareja cada canción por título, artista y duración, y escribe la portada, las etiquetas y la letra dentro del archivo.</p>
+          <p class="es">El reproductor pasa de una canción a otra sin silencio, iguala el volumen y sigue la letra. Un modelo de audio que corre en el navegador clasifica cada canción por género y ánimo para armar mezclas.</p>
+          <p class="es">Firebase guarda la cuenta y los ajustes; el audio no sale del dispositivo. La marca, la web y el video son propios.</p>
+          <p class="en"><strong>A web player that keeps the music on your computer and plays it offline.</strong> It searches Deezer, Apple Music and YouTube Music at once, and shows a song found in several of them only once.</p>
+          <p class="en">Downloads run on a Python engine installed on the computer, which listens only on the local address. It matches each song by title, artist and length, and writes the cover, the tags and the lyrics into the file.</p>
+          <p class="en">The player moves between songs without silence, evens out the volume and follows the lyrics. An audio model running in the browser sorts each song by genre and mood to build mixes.</p>
+          <p class="en">Firebase stores the account and the settings; the audio never leaves the device. The interface is in Spanish. The brand, the website and the video are made in house.</p>
+          <div class="chips"><span>JavaScript</span><span>Web Audio</span><span>Transformers.js</span><span>Python</span><span>yt-dlp</span><span>Firebase</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://offtunefm.web.app/" target="_blank" rel="noopener"><span class="es">Abrir Offtune ↗</span><span class="en">Open Offtune ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="apple-rebuild" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-apple-rebuild">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 07:</span><span>Apple Rebuild</span></span>
+        <span class="tag"><span class="es">(Web, estudio de apple.com)</span><span class="en">(Website, apple.com study)</span></span>
+      </button>
+      <div class="panel" inert id="p-apple-rebuild"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/apple-rebuild/video.mp4?v=1" poster="assets/work/apple-rebuild/video.webp?v=1" muted loop playsinline preload="none" aria-label="Apple Rebuild: product film, the rebuilt pages and their scroll scenes"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Un estudio de apple.com reconstruido desde cero en React y TypeScript.</strong> Son 22 páginas: la portada, las categorías, los productos y los pasos de compra, cada una adaptada a computador, tableta y teléfono.</p>
+          <p class="es">Las animaciones salen de medir la web original: cuánto se mueve cada pieza, con qué curva y en qué punto del scroll. En las páginas de producto el desplazamiento gira el equipo, lo abre por capas o lo aleja hasta su sitio.</p>
+          <p class="es">El código es propio, sin copiar el de Apple. La web es privada: un Worker de Cloudflare recibe cada solicitud de acceso y solo deja entrar cuando se aprueba.</p>
+          <p class="es">Es un ejercicio de estudio no oficial, sin relación con Apple. Las marcas, los productos y las imágenes son de Apple Inc.</p>
+          <p class="en"><strong>A study of apple.com rebuilt from scratch in React and TypeScript.</strong> It has 22 pages: the home page, the categories, the products and the buying steps, each one adapted to desktop, tablet and phone.</p>
+          <p class="en">The animations come from measuring the original site: how far each piece moves, with which curve and at which point of the scroll. On the product pages, scrolling turns the device, takes it apart in layers or pulls it back into place.</p>
+          <p class="en">The code is my own, with none of Apple's copied. The site is private: a Cloudflare Worker receives every access request and only opens once it is approved.</p>
+          <p class="en">It is an unofficial study, not affiliated with Apple. The trademarks, products and images belong to Apple Inc.</p>
+          <div class="chips"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>CSS</span><span>Cloudflare Workers</span><span>D1</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="https://apple-rebuild.eyverop.workers.dev/" target="_blank" rel="noopener"><span class="es">Solicitar acceso ↗</span><span class="en">Request access ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="facegate" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-facegate">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 08:</span><span>FaceGate</span></span>
+        <span class="tag"><span class="es">(App de Windows y web, acceso facial)</span><span class="en">(Windows and web app, face access)</span></span>
+      </button>
+      <div class="panel" inert id="p-facegate"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/facegate/video.mp4?v=2" poster="assets/work/facegate/video.webp?v=2" muted loop playsinline preload="none" aria-label="FaceGate: product film, from waking up at six to a door that knows you"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Control de acceso facial para el torniquete de un gimnasio.</strong> Reconoce a cada socio en la cámara, comprueba que sea una persona presente y no una foto o una pantalla, y abre solo si su plan está al día.</p>
+          <p class="es">El panel lleva socios, pagos con recibo, planes, sedes y personal, y guarda un historial de ingresos con foto de cada intento. Cada socio tiene además un portal donde crea su cuenta y reporta su pago para que recepción lo confirme.</p>
+          <p class="es">Corre en un PC con Windows, una pantalla y una webcam, sin tarjeta gráfica. Las fotos y los rasgos faciales de los socios se quedan en ese PC. Una cámara común no detiene máscaras 3D ni todas las pantallas.</p>
+          <p class="es">La marca, Mirilla, y el video son propios; la música, no. La interfaz está en español.</p>
+          <p class="en"><strong>Face access control for a gym turnstile.</strong> It recognizes each member at the camera, checks that a live person is there and not a photo or a screen, and opens only when their plan is paid.</p>
+          <p class="en">The dashboard manages members, payments with receipts, plans, locations and staff, and keeps an entry history with a photo of every attempt. Members also get a portal where they create their account and report their payment for the front desk to confirm.</p>
+          <p class="en">It runs on a Windows PC with a screen and a webcam, no graphics card. Members’ photos and face data stay on that PC. An ordinary camera does not stop 3D masks or every screen.</p>
+          <p class="en">The brand, Mirilla, and the video are made in house; the music is not. The interface is in Spanish.</p>
+          <div class="chips"><span>Python</span><span>OpenCV</span><span>ONNX Runtime</span><span>SQLite</span><span>JavaScript</span><span>Firebase</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/facegate/" target="_blank" rel="noopener"><span class="es">Abrir FaceGate ↗</span><span class="en">Open FaceGate ↗</span></a>
+          <a href="https://www.youtube.com/watch?v=sVx1mJDeUjY" target="_blank" rel="noopener"><span class="es">Música: After Dark, Mr.Kitty ↗</span><span class="en">Music: After Dark by Mr.Kitty ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="editstyles" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-editstyles">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 09:</span><span>Editstyles</span></span>
+        <span class="tag"><span class="es">(Web, catálogo de estilos de video)</span><span class="en">(Website, video style catalogue)</span></span>
+      </button>
+      <div class="panel" inert id="p-editstyles"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/editstyles/corchete.mp4?v=1" poster="assets/work/editstyles/corchete.webp?v=1" muted loop playsinline preload="none" aria-label="Editstyles sample: the Corchete style, thin lines of text between braces"></video></div>
+          <div class="slide"><video src="assets/work/editstyles/brasa.mp4?v=1" poster="assets/work/editstyles/brasa.webp?v=1" muted loop playsinline preload="none" aria-label="Editstyles sample: the Brasa style, warm light over black"></video></div>
+          <div class="slide"><video src="assets/work/editstyles/forma.mp4?v=1" poster="assets/work/editstyles/forma.webp?v=1" muted loop playsinline preload="none" aria-label="Editstyles sample: the Forma style, a 3D sculpture transformed by a prompt"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>80 estilos de edición de video, cada uno con su muestra en movimiento.</strong> Se elige cómo se va a ver un video antes del primer corte.</p>
+          <p class="es">Se filtra por tipo de video, emoción y formato. Cada muestra se ve en grande y por partes, con la explicación de qué mueve la imagen en cada una, y dos estilos se comparan lado a lado.</p>
+          <p class="es">Un estilo se copia como prompt listo, o se mezclan tres que comparten emoción: uno pone el ritmo, otro las transiciones y otro la letra.</p>
+          <p class="es">Son 64 estilos de motion graphics y 16 para material grabado; los sacados de anuncios estudiados van primero. Las muestras son piezas propias y el catálogo está en español.</p>
+          <p class="en"><strong>80 video editing styles, each with a moving sample.</strong> You choose how a video will look before the first cut.</p>
+          <p class="en">Filter by type of video, feeling and format. Each sample plays large and part by part, with what moves the picture in each one, and two styles can be compared side by side.</p>
+          <p class="en">Copy a style as a ready prompt, or blend three that share a feeling: one sets the rhythm, one the transitions and one the type.</p>
+          <p class="en">There are 64 motion graphics styles and 16 for recorded footage; the ones drawn from studied ads come first. The samples are original pieces and the catalogue is in Spanish.</p>
+          <div class="chips"><span>JavaScript</span><span>HTML</span><span>CSS</span><span>SVG</span><span>Node.js</span><span>ffmpeg</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/editstyles/" target="_blank" rel="noopener"><span class="es">Ver el catálogo ↗</span><span class="en">Open the catalogue ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <article class="item" id="telstar" data-group="work">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-telstar">
+        <span class="title"><span><span class="es">Trabajo</span><span class="en">Work</span> 10:</span><span>Telstar</span></span>
+        <span class="tag"><span class="es">(Herramienta para Claude Code, GPU en la nube)</span><span class="en">(Claude Code tool, cloud GPU)</span></span>
+      </button>
+      <div class="panel" inert id="p-telstar"><div class="inner"><div class="body">
+        <div class="slider"><div class="track">
+          <div class="slide"><video src="assets/work/telstar/video.mp4?v=1" poster="assets/work/telstar/video.webp?v=1" muted loop playsinline preload="none" aria-label="Telstar: product film, a job goes up to a satellite and comes back finished"></video></div>
+        </div></div>
+        <div class="text">
+          <p class="es"><strong>Una GPU de Google Colab para todos los proyectos de Claude Code.</strong> Se instala con una línea. Claude manda allá el trabajo pesado y deja el archivo terminado en el proyecto, mientras el equipo queda libre.</p>
+          <p class="es">Convierte videos hechos en HTML a MP4 y ejecuta Blender, ffmpeg o Python con CUDA. Un video de 10 segundos vuelve en 27 con la máquina ya encendida, y en unos dos minutos si hay que encenderla.</p>
+          <p class="es">Pide la máquina mientras empaqueta los archivos, comprueba el resultado con SHA-256 y la apaga sola tras cuatro minutos sin uso. Necesita una cuenta de Google con Colab; sin ella, Claude hace el trabajo en el equipo.</p>
+          <p class="es">Lleva el nombre del satélite que en 1962 retransmitió la primera televisión en directo a través del Atlántico. La marca, el video y su música son propios, y el código es abierto.</p>
+          <p class="en"><strong>A Google Colab GPU for every Claude Code project.</strong> It installs with one line. Claude sends the heavy work there and leaves the finished file in the project, while the computer stays free.</p>
+          <p class="en">It turns HTML videos into MP4 and runs Blender, ffmpeg or Python with CUDA. A 10-second video comes back in 27 seconds with the machine already on, and in about two minutes if it has to be turned on.</p>
+          <p class="en">It asks for the machine while it packs the files, checks the result with SHA-256 and turns the machine off after four idle minutes. It needs a Google account with Colab; without one, Claude does the job on the computer.</p>
+          <p class="en">It is named after the satellite that relayed the first live television across the Atlantic in 1962. The brand, the video and its music are made in house, and the code is open.</p>
+          <div class="chips"><span>Node.js</span><span>Python</span><span>Google Colab</span><span>ffmpeg</span><span>WebGL</span><span>Claude Code</span></div>
+        </div>
+        <div class="links">
+          <a class="red" href="/telstar/" target="_blank" rel="noopener"><span class="es">Abrir Telstar ↗</span><span class="en">Open Telstar ↗</span></a>
+          <a href="https://github.com/eyverop/telstar" target="_blank" rel="noopener"><span class="es">Código ↗</span><span class="en">Code ↗</span></a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <!-- PROFILE 01 -->
+    <article class="item" id="about" data-group="profile">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-about">
+        <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 01:</span><span><span class="es">Sobre mí</span><span class="en">About me</span></span></span>
+        <span class="tag"><span class="es">(El ingeniero, Colombia)</span><span class="en">(The engineer, Colombia)</span></span>
+      </button>
+      <div class="panel" inert id="p-about"><div class="inner"><div class="body">
+        <div class="stats">
+          <div><b>2+</b><span class="es">Años de experiencia</span><span class="en">Years of experience</span></div>
+          <div><b>20+</b><span class="es">Proyectos completados</span><span class="en">Projects completed</span></div>
+          <div><b>10+</b><span class="es">Clientes satisfechos</span><span class="en">Satisfied clients</span></div>
+        </div>
+        <div class="text">
+          <p class="es"><strong>Ingeniero de software centrado en el diseño.</strong> Construyo productos digitales en los que el detalle visual y la ingeniería se exigen por igual. Mi recorrido me dio un método analítico que se nota en la rapidez con la que llego a una solución que funciona.</p>
+          <p class="en"><strong>Design-driven software engineer.</strong> I build digital products where visual detail and engineering are held to the same standard. My background gave me an analytical method, and it shows in how quickly I reach a solution that works.</p>
+          <p class="es">Mi especialidad es el frontend: interfaces claras de usar que cuidan la identidad de cada marca. Cada proyecto se mide por la experiencia que entrega, y el objetivo es ir más allá de lo que pedía el encargo.</p>
+          <p class="en">My specialty is the frontend: interfaces that are clear to use and true to each brand's identity. Every project is measured by the experience it delivers, and the aim is to go beyond what the brief asked for.</p>
+        </div>
+        <div class="links">
+          <a class="es red" href="assets/cv/eyverop-CV-ES.pdf" data-cv>Ver currículum</a>
+          <a class="es" href="assets/cv/eyverop-CV-ES.pdf" download="eyverop-CV-ES.pdf">Descargar CV ↓</a>
+          <a class="en red" href="assets/cv/eyverop-CV-EN.pdf" data-cv>View resume</a>
+          <a class="en" href="assets/cv/eyverop-CV-EN.pdf" download="eyverop-CV-EN.pdf">Download CV ↓</a>
+        </div>
+      </div></div></div>
+    </article>
+
+    <!-- PROFILE 02 -->
+    <article class="item" id="experience" data-group="profile">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-exp">
+        <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 02:</span><span><span class="es">Trayectoria</span><span class="en">Experience</span></span></span>
+        <span class="tag"><span class="es">(El camino, 2023 → hoy)</span><span class="en">(The path, 2023 → now)</span></span>
+      </button>
+      <div class="panel" inert id="p-exp"><div class="inner"><div class="body">
+        <ul class="list">
+          <li>
+            <span class="when">2026 → <span class="es">Presente</span><span class="en">Present</span></span>
+            <div>
+              <h3><span class="es">Creador y desarrollador</span><span class="en">Creator &amp; Developer</span></h3>
+              <div class="where"><a href="https://monad.lat" target="_blank" rel="noopener">Monad ↗</a></div>
+              <p class="es">Diseño y desarrollo de una PWA de coaching de fuerza para entrenadores y atletas. Programación, nutrición, competencias y cobros, con registro sin conexión, lectura de comidas por foto o voz con Gemini y suscripciones con Mercado Pago.</p>
+              <p class="en">Design and development of a strength coaching PWA for coaches and athletes. Programming, nutrition, meets and billing, with offline logging, meal reading from photos or voice through Gemini and Mercado Pago subscriptions.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2025 → <span class="es">Presente</span><span class="en">Present</span></span>
+            <div>
+              <h3><span class="es">Especialista en Front-End &amp; Automatización</span><span class="en">Front-End &amp; Automation Specialist</span></h3>
+              <div class="where">Freelancer.com</div>
+              <p class="es">Desarrollo web basado en datos con scripts de scraping personalizados. Automatización de flujos con LLMs y chatbots inteligentes. Consultoría técnica en estrategias de modernización digital.</p>
+              <p class="en">Data-driven web development with custom scraping scripts. AI &amp; workflow automation embedding LLMs and smart chatbots. Technical consulting for digital modernization strategies.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023 → 2024</span>
+            <div>
+              <h3><span class="es">Especialista en Operaciones Industriales</span><span class="en">Industrial Operations Specialist</span></h3>
+              <div class="where">Setas Colombianas S.A.</div>
+              <p class="es">Optimización de operaciones de llenado de sustrato mediante monitoreo y ajuste fino de maquinaria industrial. Mejora de flujos de producción aplicando estándares rigurosos de control de calidad.</p>
+              <p class="en">Streamlined substrate filling operations by monitoring and fine-tuning industrial machinery. Optimized production workflows enforcing rigorous quality control standards.</p>
+            </div>
+          </li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <!-- PROFILE 03 -->
+    <article class="item" id="education" data-group="profile">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-edu">
+        <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 03:</span><span><span class="es">Formación</span><span class="en">Education</span></span></span>
+        <span class="tag"><span class="es">(La base, 2023 → 2028)</span><span class="en">(The foundation, 2023 → 2028)</span></span>
+      </button>
+      <div class="panel" inert id="p-edu"><div class="inner"><div class="body">
+        <ul class="list">
+          <li>
+            <span class="when">Jul 2023 →<br>Nov 2028</span>
+            <div>
+              <h3><span class="es">Administración Financiera</span><span class="en">Financial Administration</span></h3>
+              <div class="where">Católica del Norte Fundación Universitaria</div>
+              <p class="es">Enfoque en finanzas, estrategias de inversión y toma de decisiones basadas en datos.</p>
+              <p class="en">Focus on finance, investment strategies and data-driven decision making.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2025</span>
+            <div>
+              <h3><span class="es">Fundamentos de Ciberseguridad</span><span class="en">Cybersecurity Fundamentals</span></h3>
+              <div class="where">Palo Alto Networks Cybersecurity Academy</div>
+              <p class="es">Defensa de redes, protección de entornos digitales y principios de seguridad.</p>
+              <p class="en">Network defense, digital environment protection and security principles.</p>
+            </div>
+          </li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <!-- PROFILE 04 -->
+    <article class="item" id="skills" data-group="profile">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-skills">
+        <span class="title"><span><span class="es">Perfil</span><span class="en">Profile</span> 04:</span><span><span class="es">Habilidades</span><span class="en">Skills</span></span></span>
+        <span class="tag"><span class="es">(Las herramientas, 6 áreas)</span><span class="en">(The toolset, 6 fields)</span></span>
+      </button>
+      <div class="panel" inert id="p-skills"><div class="inner"><div class="body">
+        <ul class="list skills">
+          <li><span class="when"><span class="es">Agentes de IA y orquestación</span><span class="en">AI agents &amp; orchestration</span></span><p class="plain"><span>Claude</span><span>OpenAI</span><span>MCP</span><span>n8n</span><span>Make</span></p></li>
+          <li><span class="when"><span class="es">RAG avanzado</span><span class="en">Advanced RAG</span></span><p class="plain"><span>Embeddings</span><span><span class="es">Búsqueda híbrida</span><span class="en">Hybrid search</span></span><span>Reranking</span></p></li>
+          <li><span class="when"><span class="es">Evaluación, seguridad y gobernanza</span><span class="en">Evaluation, security &amp; governance</span></span><p class="plain"><span>Evals</span><span>Guardrails</span><span><span class="es">Observabilidad</span><span class="en">Observability</span></span></p></li>
+          <li><span class="when"><span class="es">Supervisión humana y flujos</span><span class="en">Human oversight &amp; workflows</span></span><p class="plain"><span>Human-in-the-loop</span><span><span class="es">Rediseño de procesos</span><span class="en">Process redesign</span></span></p></li>
+          <li><span class="when"><span class="es">Desarrollo</span><span class="en">Development</span></span><p class="plain"><span>Python</span><span>TypeScript</span><span>SQL</span><span>APIs</span><span>Git</span></p></li>
+          <li><span class="when"><span class="es">Datos y nube</span><span class="en">Data &amp; cloud</span></span><p class="plain"><span>Power BI</span><span>Excel</span><span>SAP</span><span>AWS</span></p></li>
+        </ul>
+      </div></div></div>
+    </article>
+
+    <!-- ARCHIVE 01 -->
+    <article class="item" id="certificates" data-group="archive">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-certs">
+        <span class="title"><span><span class="es">Archivo</span><span class="en">Archive</span> 01:</span><span><span class="es">Credenciales</span><span class="en">Credentials</span></span></span>
+        <span class="tag"><span class="es">(La prueba, 14)</span><span class="en">(The proof, 14)</span></span>
+      </button>
+      <div class="panel" inert id="p-certs"><div class="inner"><div class="body">
+        <div class="slider" data-captions><div class="track" id="cert-track"></div></div>
+        <div class="cert-caption" aria-live="polite"><b id="cert-title"></b><span id="cert-issuer"></span></div>
+        <div class="text" style="margin-top:16px">
+          <p class="es">Avales académicos y técnicos que respaldan mi experiencia en ingeniería, ciberseguridad y desarrollo. Toca un certificado para verlo completo.</p>
+          <p class="en">Academic and technical credentials backing my experience in engineering, cybersecurity and development. Tap a certificate to view it in full.</p>
+        </div>
+      </div></div></div>
+    </article>
+
+    <!-- CONTACT 01 -->
+    <article class="item" id="contact" data-group="contact">
+      <button class="row" type="button" aria-expanded="false" aria-controls="p-contact">
+        <span class="title"><span><span class="es">Contacto</span><span class="en">Contact</span> 01:</span><span><span class="es">Trabajemos juntos</span><span class="en">Let's work together</span></span></span>
+        <span class="tag"><span class="es">(El siguiente paso, hoy)</span><span class="en">(The next step, now)</span></span>
+      </button>
+      <div class="panel" inert id="p-contact"><div class="inner"><div class="body">
+        <div class="text">
+          <p class="es">Desde Santa Rosa de Osos, Colombia, para marcas con ambición global. Cuéntame qué quieres construir.</p>
+          <p class="en">From Santa Rosa de Osos, Colombia, for brands with global ambitions. Tell me what you want to build.</p>
+        </div>
+        <div class="links">
+          <a href="mailto:eyverop@gmail.com">eyverop@gmail.com</a>
+          <a class="red" href="https://wa.me/573127115299" target="_blank" rel="noopener">WhatsApp ↗</a>
+        </div>
+        <form id="contact-form" action="https://formspree.io/f/mbgyplzo" method="POST">
+          <label><span>Proyecto</span><input name="project" required data-ph-es="Nombre de tu proyecto" data-ph-en="Your project name"></label>
+          <label><span>Email</span><input name="email" type="email" required data-ph-es="Tu correo electrónico" data-ph-en="Your email"></label>
+          <label><span>Mensaje</span><textarea name="message" required data-ph-es="Cuéntame los detalles técnicos..." data-ph-en="Tell me the technical details..."></textarea></label>
+          <button type="submit"><span class="es">Enviar mensaje</span><span class="en">Send message</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div></div></div>
+    </article>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© 2026</span>
+  <div class="right"><span><a href="https://github.com/eyverop" target="_blank" rel="noopener">GitHub</a><a href="mailto:eyverop@gmail.com">Email</a></span></div>
+</footer>
+
+<dialog id="viewer">
+  <button class="close" type="button"><span class="es">Cerrar ✕</span><span class="en">Close ✕</span></button>
+  <img alt="">
+</dialog>
+
+<dialog id="cv-viewer" class="cv">
+  <div class="cv-bar">
+    <b><span class="es">Currículum</span><span class="en">Resume</span></b>
+    <span>
+      <a id="cv-download" href="#" download><span class="es">Descargar ↓</span><span class="en">Download ↓</span></a>
+      <button class="close" type="button"><span class="es">Cerrar ✕</span><span class="en">Close ✕</span></button>
+    </span>
+  </div>
+  <div class="cv-pages"></div>
+</dialog>
+
+<script>
+(() => {
+  const html = document.documentElement;
+
+  /* ---------- Idioma ---------- */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+  const setLang = (lang) => {
+    html.lang = lang;
+    document.querySelectorAll('.slider video').forEach(video => {
+      const src = video.getAttribute('src');
+      const next = src.replace(/(work\/[\w-]+\/)(?:en\/)?/, lang === 'en' ? '$1en/' : '$1');
+      if (src === next) return;
+      video.src = next;
+      video.poster = next.replace('.mp4', '.webp');
+      if (video === activeVideo) playVideo(video, video.muted === false);
+    });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.querySelectorAll('[data-ph-es]').forEach(el => el.placeholder = el.dataset[lang === 'es' ? 'phEs' : 'phEn']);
+    store.set('lang', lang);
+    renderCaption();
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  /* ---------- Filas desplegables (una abierta a la vez) ---------- */
+  const items = [...document.querySelectorAll('.item')];
+  let activeVideo = null;
+  const playVideo = (video, sound) => {
+    if (activeVideo !== video) activeVideo?.pause();
+    activeVideo = video;
+    if (!video) return;
+    video.muted = !sound;
+    video.play().catch(error => {
+      if (activeVideo !== video || error.name !== 'NotAllowedError' || video.muted) return;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) activeVideo?.pause();
+    else if (activeVideo) playVideo(activeVideo, !activeVideo.muted);
+  });
+  const navLinks = [...document.querySelectorAll('.nav a[data-group]')];
+  const toggle = (item, { scroll = false, sound = false } = {}) => {
+    const willOpen = !item.classList.contains('open');
+    items.forEach(it => {
+      const on = it === item && willOpen;
+      it.classList.toggle('open', on);
+      it.querySelector('.panel').inert = !on;
+      it.querySelector('.row').setAttribute('aria-expanded', String(on));
+      if (!on) delete it.dataset.sound;
+    });
+    const first = willOpen && item.querySelector('video');
+    playVideo(null);
+    if (first) {
+      item.dataset.sound = String(sound);
+      item.querySelector('.track').scrollTo({ left: 0, behavior: 'instant' });
+      first.currentTime = 0;
+      playVideo(first, sound);
+    }
+    navLinks.forEach(a => a.classList.toggle('is-active', willOpen && a.dataset.group === item.dataset.group));
+    setRoute(willOpen ? item.id : '');
+    if (willOpen && scroll) setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  };
+  items.forEach(it => it.querySelector('.row').addEventListener('click', () => toggle(it, { sound: true })));
+
+  // URL limpia: eyver.top/p/monad (sin #). Abierto como archivo local no se toca la URL.
+  const setRoute = (id) => {
+    if (location.protocol === 'file:') return;
+    // Projects live at /p/<id>/; /<id>/ is the project's own web.
+    history.replaceState(null, '', document.getElementById(id)?.classList.contains('item') && !/^(about|experience|education|skills|certificates|contact)$/.test(id) ? `/p/${id}/` : '/' + id);
+  };
+  const routeId = () => location.protocol === 'file:' ? '' : decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''));
+
+  const openById = (id, sound = false) => {
+    id = id.replace(/^(p|proyectos)\//, '').replace(/\/$/, '');
+    const it = document.getElementById(id);
+    if (it && it.classList.contains('item') && !it.classList.contains('open')) toggle(it, { scroll: true, sound });
+  };
+  document.querySelectorAll('a[href^="/"]:not([target])').forEach(a => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').slice(1);
+    e.preventDefault();
+    if (id) return openById(id, true);
+    // «/»: cierra lo abierto y vuelve arriba
+    const open = items.find(it => it.classList.contains('open'));
+    if (open) toggle(open);
+    setRoute('');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }));
+
+  /* ---------- Certificados ---------- */
+  const certs = [
+    ['cert1_aws_ai', 'AWS AI Practitioner', 'AWS AI Practitioner', 'AWS'],
+    ['cert3_palo_alto_foundation', 'Fundamentos de Ciberseguridad', 'Cybersecurity Foundation', 'Palo Alto Networks'],
+    ['cert13_cyber_palo_alto', 'Elementos de Ciberseguridad', 'Cybersecurity Elements', 'Palo Alto Networks'],
+    ['cert2_python_santander', 'Python Básico', 'Basic Python', 'Santander'],
+    ['cert5_ing_informatica', 'Ingeniería Informática', 'Computer Engineering', 'FUCN'],
+    ['cert4_ingles_fucn', 'Inglés B1', 'English B1', 'FUCN'],
+    ['cert14_seguridad_sena', 'Controles y Seguridad', 'Controls & Security', 'SENA'],
+    ['cert6_adm_financiera', 'Administración Financiera', 'Financial Administration', 'FUCN'],
+    ['cert9_tecnico_adm_fucn', 'Procesos Administrativos', 'Administrative Processes', 'FUCN'],
+    ['cert10_rrhh_sena', 'Recursos Humanos', 'Human Resources', 'SENA'],
+    ['cert7_laboral_setas', 'Certificado Laboral', 'Employment Certificate', 'Setas Colombianas'],
+    ['cert8_bachiller_coltem', 'Bachiller Comercial', 'Commercial High School Diploma', 'COLTEM'],
+    ['cert11_biomecanica_enfaf', 'Biomecánica', 'Biomechanics', 'ENFAF'],
+    ['cert12_nutricion_icen', 'Nutrición Deportiva', 'Sports Nutrition', 'ICEN']
+  ];
+  const certTrack = document.getElementById('cert-track');
+  certTrack.innerHTML = certs.map(([f, , en]) =>
+    `<div class="slide contain"><img src="assets/certs/${f}.jpg" alt="${en}" loading="lazy" decoding="async"></div>`).join('');
+  let certIndex = 0;
+  function renderCaption() {
+    const c = certs[certIndex];
+    document.getElementById('cert-title').textContent = html.lang === 'es' ? c[1] : c[2];
+    document.getElementById('cert-issuer').textContent = c[3];
+  }
+
+  /* ---------- Carruseles ---------- */
+  const toneCtx = Object.assign(document.createElement('canvas'), { width: 16, height: 4 }).getContext('2d', { willReadFrequently: true });
+  const posters = new Map();
+  document.querySelectorAll('.slider').forEach(slider => {
+    const track = slider.querySelector('.track');
+    if (!track || track.children.length < 2) return;
+    const slides = track.children;
+    const nav = document.createElement('div');
+    nav.className = 'nav-btns';
+    nav.innerHTML = '<button type="button" aria-label="Anterior">‹</button><button type="button" aria-label="Siguiente">›</button>';
+    slider.appendChild(nav);
+    if (slides.length < 2) nav.style.display = 'none';
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = i => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth });
+    const item = slider.closest('.item');
+    let previous = 0;
+    const update = () => {
+      const i = current();
+      if (i !== previous && !slider.hasAttribute('data-captions') && item.classList.contains('open')) {
+        const video = slides[i]?.querySelector('video');
+        if (video) {
+          video.currentTime = 0;
+          playVideo(video, item.dataset.sound === 'true');
+        }
+      }
+      // Un arrastre a medias que vuelve al mismo video lo deja en pausa.
+      else if (activeVideo?.paused && item.contains(activeVideo)) playVideo(activeVideo, !activeVideo.muted);
+      previous = i;
+      if (slider.hasAttribute('data-captions')) { certIndex = i; renderCaption(); }
+      tone();
+    };
+    // Mide la luz del cuadro detrás de las flechas (franja inferior central) y las pone negras o blancas.
+    const tone = () => {
+      const video = slides[current()]?.querySelector('video');
+      if (!video) return;
+      let src = video, w = video.videoWidth, h = video.videoHeight;
+      if (video.readyState < 2) {
+        src = posters.get(video.poster) || posters.set(video.poster, Object.assign(new Image(), { src: video.poster, onload: tone })).get(video.poster);
+        if (!src.complete || !src.naturalWidth) return;
+        w = src.naturalWidth; h = src.naturalHeight;
+      }
+      toneCtx.drawImage(src, w * .4, h * .82, w * .2, h * .18, 0, 0, 16, 4);
+      const d = toneCtx.getImageData(0, 0, 16, 4).data;
+      let sum = 0;
+      for (let k = 0; k < d.length; k += 4) sum += .2126 * d[k] + .7152 * d[k + 1] + .0722 * d[k + 2];
+      nav.classList.toggle('on-light', sum / (d.length / 4) > 150);
+    };
+    slider.querySelectorAll('video').forEach(v => ['loadeddata', 'seeked', 'timeupdate'].forEach(ev => v.addEventListener(ev, () => v === slides[current()]?.querySelector('video') && tone())));
+    nav.children[0].addEventListener('click', () => go(current() - 1));
+    nav.children[1].addEventListener('click', () => go(current() + 1));
+    if (slider.hasAttribute('data-captions')) track.addEventListener('scroll', update, { passive: true });
+    else {
+      let timer;
+      track.addEventListener('scroll', () => {
+        if (item.classList.contains('open') && current() !== previous) activeVideo?.pause();
+        clearTimeout(timer);
+        timer = setTimeout(update, 90);
+      }, { passive: true });
+    }
+    slider.tabIndex = 0;
+    if (slider.querySelector('video')) slider.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight');
+    slider.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') go(current() + 1);
+      if (e.key === 'ArrowLeft') go(current() - 1);
+    });
+    update();
+  });
+
+  /* ---------- Visor ---------- */
+  const viewer = document.getElementById('viewer');
+  document.querySelector('.collapses').addEventListener('click', e => {
+    const img = e.target.closest('.slide.contain img');
+    if (!img || !viewer.showModal) return;
+    viewer.querySelector('img').src = img.src;
+    viewer.querySelector('img').alt = img.alt;
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', e => { if (e.target === viewer || e.target.closest('.close')) viewer.close(); });
+
+  /* ---------- CV: vista previa dentro de la página ---------- */
+  const cvViewer = document.getElementById('cv-viewer');
+  const cvPages = cvViewer.querySelector('.cv-pages');
+  document.querySelectorAll('a[data-cv]').forEach(a => a.addEventListener('click', e => {
+    if (!cvViewer.showModal) return;
+    e.preventDefault();
+    const pdf = a.getAttribute('href');
+    // shortcut: los CV tienen 2 páginas fijas; si cambian, regenerar los .webp y esta lista
+    cvPages.innerHTML = [1, 2].map(n => `<figure><img src="${pdf.replace('.pdf', `-${n}.webp`)}" width="1700" height="2200" alt="${html.lang === 'es' ? 'Currículum, página' : 'Resume, page'} ${n}"><figcaption>${n} / 2</figcaption></figure>`).join('');
+    const dl = document.getElementById('cv-download');
+    dl.href = pdf;
+    dl.setAttribute('download', `eyverop-CV-${html.lang.toUpperCase()}.pdf`);
+    cvViewer.showModal();
+    cvViewer.scrollTop = 0;
+  }));
+  cvViewer.addEventListener('click', e => { if (e.target.closest('.close')) cvViewer.close(); });
+
+  /* ---------- Formulario: envío a Formspree sin salir de la página ---------- */
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const msg = {
+    es: { sending: 'Enviando...', ok: '¡Mensaje recibido! Me pondré en contacto contigo a la brevedad.', err: 'No se pudo enviar. Escríbeme a eyverop@gmail.com' },
+    en: { sending: 'Sending...', ok: 'Message received! I will get back to you shortly.', err: 'Could not send. Write to eyverop@gmail.com' }
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = msg[html.lang] || msg.en;
+    const data = new FormData(form);
+    data.append('_subject', `${html.lang === 'es' ? 'Proyecto' : 'Project'}: ${data.get('project')}`);
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.className = 'form-status';
+    status.textContent = t.sending;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = t.ok;
+    } catch {
+      status.className = 'form-status err';
+      status.textContent = t.err;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  /* ---------- Inicio ---------- */
+  const saved = store.get('lang');
+  setLang(saved || 'en');
+  // Enlaces antiguos con # (eyver.top/#monad) pasan a la ruta limpia
+  const start = location.hash ? location.hash.slice(1) : routeId();
+  if (start) { openById(start); if (location.hash) setRoute(document.getElementById(start)?.classList.contains('item') ? start : ''); }
+})();
+</script>
+</body>
+</html>

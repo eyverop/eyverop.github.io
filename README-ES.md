@@ -37,6 +37,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
 | FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
 | Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
+| Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -60,6 +61,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[FaceGate](https://eyver.top/facegate/).** Control de acceso facial para el torniquete de un gimnasio: reconoce a cada socio, comprueba que sea una persona presente y abre solo si el plan está al día.
 
 **[Editstyles](https://eyver.top/editstyles/).** Un catálogo de 80 estilos de edición de video con una muestra en movimiento de cada uno: se filtra por tipo y emoción, se copia como prompt o se mezclan tres.
+
+**[Telstar](https://eyver.top/telstar/).** Una GPU de Google Colab para todos los proyectos de Claude Code, con instalación en una línea: Claude manda allá el trabajo pesado, y un video de 10 segundos vuelve en 27 con la máquina ya encendida.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">
