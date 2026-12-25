@@ -6,7 +6,7 @@ const FAM = RD?.familias || {};
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const quieto = matchMedia('(prefers-reduced-motion:reduce)'), bajo = matchMedia('(max-height:720px) and (min-width:761px)'), movil = matchMedia('(max-width:760px)');
+const quieto = matchMedia('(prefers-reduced-motion:reduce)'), bajo = matchMedia('(max-height:720px) and (min-width:761px)'), movil = matchMedia('(max-width:760px), (orientation:portrait) and (max-width:1024px), (max-height:500px) and (max-width:1000px)');
 const segundos = (s) => s.toLocaleString('es', { maximumFractionDigits: 1 }) + ' s';
 
 // Un estilo y una referencia se ven igual: pantalla, partes y ficha.
@@ -51,7 +51,7 @@ function grupo(g) { st.grupo = g; $$('#seg button').forEach((b) => b.setAttribut
 // ---------- rollo ----------
 const rollo = $('#rollo'), cels = new Map();
 const alto = () => (movil.matches ? 58 : bajo.matches ? 56 : 80);
-function medidas(x) { const h = alto(), w = Math.round(Math.min(h * 1.7778, Math.max(movil.matches ? 72 : 84, h * x.ar))); return { h, w, fw: Math.max(w, h * x.ar) }; }
+function medidas(x) { const h = alto(), w = Math.round(Math.max(x.nombre.length > 12 ? 116 : 0, Math.min(h * 1.7778, Math.max(movil.matches ? 72 : 84, h * x.ar)))); return { h, w, fw: Math.max(w, h * x.ar) }; }
 function cuadro(x, i) { const { w, fw } = medidas(x); return `${-(i * fw + (fw - w) / 2)}px 50%`; }
 function montaRollo() {
   for (const x of [...ESTILOS, ...(hayRefs ? REFS : [])]) {
@@ -124,17 +124,19 @@ function pelicula(x) { const h = $('.techo').offsetHeight, p = h * x.ar * 8; pel
 const largo = (s) => Math.max(...s.split(/\s+/).map((p) => p.length), 4);
 const titular = (s, par) => `<h1 class="${par ? 'par' : s.includes(' ') ? 'tit' : ''}" style="--n:${largo(s)}">${esc(s)}</h1>`;
 const fila = (a, b) => (b ? `<dt>${a}</dt><dd>${esc(b)}</dd>` : '');
-const barra = (x, n) => { const T = Math.max(x.dur, x.tramos.at(-1)[1]); return `<div class="cap" data-n="${n}" role="group" aria-label="Partes de ${esc(x.nombre)}">${x.tramos.map((t, i) => `<button data-t="${t[0]}" style="flex-grow:${(t[1] - t[0]) / T * 100};--i:${i}" aria-label="${FUN[t[2]]}, segundo ${t[0]}" title="${FUN[t[2]]}, ${segundos(t[0])}">${FUN[t[2]]}</button>`).join('')}<i></i></div>`; };
-const barraEmos = (si) => `<div class="cap" role="group" aria-label="Emoción">${Object.entries(EMOS).map(([id, v], i) => `<button data-emo="${id}" aria-pressed="${si(id)}" style="--i:${i}">${v}</button>`).join('')}</div>`;
+const barra = (x, n) => { const T = Math.max(x.dur, x.tramos.at(-1)[1]); return `<div class="cap" data-n="${n}" role="group" aria-label="Partes de ${esc(x.nombre)}">${x.tramos.map((t, i) => `<button data-t="${t[0]}" style="flex-grow:${(t[1] - t[0]) / T * 100};--i:${i}" aria-label="${FUN[t[2]]}, segundo ${t[0].toLocaleString('es')}" title="${FUN[t[2]]}, ${segundos(t[0])}">${FUN[t[2]]}</button>`).join('')}<i></i></div>`; };
+const barraEmos = (si) => `<div class="cap" role="group" aria-label="Emoción"><span class="rot" aria-hidden="true">Emoción</span>${Object.entries(EMOS).map(([id, v], i) => `<button data-emo="${id}" aria-pressed="${si(id)}" style="--i:${i}">${v}</button>`).join('')}</div>`;
 const reinicia = (el) => { el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); };
 function pintaLado(html, ac) { lado.innerHTML = `<div class="lee entra" tabindex="0" role="region" aria-label="Detalles">${html}</div><div class="ac">${ac}</div>`; }
-function pintaCaps(html, libre) { caps.innerHTML = html; caps.classList.toggle('libre', !!libre); if (caps.dataset.de !== html) { caps.dataset.de = html; reinicia(caps); } }
+// En el teléfono la barra se desplaza: la parte o la emoción activa queda siempre a la vista.
+const centra = (b) => { const c = b.parentElement; c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: quieto.matches ? 'auto' : 'smooth' }); };
+function pintaCaps(html, libre) { caps.innerHTML = html; caps.classList.toggle('libre', !!libre); const p = $('[aria-pressed=true]', caps); if (p) centra(p); if (caps.dataset.de !== html) { caps.dataset.de = html; reinicia(caps); } }
 
 // Al cambiar de vista con el teclado, si el botón pulsado ya no existe el foco pasa a la ficha.
 let teclado = false, enfocado = null;
 addEventListener('keydown', () => { teclado = true; }, true); addEventListener('pointerdown', () => { teclado = false; }, true);
 addEventListener('focusin', (ev) => { enfocado = ev.target; });
-function acaba(dir) { marca(); url(dir); if (teclado && enfocado && !enfocado.isConnected) $('.lee', lado).focus({ preventScroll: true }); }
+function acaba(dir) { marca(); url(dir); if (dir && movil.matches) scrollTo(0, 0); if (teclado && enfocado && !enfocado.isConnected) $('.lee', lado).focus({ preventScroll: true }); }
 
 // Portada: la bobina pasa todos los estilos, uno por corte, hasta que alguien elige.
 let bobina = 0, corte = 0, previo = null;
@@ -319,9 +321,10 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
     const barras = $$('.cap', caps), ah = $$('.ahora', lado);
     V.forEach((o, n) => {
       const c = barras[n]; if (o.mudo || !c) return; const T = Math.max(o.x.dur, o.x.tramos.at(-1)[1]), t = o.v.currentTime;
-      c.lastElementChild.style.transform = `translateX(${Math.min(1, t / T) * c.clientWidth}px)`;
-      const k = Math.max(0, o.x.tramos.findLastIndex((p) => t >= p[0]));
-      if (k !== o.k) { o.k = k; $$('button', c).forEach((b, i) => b.classList.toggle('on', i === k)); const p = o.x.tramos[k]; if (ah[n]) ah[n].innerHTML = `<b>${FUN[p[2]]}${st.otro ? ` en ${esc(o.x.nombre)}` : `, ${segundos(p[0])}`}</b>${esc(p[3])}`; }
+      const k = Math.max(0, o.x.tramos.findLastIndex((p) => t >= p[0])), bs = $$('button', c), a = o.x.tramos[k];
+      // con etiquetas visibles los anchos no son proporcionales al tiempo: el cabezal avanza dentro de la parte activa
+      c.lastElementChild.style.transform = `translateX(${movil.matches ? bs[k].offsetLeft + Math.max(0, Math.min(1, (t - a[0]) / (a[1] - a[0]))) * bs[k].offsetWidth : Math.min(1, t / T) * c.clientWidth}px)`;
+      if (k !== o.k) { o.k = k; bs.forEach((b, i) => b.classList.toggle('on', i === k)); if (movil.matches) centra(bs[k]); const p = a; if (ah[n]) ah[n].innerHTML = `<b>${FUN[p[2]]}${st.otro ? ` en ${esc(o.x.nombre)}` : `, ${segundos(p[0])}`}</b>${esc(p[3])}`; }
     });
   }
   if (V.length && !quieto.matches) { const { v, x } = V[0]; peli.style.transform = `translateX(${-(v.currentTime / x.dur) * +peli.dataset.p}px)`; }
@@ -341,6 +344,7 @@ if (/^(127\.|localhost)/.test(location.hostname)) fetch('api/estado').then((r) =
   if (s.tarea) $('#tarea').firstChild.textContent = `Para: ${s.tarea}. Toca «Usar este» en un estilo, o deja que elija por ti. Si no eliges, en `;
   const fin = Date.now() + s.ms, t = setInterval(() => { const q = Math.max(0, fin - Date.now()), c = $('#cuenta'); if (!c || !q) return clearInterval(t); c.textContent = `${Math.floor(q / 60000)}:${String(Math.floor(q / 1000) % 60).padStart(2, '0')}`; }, 500);
   if (s.tipo && TIPOS[s.tipo]) { st.tipo.add(s.tipo); st.act = st.modo === 'inicio' ? null : st.act; }
+  st.modo = ''; // la ficha ya pintada no tiene los botones de elegir: se vuelve a pintar
   leer();
 }).catch(() => {});
 
