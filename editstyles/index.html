@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Editstyles</title>
+<meta name="description" content="Cada estilo de edición con su preview, filtrable por tipo de video y emoción. Elige uno, cópialo o mezcla varios.">
+<link rel="canonical" href="https://eyver.top/editstyles/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#141413">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141413'/%3E%3Crect x='5' y='9' width='22' height='14' rx='1' fill='none' stroke='%23efeee9' stroke-width='2.5'/%3E%3Ccircle cx='22' cy='14' r='2' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="moviola.css">
+</head>
+<body>
+<header class="techo">
+  <div class="pelicula" id="pelicula" aria-hidden="true"><i></i></div>
+  <nav class="bar" data-svg-glass data-refract="14" aria-label="Catálogo">
+    <button class="logo" id="inicio" aria-label="Editstyles, inicio"><i></i><span>Editstyles</span></button>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar estilo</span><input id="q" type="search" placeholder="Buscar estilo…" autocomplete="off" enterkeyhint="search"></label>
+    <button class="btn" id="b-mezcla" aria-pressed="false">Mezcla</button>
+    <button class="btn pri" id="azar" title="Abrir un estilo al azar con los filtros actuales" aria-label="Sorpréndeme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span>Sorpréndeme</span></button>
+  </nav>
+</header>
+
+<section class="espera" id="espera" aria-live="polite" hidden>
+  <p><strong>Claude espera tu elección para editar.</strong> <small id="tarea">Toca «Usar este» en un estilo, o deja que elija por ti. Si no eliges, en <span class="cuenta" id="cuenta">5:00</span> se pone uno al azar.</small></p>
+  <button class="btn" id="e-mezcla">Mezcla por emoción</button>
+  <button class="btn pri" id="e-azar">Elige tú, al azar</button>
+</section>
+
+<main class="sala">
+  <div class="pant" id="pant"></div>
+  <section class="lado" id="lado" aria-live="off"></section>
+</main>
+
+<nav class="caps" id="caps" aria-label="Partes"></nav>
+
+<div class="mando">
+  <div class="seg" id="seg" role="group" aria-label="Grupo">
+    <span class="pill" aria-hidden="true"></span>
+    <button aria-pressed="true" data-grupo="">Todo</button>
+    <button aria-pressed="false" data-grupo="motion">Motion</button>
+    <button aria-pressed="false" data-grupo="montaje">Montaje</button>
+    <button aria-pressed="false" data-grupo="ref" id="b-ref" hidden>Referencias</button>
+  </div>
+  <button class="filtro" popovertarget="p-tipo" data-f="tipo"><span>Tipo</span></button>
+  <button class="filtro" popovertarget="p-emo" data-f="emo"><span>Emoción</span></button>
+  <button class="filtro" popovertarget="p-fmt" data-f="fmt"><span>Formato</span></button>
+  <button class="filtro" popovertarget="p-fam" data-f="fam" hidden><span>Familia</span></button>
+  <button class="limpiar" id="limpiar" hidden>Quitar filtros</button>
+  <p id="cuantos" role="status"></p>
+  <button class="ayuda" id="b-ayuda" aria-label="Cómo se usa">?</button>
+</div>
+<div class="menu" id="p-tipo" popover role="group" aria-label="Tipo de video"></div>
+<div class="menu" id="p-emo" popover role="group" aria-label="Emoción"></div>
+<div class="menu" id="p-fmt" popover role="group" aria-label="Formato"></div>
+<div class="menu" id="p-fam" popover role="group" aria-label="Familia"></div>
+
+<nav class="rollo" id="rollo" aria-label="Estilos"></nav>
+
+<dialog id="ayuda" aria-labelledby="ay-t"><div class="hoja">
+  <button class="cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="ay-t">Cómo se usa</h2>
+  <dl>
+    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Estilo anterior o siguiente</dd>
+    <dt><kbd>Espacio</kbd></dt><dd>Pausar o seguir</dd>
+    <dt><kbd>1</kbd> a <kbd>9</kbd></dt><dd>Saltar a esa parte</dd>
+    <dt><kbd>C</kbd></dt><dd>Copiar el prompt o la receta</dd>
+    <dt><kbd>V</kbd></dt><dd>Comparar con otro</dd>
+    <dt><kbd>M</kbd></dt><dd>Mezclar tres estilos</dd>
+    <dt><kbd>R</kbd></dt><dd>Uno al azar</dd>
+    <dt><kbd>/</kbd></dt><dd>Buscar</dd>
+  </dl>
+  <p>Editstyles · catálogo de la skill <code>videos</code>. Colores, letra y objeto siempre son los del proyecto; del estilo se toman el ritmo y los gestos.</p>
+  <p>Barra de vidrio: liquid-glass, licencia MIT.</p>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="datos.js"></script>
+<script src="muestras.js"></script>
+<script src="moviola.js"></script>
+<script src="vidrio.js"></script>
+</body>
+</html>
