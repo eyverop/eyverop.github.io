@@ -13,10 +13,13 @@ document.querySelector('#idioma').onclick = () => {
 };
 ajusta();
 // Créditos: #creditos en la dirección abre la ventana; al cerrarla, sale de la dirección.
-const creditos = document.querySelector('#creditos'), enlace = document.querySelector('a[href="#creditos"]');
+const creditos = document.querySelector('#creditos'), enlaces = [...document.querySelectorAll('a[href="#creditos"]')];
+let enlace = enlaces.at(-1); // el foco vuelve al que la abrió; si se entró por la dirección, al del pie
+for (const a of enlaces) a.addEventListener('click', () => { enlace = a; });
 const segunDireccion = () => {
   if (location.hash !== '#creditos') { if (creditos.open) creditos.close(); }
-  else if (!creditos.open) creditos.showModal();
+  // El primer clic le da sonido al video: sin pausarlo, sonaría detrás de la ventana.
+  else if (!creditos.open) { document.querySelectorAll('video').forEach(v => v.pause()); creditos.showModal(); }
 };
 addEventListener('hashchange', segunDireccion);
 creditos.querySelector('button').onclick = () => creditos.close();
