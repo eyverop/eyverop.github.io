@@ -59,7 +59,7 @@ The site is one static page with no build step and no framework. The index lists
 
 **[FaceGate](https://eyver.top/facegate/).** Face access control for a gym turnstile: it recognizes each member, checks that a live person is there and opens only when the plan is paid.
 
-**[Editstyles](https://eyver.top/editstyles/).** A catalogue of 52 video editing styles with a moving sample for each one: filter by type and feeling, copy one as a prompt or blend three.
+**[Editstyles](https://eyver.top/editstyles/).** A catalogue of 80 video editing styles with a moving sample for each one: filter by type and feeling, copy one as a prompt or blend three.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
