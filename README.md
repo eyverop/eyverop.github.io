@@ -37,6 +37,7 @@ The site is one static page with no build step and no framework. The index lists
 | Apple Rebuild | [`/p/apple-rebuild`](https://eyver.top/p/apple-rebuild/) |
 | FaceGate | [`/p/facegate`](https://eyver.top/p/facegate/) |
 | Editstyles | [`/p/editstyles`](https://eyver.top/p/editstyles/) |
+| Telstar | [`/p/telstar`](https://eyver.top/p/telstar/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -60,6 +61,8 @@ The site is one static page with no build step and no framework. The index lists
 **[FaceGate](https://eyver.top/facegate/).** Face access control for a gym turnstile: it recognizes each member, checks that a live person is there and opens only when the plan is paid.
 
 **[Editstyles](https://eyver.top/editstyles/).** A catalogue of 80 video editing styles with a moving sample for each one: filter by type and feeling, copy one as a prompt or blend three.
+
+**[Telstar](https://eyver.top/telstar/).** A Google Colab GPU for every Claude Code project, installed with one line: Claude sends the heavy work there, and a 10-second video comes back in 27 seconds with the machine already on.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
