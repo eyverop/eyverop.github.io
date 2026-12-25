@@ -270,8 +270,8 @@ html:not(.js) .hoja form{display:none}
 <nav data-refract="18" aria-label="keepit">
   <img class="claro" src="assets/keepit.svg" alt="keepit" width="98" height="27">
   <img class="oscuro" src="assets/keepit-oscuro.svg" alt="keepit" width="98" height="27">
-  <a class="seccion" href="#probar" data-ir><span lang="es">Probar</span><span lang="en">Try it</span></a>
-  <a class="seccion" href="#instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
+  <a class="seccion" href="probar" data-ir><span lang="es">Probar</span><span lang="en">Try it</span></a>
+  <a class="seccion" href="instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
   <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
   <a class="lleno" href="keepit.zip" data-descarga><span lang="es">Descargar</span><span lang="en">Download</span></a>
 </nav>
@@ -409,7 +409,7 @@ html:not(.js) .hoja form{display:none}
 
 <footer>
   <p><span lang="es">Hecho por <a href="https://eyver.top/">eyverop</a>.</span><span lang="en">Made by <a href="https://eyver.top/">eyverop</a>.</span></p>
-  <p><a class="abre" href="#creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
+  <p><a class="abre" href="creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
 </footer>
 
 <dialog id="creditos" aria-labelledby="creditos-titulo">
@@ -546,9 +546,8 @@ for (const b of $('#orden').children) b.onclick = () => { orden = b.dataset.o; p
 $('#todos').onclick = () => { const v = visibles(), todo = v.every((d) => elegidos.has(d.id)); v.forEach((d, i) => piezas.get(d.id).style.setProperty('--d', `${i * 28}ms`)); for (const d of v) todo ? elegidos.delete(d.id) : elegidos.add(d.id); cifras() }
 $('.compara input').oninput = (e) => e.target.parentElement.style.setProperty('--x', e.target.value + '%')
 $('#cambia').onclick = () => { raiz.lang = es() ? 'en' : 'es'; try { localStorage.setItem('keepit-idioma', raiz.lang) } catch {} ; pinta() }
-// Los saltos no dejan # en la dirección. Quien descarga necesita los pasos justo después.
-const ir = (id) => { const s = document.getElementById(id); s.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); s.focus({ preventScroll: true }) }
-for (const a of document.querySelectorAll('[data-ir]')) a.onclick = (e) => { e.preventDefault(); ir(a.hash.slice(1)) }
+// Quien descarga necesita los pasos justo después.
+const ir = (id, behavior = quieto ? 'auto' : 'smooth') => { const s = document.getElementById(id); s.scrollIntoView({ behavior }); s.focus({ preventScroll: true }) }
 for (const a of document.querySelectorAll('[data-descarga]')) a.addEventListener('click', () => { $('#instalar details').open = true; ir('instalar') })
 // El paso que cruza el centro de la pantalla manda sobre el panel fijo.
 const pasos = [...document.querySelectorAll('.relato li')]
@@ -570,16 +569,30 @@ function abre() {
   const r = enlace.getBoundingClientRect(), ancho = creditos.offsetWidth, alto = creditos.offsetHeight
   creditos.style.transformOrigin = innerWidth > 760 ? `${r.left + r.width / 2 - (innerWidth - ancho) / 2}px ${r.top + r.height / 2 - (innerHeight - alto) / 2}px` : ''
 }
-enlace.onclick = (e) => { e.preventDefault(); abre() }
 let fuera = false
 creditos.onpointerdown = (e) => { fuera = e.target === creditos }
 creditos.onclick = (e) => { if (fuera && e.target === creditos) creditos.close() }
 creditos.addEventListener('close', () => {
-  if (location.hash === '#creditos') history.replaceState(null, '', location.pathname + location.search)
+  if (ruta() === 'creditos') history.state?.dentro ? history.back() : history.replaceState(null, '', './')
   enlace.focus({ preventScroll: true })
 })
-addEventListener('hashchange', () => { if (location.hash === '#creditos') abre() })
-if (location.hash === '#creditos') abre()
+// Rutas limpias (/keepit/probar), nunca «#»: cada una tiene su .html, que trae aquí a quien entra directo o recarga.
+const RUTAS = ['probar', 'instalar', 'creditos'], ruta = () => location.pathname.split('/').pop()
+for (const a of document.querySelectorAll('[data-ir],.abre')) a.onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return // pestaña o ventana nueva: lo hace el navegador
+  e.preventDefault()
+  if (a.href !== location.href) history.pushState({ dentro: true }, '', a.href)
+  a === enlace ? abre() : ir(ruta())
+}
+addEventListener('popstate', () => { ruta() === 'creditos' ? abre() : creditos.close() })
+const entra = () => {
+  let id = location.hash.slice(1) // enlaces viejos con #
+  try { id = sessionStorage.keepitRuta || id; sessionStorage.removeItem('keepitRuta') } catch {}
+  if (!RUTAS.includes(id)) return
+  history.replaceState(null, '', id)
+  id === 'creditos' ? abre() : ir(id, 'instant')
+}
+addEventListener('hashchange', entra); entra()
 
 // keepit sigue marcando el muro: una nueva cada poco, solo con la portada a la vista.
 const hero = $('.hero'), cuadros = [...document.querySelectorAll('.muro figure')], marcados = cuadros.filter((f) => f.classList.contains('marca'))
