@@ -2609,4 +2609,12 @@ mirarEstado();
 addEventListener('online', sincronizar);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizar(); });
 dlg.addEventListener('close', () => setTimeout(() => { resolverChoque(); if (porPintar) repintar(); verPendientes(); }));
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/checkout/sw.js');
+// Versión nueva ya descargada: se abre sola, sin tragarse un toque, un diálogo ni lo que se esté escribiendo.
+if ('serviceWorker' in navigator) {
+  let toque = 0;
+  for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => toque = Date.now(), { capture: true, passive: true });
+  const aMedias = () => dlg.open || candado.open || escaner.isConnected || (toque && (esDemo || Date.now() - toque < 20000)) || $$('input, textarea').some(c => c.value !== c.defaultValue);
+  const renovar = () => aMedias() ? setTimeout(renovar, 3000) : location.reload();
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', renovar, { once: true });
+  navigator.serviceWorker.register('/checkout/sw.js');
+}
