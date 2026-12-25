@@ -13,7 +13,7 @@ const segundos = (s) => s.toLocaleString('es', { maximumFractionDigits: 1 }) + '
 const formato = (ar) => (ar > 1.05 ? 'horizontal' : ar < .95 ? 'vertical' : 'cuadrado');
 const pieza = (k, id, nombre, m, base, d) => ({ k, id, clave: k + ':' + id, nombre, ar: m.ancho / m.alto, dur: m.dur, poster: m.poster ?? m.dur / 2, tramos: m.tramos, base, d, sonido: k === 'ref', fmt: formato(m.ancho / m.alto) });
 const ESTILOS = E.filter((e) => MU[e.id]).map((e) => pieza('estilo', e.id, e.nombre, MU[e.id], 'mv/' + e.id, e));
-const REFS = (RD?.lista || []).map((r) => pieza('ref', r.id, r.producto, r, 'ref/' + r.id, r)).sort((a, b) => b.d.nota - a.d.nota);
+const REFS = (RD?.lista || []).map((r) => pieza('ref', r.id, r.producto, r, 'ref/' + r.id, r)).sort((a, b) => !!b.d.ads - !!a.d.ads || b.d.nota - a.d.nota);
 const de = (id) => ESTILOS.find((x) => x.id === id), porId = (id) => de(id) || (hayRefs && REFS.find((x) => x.id === id)) || null;
 for (const x of ESTILOS) x.busca = norm([x.nombre, x.d.gesto, x.d.cuando, ...x.d.etiquetas, ...x.d.tipos.map((t) => TIPOS[t]), ...x.d.emociones.map((t) => EMOS[t])].join(' '));
 for (const x of REFS) x.busca = norm([x.nombre, x.d.titulo, x.d.autor, x.d.gesto, FAM[x.d.familia], x.d.estilo, ...x.d.tipos.map((t) => TIPOS[t]), ...x.d.emociones.map((t) => EMOS[t])].join(' '));
@@ -43,7 +43,7 @@ function pintaFiltros() {
   const n = lista().length, total = universo().length, que = st.grupo === 'ref' ? 'referencias' : 'estilos';
   const hay = st.tipo.size + st.emo.size + st.fmt.size + (st.grupo === 'ref' ? st.fam.size : 0) + (st.q ? 1 : 0) + (st.grupo === 'motion' || st.grupo === 'montaje' ? 1 : 0);
   $('#limpiar').hidden = !hay;
-  $('#cuantos').textContent = st.modo === 'mezcla' && st.emoMezcla ? `${n} estilos de ${EMOS[st.emoMezcla].toLowerCase()}` : hay ? `${n} de ${total} ${que}` : st.grupo === 'ref' ? `Referencias · ${total} anuncios estudiados` : `Todos · ${total} estilos`;
+  $('#cuantos').textContent = st.modo === 'mezcla' && st.emoMezcla ? `${n} estilos de ${EMOS[st.emoMezcla].toLowerCase()}` : hay ? `${n} de ${total} ${que}` : st.grupo === 'ref' ? `Referencias · ${total} videos estudiados` : `Todos · ${total} estilos`;
 }
 const pill = () => { const b = $('#seg [aria-pressed=true]'), p = $('#seg .pill'); p.style.width = b.offsetWidth + 'px'; p.style.transform = `translateX(${b.offsetLeft}px)`; };
 function grupo(g) { st.grupo = g; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.grupo === g)); pill(); }
@@ -94,7 +94,7 @@ function marca(suave = true) {
 // ---------- textos que se copian ----------
 const prompt = (e) => `Edita este video con el estilo «${e.nombre}» de la skill videos (${e.guia}). Gesto: ${e.gesto} Formato ${e.formato}, ${e.duracion}. Colores, letra y objeto de mi marca; del estilo toma el ritmo y los gestos.`;
 const promptMezcla = (emo, [a, b, c]) => `Edita este video con un estilo mezcla para transmitir ${EMOS[emo].toLowerCase()}: ritmo y cortes de «${a.nombre}» (${a.guia}), transiciones de «${b.nombre}» (${b.guia}) y letra y color de «${c.nombre}» (${c.guia}). Si funciona, guárdalo como estilo nuevo.`;
-const receta = (r) => `Haz un anuncio de mi SaaS con la mecánica de esta referencia (estilo ${de(r.estilo)?.nombre || r.estilo}, guía estilos/${r.estilo}.md y criterio edicion/saas-premium.md).\n\nIdea: ${r.gesto}\nCómo aplicarla: ${r.copia}\nTruco principal: ${r.truco}\nEvita: ${r.debil}\n\nRitmo:\n${r.tramos.map((t) => `${t[0]}-${t[1]} s · ${FUN[t[2]]}: ${t[3]}`).join('\n')}\n\nNo copies marca, textos ni material ajenos.`;
+const receta = (r) => `Haz un anuncio de mi SaaS con la mecánica de esta referencia (estilo ${de(r.estilo)?.nombre || r.estilo}, guía ${de(r.estilo)?.d.guia || `estilos/${r.estilo}.md`} y criterio edicion/saas-premium.md).\n\nIdea: ${r.gesto}\nCómo aplicarla: ${r.copia}\nTruco principal: ${r.truco}\nEvita: ${r.debil}\n\nRitmo:\n${r.tramos.map((t) => `${t[0]}-${t[1]} s · ${FUN[t[2]]}: ${t[3]}`).join('\n')}\n\nNo copies marca, textos ni material ajenos.`;
 let reloj; const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(reloj); reloj = setTimeout(() => el.classList.remove('on'), 2200); };
 async function copiar(texto, ok) {
   try { await navigator.clipboard.writeText(texto); } catch { const a = document.createElement('textarea'); a.value = texto; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
@@ -264,7 +264,7 @@ function elegir(x, dir) {
   abrir(x, { dir });
 }
 function paso(d) { const l = lista(); if (!l.length) return; const i = l.indexOf(st.otro || (st.modo === 'mezcla' ? st.mezcla?.[st.rol] : st.act)); elegir(l[(i + d + l.length) % l.length], 'replace'); }
-const cualquiera = (menos) => { const l = lista().filter((x) => x !== menos); return l[Math.floor(Math.random() * l.length)]; };
+const cualquiera = (menos) => { let l = lista().filter((x) => x !== menos); const ads = st.tipo.has('anuncio') ? l.filter((x) => x.d.prioridad || x.d.ads) : []; if (ads.length) l = ads; return l[Math.floor(Math.random() * l.length)]; };
 function sorpresa() { const x = cualquiera(st.act); if (!x) return toast(st.grupo === 'ref' ? 'Ninguna referencia con estos filtros' : 'Ningún estilo con estos filtros'); abrir(x); }
 function pausa() { if (st.modo === 'inicio') { st.parada = !V[0]?.v.paused; if (V[0]) st.parada ? V[0].v.pause() : V[0].v.play().catch(() => {}); return; } const para = V.some(({ v }) => !v.paused); V.forEach(({ v }) => (para ? v.pause() : v.play().catch(() => {}))); }
 function pideComparar(b) { if (st.modo !== 'pieza') return; if (st.otro) return abrir(st.act); st.comparando = !st.comparando; b ||= $('[data-comparar]'); if (b) { b.textContent = st.comparando ? 'Elige otro abajo' : 'Comparar'; b.setAttribute('aria-pressed', st.comparando); } rollo.classList.toggle('pide', st.comparando); }

@@ -59,7 +59,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 
 **[FaceGate](https://eyver.top/facegate/).** Control de acceso facial para el torniquete de un gimnasio: reconoce a cada socio, comprueba que sea una persona presente y abre solo si el plan está al día.
 
-**[Editstyles](https://eyver.top/editstyles/).** Un catálogo de 52 estilos de edición de video con una muestra en movimiento de cada uno: se filtra por tipo y emoción, se copia como prompt o se mezclan tres.
+**[Editstyles](https://eyver.top/editstyles/).** Un catálogo de 80 estilos de edición de video con una muestra en movimiento de cada uno: se filtra por tipo y emoción, se copia como prompt o se mezclan tres.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">

@@ -59,7 +59,7 @@
 
 **[FaceGate](https://eyver.top/facegate/)。** 健身房闸机的人脸门禁：识别每位会员，确认是真人在场，只有套餐已缴费时才开闸。
 
-**[Editstyles](https://eyver.top/editstyles/)。** 收录 52 种视频剪辑风格的目录，每种都有动态样片：可按类型和情绪筛选，复制为提示词，或混合三种风格。
+**[Editstyles](https://eyver.top/editstyles/)。** 收录 80 种视频剪辑风格的目录，每种都有动态样片：可按类型和情绪筛选，复制为提示词，或混合三种风格。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
