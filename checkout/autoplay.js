@@ -1,12 +1,13 @@
-// Reproductor propio de los videos de presentación. Es el mismo archivo en todas las webs; solo cambia ACENTO.
+// Reproductor propio de los videos de presentación: monta cada <video data-sonido>. El archivo es idéntico en todas las webs.
+// Los colores salen de la paleta de cada una: <script src="autoplay.js" data-acento="#…" data-icono="#…" data-fondo="#…">
+//   data-acento: línea de avance y «Activar sonido» · data-icono: iconos y volumen · data-fondo: cristal de los mandos.
+// Original: ~/.claude/skills/diseno/reproductor. Se cambia allí y se copia.
 // · Arranca al quedar a la vista, con sonido si el navegador lo deja; si no, en silencio hasta el primer clic o tecla.
 // · Se pausa en cuanto la persona empieza a desplazarse y sigue cuando el video vuelve a quedar a la vista.
 // · Clic en el cuadro: pausa o reproduce. No se puede adelantar: la línea solo acompaña.
-// <script src="autoplay.js" data-solo-aviso>: la página decide cuándo arranca cada video; aquí van los mandos y la pausa.
 // Los estilos van en una hoja construida: la CSP de alguna web no admite <style>.
 (() => {
-  const ACENTO = '#ff3d8b'
-  const solo = document.currentScript?.hasAttribute('data-solo-aviso')
+  const { acento: ACENTO = '#e5e5e5', icono: ICONO = '#ffffff', fondo: FONDO = '#16141a' } = document.currentScript.dataset
   const TEXTO = {
     es: { activar: 'Activar sonido', silenciar: 'Silenciar', volumen: 'Volumen', completa: 'Pantalla completa', salir: 'Salir de pantalla completa' },
     en: { activar: 'Turn on sound', silenciar: 'Mute', volumen: 'Volume', completa: 'Full screen', salir: 'Exit full screen' },
@@ -14,10 +15,10 @@
   }
   const di = k => (TEXTO[(document.documentElement.lang || 'en').slice(0, 2)] || TEXTO.en)[k]
 
-  const vidrio = 'color:#fff;background:#16141a85;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)'
+  const vidrio = 'color:var(--rep-icono);background:color-mix(in srgb,var(--rep-fondo) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)'
   const hoja = new CSSStyleSheet()
   hoja.replaceSync(`
-.rep{position:relative;width:100%;--rep:${ACENTO}}
+.rep{position:relative;width:100%;--rep:${ACENTO};--rep-icono:${ICONO};--rep-fondo:${FONDO}}
 .rep>video{cursor:pointer}
 .rep>video:focus-visible{outline:3px solid var(--rep);outline-offset:4px}
 .rep-velo{position:absolute;inset:auto 0 0;height:72px;pointer-events:none;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0;background:linear-gradient(#0000,#0000003d);opacity:0;transition:opacity .3s}
@@ -26,14 +27,14 @@
 .rep-mandos{position:absolute;right:16px;bottom:26px;z-index:3;display:flex;align-items:center;padding:3px;border-radius:99px;${vidrio};box-shadow:inset 0 1px 0 #ffffff3d,inset 0 0 0 1px #ffffff1f,0 10px 30px #0000004d;transition:opacity .35s,transform .35s cubic-bezier(.23,1,.32,1)}
 .rep-mandos button{display:flex;align-items:center;justify-content:center;gap:9px;width:auto;min-width:44px;height:44px;min-height:44px;margin:0;padding:0 11px;border:0;border-radius:99px;background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;line-height:1;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background-color .2s,transform .15s}
 .rep-mandos button:active{transform:scale(.94)}
-.rep-mandos button:focus-visible,.rep-nivel:has(:focus-visible){outline:2px solid #fff;outline-offset:1px}
+.rep-mandos button:focus-visible,.rep-nivel:has(:focus-visible){outline:2px solid var(--rep-icono);outline-offset:1px}
 .rep-mandos svg{display:block;flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rep-mandos .cono{fill:currentColor}
 .rep-mandos :is(.o1,.o2,.x){transition:opacity .2s}
 .rep-mandos [data-nivel="0"] :is(.o1,.o2),.rep-mandos [data-nivel="1"] :is(.o2,.x),.rep-mandos [data-nivel="2"] .x{opacity:0}
 .rep-nivel{position:relative;display:flex;align-items:center;gap:3px;width:0;height:44px;border-radius:12px;opacity:0;overflow:hidden;transition:width .35s cubic-bezier(.23,1,.32,1),margin .35s cubic-bezier(.23,1,.32,1),opacity .2s}
-.rep-nivel i{flex:none;width:4px;border-radius:9px;background:#ffffff4a;transition:background-color .12s}
-.rep-nivel i.ya{background:#fff}
+.rep-nivel i{flex:none;width:4px;border-radius:9px;background:color-mix(in srgb,var(--rep-icono) 32%,transparent);transition:background-color .12s}
+.rep-nivel i.ya{background:var(--rep-icono)}
 .rep-nivel input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
 .rep-sonido span{display:none}
 .rep[data-forzado] .rep-sonido{background:var(--rep);color:var(--rep-letra);padding:0 18px 0 14px}
@@ -59,7 +60,7 @@
 .rep:is(:fullscreen,.rep-completa)>video{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;object-fit:contain!important;border-radius:0!important;background:#000!important;transform:none!important}
 .rep:is(:fullscreen,.rep-completa) .rep-mandos{right:max(24px,env(safe-area-inset-right));bottom:max(36px,env(safe-area-inset-bottom))}
 @keyframes rep-onda{0%,100%{opacity:.25}50%{opacity:1}}
-@media(prefers-reduced-transparency:reduce){.rep-mandos,.rep-play{background:#16141a;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.rep-mandos,.rep-play{background:var(--rep-fondo);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){.rep-mandos,.rep-mandos *,.rep-play{transition:none!important;animation:none!important}}`)
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, hoja]
 
@@ -86,17 +87,13 @@
   let volumen = 1
 
   function montar(v) {
-    const conSonido = v.hasAttribute('data-sonido') || !v.hasAttribute('muted')
     v.controls = false; v.disablePictureInPicture = true; v.playsInline = true
     v.addEventListener('contextmenu', ev => ev.preventDefault()) // su menú vuelve a mostrar los controles del navegador
-    let caja = v.parentElement
-    if (!solo) {
-      caja = document.createElement('div')
-      if (v.lang) caja.lang = v.lang // cada idioma esconde el video del otro
-      caja.style.borderRadius = getComputedStyle(v).borderRadius
-      v.replaceWith(caja); caja.append(v)
-      v.tabIndex = 0; v.setAttribute('role', 'button')
-    }
+    const caja = document.createElement('div')
+    if (v.lang) caja.lang = v.lang // cada idioma esconde el video del otro
+    caja.style.borderRadius = getComputedStyle(v).borderRadius
+    v.replaceWith(caja); caja.append(v)
+    v.tabIndex = 0; v.setAttribute('role', 'button')
     caja.classList.add('rep'); caja.style.setProperty('--rep-letra', letra)
     const crea = (tag, clase, html = '') => { const n = document.createElement(tag); n.className = clase; n.innerHTML = html; return n }
     const velo = crea('div', 'rep-velo'), linea = crea('div', 'rep-linea', '<i></i>'), play = crea('div', 'rep-play', TRIANGULO), mandos = crea('div', 'rep-mandos')
@@ -107,8 +104,7 @@
     Object.assign(rango, { type: 'range', min: 0, max: 100, value: 100 })
     for (let i = 0; i < BARRAS; i++) { const b = document.createElement('i'); b.style.height = 6 + i * 1.5 + 'px'; nivel.append(b) }
     nivel.append(rango)
-    if (conSonido) mandos.append(sonido, nivel)
-    mandos.append(completa); caja.append(velo, linea, play, mandos)
+    mandos.append(sonido, nivel, completa); caja.append(velo, linea, play, mandos)
 
     // sigue: lo paró el desplazamiento y volverá solo. parado: lo paró la persona. visto: ya llegó al final.
     const e = { v, caja, forzado: false, nuestro: false, sigue: false, parado: false, visto: false }
@@ -119,7 +115,7 @@
     e.pintar = () => {
       const mudo = v.muted || !v.volume, llena = document.fullscreenElement === caja || caja.classList.contains('rep-completa')
       caja.toggleAttribute('data-quieto', v.paused && !e.sigue)
-      caja.toggleAttribute('data-forzado', conSonido && e.forzado && v.muted && !v.paused)
+      caja.toggleAttribute('data-forzado', e.forzado && v.muted && !v.paused)
       sonido.dataset.nivel = mudo ? 0 : v.volume < .5 ? 1 : 2
       sonido.lastChild.textContent = di('activar')
       sonido.title = di(mudo ? 'activar' : 'silenciar'); sonido.setAttribute('aria-label', sonido.title)
@@ -128,7 +124,7 @@
       nivel.querySelectorAll('i').forEach((b, i) => b.classList.toggle('ya', i < Math.ceil(n * BARRAS)))
       if (completa.dataset.llena !== String(llena)) { completa.dataset.llena = llena; completa.innerHTML = llena ? CERRAR : ABRIR }
       completa.title = di(llena ? 'salir' : 'completa'); completa.setAttribute('aria-label', completa.title)
-      if (!solo) v.setAttribute('aria-pressed', !v.paused)
+      v.setAttribute('aria-pressed', !v.paused)
       // Sin sonido se leen los subtítulos, si el video los trae.
       for (const s of Array.from(v.textTracks)) {
         s.mode = mudo ? 'showing' : 'hidden'
@@ -141,8 +137,6 @@
       relleno.style.transition = p < antes || v.paused ? 'none' : 'transform .28s linear'
       relleno.style.transform = `scaleX(${p})`; antes = p
     }
-    // La página del portfolio guarda aquí si la fila abierta suena.
-    const recuerda = suena => caja.closest('[data-sound]')?.setAttribute('data-sound', suena)
     // Ampliar dentro de la página: el popover lo saca de cualquier ancestro con transform. Al volver, la página sigue donde estaba.
     let altura = 0
     e.ampliar = () => {
@@ -153,7 +147,7 @@
     }
     e.pausar = () => { if (!v.paused) { e.nuestro = e.sigue = true; v.pause() } }
     e.sonar = desdeCero => {
-      e.forzado = silencio = false; recuerda(true)
+      e.forzado = silencio = false
       if (!v.volume) v.volume = volumen = 1
       v.muted = false
       if (desdeCero) v.currentTime = 0
@@ -162,7 +156,7 @@
     e.arrancar = () => {
       e.sigue = e.parado = e.forzado = false
       for (const otro of videos.values()) if (otro !== e) otro.pausar()
-      if (conSonido) { v.volume = volumen; v.muted = silencio } else v.muted = true
+      v.volume = volumen; v.muted = silencio
       v.play().catch(error => {
         if (error.name !== 'NotAllowedError' || v.muted) return
         e.forzado = v.muted = true
@@ -176,7 +170,7 @@
       else if (!v.ended) { e.parado = true; e.sigue = false }
       e.pintar(); avanza()
     })
-    v.addEventListener('play', () => { e.parado = e.sigue = false; if (solo && v.muted && !silencio) e.forzado = true; e.pintar() })
+    v.addEventListener('play', () => { e.parado = e.sigue = false; e.pintar() })
     v.addEventListener('ended', () => { e.visto = true; e.pintar(); avanza() })
     v.addEventListener('volumechange', () => { if (!v.muted) e.forzado = false; e.pintar() })
     v.addEventListener('timeupdate', avanza)
@@ -185,21 +179,21 @@
     v.querySelectorAll('track').forEach(n => n.addEventListener('load', e.pintar))
     const alterna = () => {
       if (v.paused) e.arrancar()
-      else if (conSonido && e.forzado && v.muted) e.sonar(false) // el primer clic pide el sonido que el navegador negó
+      else if (e.forzado && v.muted) e.sonar(false) // el primer clic pide el sonido que el navegador negó
       else v.pause()
     }
     // En captura y sin seguir: la página que también escuchaba el clic no lo repite.
     v.addEventListener('click', ev => { ev.stopImmediatePropagation(); alterna() }, true)
-    if (!solo) v.addEventListener('keydown', ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); alterna() } })
+    v.addEventListener('keydown', ev => { if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); alterna() } })
     sonido.addEventListener('click', () => {
       if (v.muted || !v.volume) e.sonar(e.forzado)
-      else { silencio = v.muted = true; recuerda(false) }
+      else { silencio = v.muted = true }
     })
     rango.addEventListener('input', () => {
       const n = rango.value / 100
       e.forzado = false; silencio = !n
       if (n) volumen = v.volume = n
-      v.muted = !n; recuerda(!!n); e.pintar()
+      v.muted = !n; e.pintar()
     })
     rango.addEventListener('pointerdown', () => caja.setAttribute('data-ajusta', ''))
     addEventListener('pointerup', () => caja.removeAttribute('data-ajusta'))
@@ -231,9 +225,8 @@
     const lista = [...videos.values()].map(e => ({ e, n: visible(e.v) })).sort((a, b) => b.n - a.n)
     for (const { e, n } of lista) if (n < .6) e.pausar()
     if (lista.some(({ e }) => !e.v.paused)) return
-    const toca = lista.find(({ e, n }) => n >= .6 && (e.sigue || (!solo && !e.parado && !e.visto)))?.e
-    if (!toca) return
-    if (solo) toca.v.play().catch(() => {}); else toca.arrancar()
+    const toca = lista.find(({ e, n }) => n >= .6 && (e.sigue || (!e.parado && !e.visto)))?.e
+    toca?.arrancar()
   }
 
   let intento = 0, reposo = scrollY, espera
@@ -243,12 +236,14 @@
   addEventListener('keydown', ev => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(ev.key) && !ev.target.matches?.('input,textarea,select')) quiere() })
   addEventListener('pointerdown', ev => { if (ev.target === document.documentElement) intento = Infinity }) // la barra de desplazamiento
   addEventListener('pointerup', () => { if (intento === Infinity) quiere() })
-  addEventListener('scroll', () => {
-    if (lleno()) return
-    const manda = Date.now() - intento < 900 && Math.abs(scrollY - reposo) > 8
+  // En captura: algunas páginas se desplazan dentro de un panel. Los paneles sin video no cuentan.
+  addEventListener('scroll', ({ target }) => {
+    const panel = target === document ? document.scrollingElement : target
+    if (lleno() || ![...videos.values()].some(e => panel.contains(e.caja))) return
+    const y = panel.scrollTop, manda = Date.now() - intento < 900 && Math.abs(y - reposo) > 8
     for (const e of videos.values()) if (!e.v.paused && (manda || visible(e.v) < .6)) e.pausar()
-    clearTimeout(espera); espera = setTimeout(() => { reposo = scrollY; reposar() }, 220)
-  }, { passive: true })
+    clearTimeout(espera); espera = setTimeout(() => { reposo = y; reposar() }, 220)
+  }, { passive: true, capture: true })
   addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(reposar, 220) })
   document.addEventListener('visibilitychange', () => { if (document.hidden) videos.forEach(e => e.pausar()); else reposar() })
 
@@ -259,7 +254,7 @@
   }
   addEventListener('click', permiso, true); addEventListener('keydown', permiso, true)
 
-  document.querySelectorAll('video').forEach(montar)
+  document.querySelectorAll('video[data-sonido]').forEach(montar)
   new MutationObserver(() => { videos.forEach(e => e.pintar()); setTimeout(reposar, 60) }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] })
   reposar()
 })()
