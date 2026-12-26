@@ -42,6 +42,7 @@
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
+| Bonpland | [`/p/bonpland`](https://eyver.top/p/bonpland/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -75,6 +76,8 @@
 **[Skillset](https://eyver.top/p/skillset/)。** 制作这些项目所用的 15 个 Claude Code 技能：47 种界面风格、用 HTML 绘制的视频、配音与音效、动画、安全检查和发布流程。仓库为私有。
 
 **[Sereno](https://serenoya.web.app/)。** 从空中俯瞰球馆的夜晚：按状态着色的实时 3D 球场、预订、收款、候补与结账，球友也能在附近预订。
+
+**[Bonpland](https://github.com/eyverop/bonpland)。** 终端里的一行命令让 Ubuntu 拥有 macOS Tahoe 的外观：主题、图标、程序坞和登录界面，并备份原有设置以便恢复。已在五个 Ubuntu 版本上测试。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
