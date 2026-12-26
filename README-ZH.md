@@ -41,6 +41,7 @@
 | Datini | [`/p/datini`](https://eyver.top/p/datini/) |
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
+| Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -72,6 +73,8 @@
 **[Rialto](https://rialto.eyverop.workers.dev/)。** 面向哥伦比亚货到付款的商店：估算哪些订单可能被退回，显示每次退货的成本，并建议直接发货、先确认还是收取定金。
 
 **[Skillset](https://eyver.top/p/skillset/)。** 制作这些项目所用的 15 个 Claude Code 技能：47 种界面风格、用 HTML 绘制的视频、配音与音效、动画、安全检查和发布流程。仓库为私有。
+
+**[Sereno](https://serenoya.web.app/)。** 从空中俯瞰球馆的夜晚：按状态着色的实时 3D 球场、预订、收款、候补与结账，球友也能在附近预订。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
