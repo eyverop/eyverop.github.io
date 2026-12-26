@@ -42,6 +42,7 @@ The site is one static page with no build step and no framework. The index lists
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
+| Bonpland | [`/p/bonpland`](https://eyver.top/p/bonpland/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -75,6 +76,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Skillset](https://eyver.top/p/skillset/).** The 15 Claude Code skills used to make these projects: 47 interface styles, videos drawn in HTML, voice and sound, animation, security and releases. The repository is private.
 
 **[Sereno](https://serenoya.web.app/).** The night at a sports venue seen from above: live 3D courts coloured by state, bookings, bills, waitlist and till, with a side for players to book in their area.
+
+**[Bonpland](https://github.com/eyverop/bonpland).** One line in the terminal gives Ubuntu the look of macOS Tahoe: theme, icons, dock and login screen, with a copy of the old settings to go back. Tested on five Ubuntu versions.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
