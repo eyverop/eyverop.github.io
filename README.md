@@ -41,6 +41,7 @@ The site is one static page with no build step and no framework. The index lists
 | Datini | [`/p/datini`](https://eyver.top/p/datini/) |
 | Rialto | [`/p/rialto`](https://eyver.top/p/rialto/) |
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
+| Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -72,6 +73,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Rialto](https://rialto.eyverop.workers.dev/).** For stores that ship cash on delivery in Colombia: it estimates which orders may come back, shows what each return costs and says whether to ship, confirm or ask for a deposit.
 
 **[Skillset](https://eyver.top/p/skillset/).** The 15 Claude Code skills used to make these projects: 47 interface styles, videos drawn in HTML, voice and sound, animation, security and releases. The repository is private.
+
+**[Sereno](https://serenoya.web.app/).** The night at a sports venue seen from above: live 3D courts coloured by state, bookings, bills, waitlist and till, with a side for players to book in their area.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
