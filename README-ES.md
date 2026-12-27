@@ -43,6 +43,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
 | Bonpland | [`/p/bonpland`](https://eyver.top/p/bonpland/) |
+| Fanlou | [`/p/fanlou`](https://eyver.top/p/fanlou/) |
 | Perfil | [`/about`](https://eyver.top/about) |
 | Archivo | [`/certificates`](https://eyver.top/certificates) |
 | Contacto | [`/contact`](https://eyver.top/contact) |
@@ -78,6 +79,8 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 **[Sereno](https://serenoya.web.app/).** La noche de un complejo deportivo vista desde arriba: canchas 3D en vivo pintadas por estado, reservas, cobros, lista de espera y caja, y un lado para que quien juega reserve en su zona.
 
 **[Bonpland](https://github.com/eyverop/bonpland).** Una línea en la terminal deja Ubuntu con el aspecto de macOS Tahoe: tema, iconos, dock y pantalla de inicio de sesión, con una copia de los ajustes para volver atrás. Probado en cinco versiones de Ubuntu.
+
+**[Fanlou](https://fanlou.web.app).** Punto de venta para restaurantes: salón, cocina, barra, caja y domicilios en un mismo pedido en vivo, con menú QR en cada mesa y una demo completa sin cuenta.
 
 <p align="center">
   <img src="./assets/screenshots/work-es.png" alt="Monad abierto debajo de su línea en el índice" width="900">
