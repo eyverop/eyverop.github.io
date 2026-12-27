@@ -43,6 +43,7 @@ The site is one static page with no build step and no framework. The index lists
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
 | Bonpland | [`/p/bonpland`](https://eyver.top/p/bonpland/) |
+| Fanlou | [`/p/fanlou`](https://eyver.top/p/fanlou/) |
 | Profile | [`/about`](https://eyver.top/about) |
 | Archive | [`/certificates`](https://eyver.top/certificates) |
 | Contact | [`/contact`](https://eyver.top/contact) |
@@ -78,6 +79,8 @@ The site is one static page with no build step and no framework. The index lists
 **[Sereno](https://serenoya.web.app/).** The night at a sports venue seen from above: live 3D courts coloured by state, bookings, bills, waitlist and till, with a side for players to book in their area.
 
 **[Bonpland](https://github.com/eyverop/bonpland).** One line in the terminal gives Ubuntu the look of macOS Tahoe: theme, icons, dock and login screen, with a copy of the old settings to go back. Tested on five Ubuntu versions.
+
+**[Fanlou](https://fanlou.web.app).** A restaurant point of sale: floor, kitchen, bar, till and deliveries on one live order, with a QR menu on each table and a full demo that needs no account.
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="Monad open below its line in the index" width="900">
