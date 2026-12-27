@@ -78,7 +78,7 @@ El sitio es una sola página estática, sin compilación ni framework. El índic
 
 **[Sereno](https://serenoya.web.app/).** La noche de un complejo deportivo vista desde arriba: canchas 3D en vivo pintadas por estado, reservas, cobros, lista de espera y caja, y un lado para que quien juega reserve en su zona.
 
-**[Bonpland](https://github.com/eyverop/bonpland).** Una línea en la terminal deja Ubuntu con el aspecto de macOS Tahoe: tema, iconos, dock y pantalla de inicio de sesión, con una copia de los ajustes para volver atrás. Probado en cinco versiones de Ubuntu.
+**[Bonpland](https://github.com/eyverop/bonpland).** Una línea en la terminal deja Ubuntu con el aspecto de macOS 27 Golden Gate: tema, Liquid Glass, dock, una app de notas y un editor de fotos con IA local, con una copia de los ajustes para volver atrás. Probado en cinco versiones de Ubuntu.
 
 **[Fanlou](https://fanlou.web.app).** Punto de venta para restaurantes: salón, cocina, barra, caja y domicilios en un mismo pedido en vivo, con menú QR en cada mesa y una demo completa sin cuenta.
 
