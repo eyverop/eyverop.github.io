@@ -551,17 +551,26 @@
       </button>
       <div class="panel" inert id="p-bonpland"><div class="inner"><div class="body">
         <div class="slider"><div class="track">
-          <div class="slide"><video src="assets/work/bonpland/video.mp4?v=3" poster="assets/work/bonpland/video.webp?v=3" muted loop playsinline preload="none" aria-label="Bonpland: one line in the terminal turns an Ubuntu desktop into the macOS look"></video></div>
+          <div class="slide"><video src="assets/work/bonpland/video.mp4?v=4" poster="assets/work/bonpland/video.webp?v=4" muted loop playsinline preload="none" aria-label="Bonpland: one line in the terminal gives an Ubuntu desktop the macOS 27 Golden Gate look"></video></div>
+          <div class="slide contain"><img src="assets/work/bonpland/desktop.gif" alt="Bonpland: the desktop with its menu bar and animated dock" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/bonpland/notes.gif" alt="Bonpland: writing and drawing in Notes" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/bonpland/chrome.gif" alt="Bonpland: Chrome with the Golden Gate colours" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/bonpland/snip.gif" alt="Bonpland: the snipping bar" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/bonpland/windows.gif" alt="Bonpland: window layouts and Mission Control" loading="lazy" decoding="async"></div>
+          <div class="slide contain"><img src="assets/work/bonpland/install.gif" alt="Bonpland: the installer in the terminal" loading="lazy" decoding="async"></div>
+          <div class="slide"><video src="assets/work/bonpland/anterior.mp4?v=3" poster="assets/work/bonpland/anterior.webp?v=3" muted loop playsinline preload="none" aria-label="Bonpland, previous version: the macOS Tahoe look"></video></div>
         </div></div>
         <div class="text">
-          <p class="es"><strong>Deja Ubuntu con el aspecto de macOS Tahoe con una sola línea en la terminal.</strong> Pide la contraseña una vez y cambia tema, iconos, cursor, letra, fondo, dock y pantalla de inicio de sesión.</p>
-          <p class="es">Instala hasta nueve extensiones de GNOME con valores leídos cuadro a cuadro de un video de referencia. Si están instalados, también cambia Firefox y las aplicaciones de Flatpak.</p>
-          <p class="es">Antes de tocar un ajuste guarda una copia, y otra línea la restaura. Cada cambio se prueba en cinco versiones de Ubuntu, de la 22.04 a la 26.10, con un GNOME real que arranca en GitHub Actions.</p>
-          <p class="es">El lago Tahoe apareció por primera vez en un mapa como lago Bonpland, por el botánico Aimé Bonpland. El tema y los iconos son de vinceliuice. Sin relación con Apple ni Canonical.</p>
-          <p class="en"><strong>It gives Ubuntu the look of macOS Tahoe with a single line in the terminal.</strong> It asks for the password once and changes the theme, icons, cursor, font, wallpaper, dock and login screen.</p>
-          <p class="en">It installs up to nine GNOME extensions with values read frame by frame from a reference video. It also themes Firefox and Flatpak applications, if they are installed.</p>
-          <p class="en">Before it touches a setting it saves a copy, and another line restores it. Every change is tested on five Ubuntu versions, from 22.04 to 26.10, with a real GNOME that starts in GitHub Actions.</p>
-          <p class="en">Lake Tahoe first appeared on a map as Lake Bonpland, after the botanist Aimé Bonpland. The theme and icons are by vinceliuice. Not affiliated with Apple or Canonical.</p>
+          <p class="es"><strong>Deja Ubuntu con el aspecto de macOS 27 Golden Gate con una sola línea en la terminal.</strong> Pide la contraseña una vez y cambia tema, iconos, cursor, letra, fondo, barra superior, dock y pantalla de inicio de sesión.</p>
+          <p class="es">Trae Notes, una aplicación de notas propia con dibujo, e instala Google Chrome como navegador predeterminado, con colores al estilo de Safari en PC de 64 bits.</p>
+          <p class="es">También los atajos de Windows 11, una barra de recorte, historial del portapapeles, diseños de ventanas y conexión con el teléfono.</p>
+          <p class="es">Antes del primer cambio copia los ajustes y el sistema entero, si cabe, y otra línea restaura los ajustes. Funciona de Ubuntu 22.04 a 26.10 y en Debian 13.</p>
+          <p class="es">El lago Tahoe apareció por primera vez en un mapa como lago Bonpland, por el botánico Aimé Bonpland. El tema y los iconos son de vinceliuice. Sin relación con Apple, Google ni Canonical.</p>
+          <p class="en"><strong>It gives Ubuntu the look of macOS 27 Golden Gate with a single line in the terminal.</strong> It asks for the password once and changes the theme, icons, cursor, font, wallpaper, top bar, dock and login screen.</p>
+          <p class="en">It brings Notes, a notes app of its own with drawing, and installs Google Chrome as the default browser, with Safari-like colours on 64-bit PCs.</p>
+          <p class="en">Also the shortcuts of Windows 11, a snipping bar, a clipboard history, window layouts and a link with the phone.</p>
+          <p class="en">Before the first change it copies the settings, and the whole system if there is room, and another line restores the settings. It works from Ubuntu 22.04 to 26.10 and on Debian 13.</p>
+          <p class="en">Lake Tahoe first appeared on a map as Lake Bonpland, after the botanist Aimé Bonpland. The theme and icons are by vinceliuice. Not affiliated with Apple, Google or Canonical.</p>
           <div class="chips"><span>Bash</span><span>Ubuntu</span><span>GNOME Shell</span><span>Python</span><span>Docker</span><span>GitHub Actions</span></div>
         </div>
         <div class="links">
@@ -930,7 +939,8 @@
     // Mide la luz del cuadro detrás de las flechas (franja inferior central) y las pone negras o blancas.
     const tone = () => {
       const video = slides[current()]?.querySelector('video');
-      if (!video) return;
+      // Las imágenes van sobre fondo claro: flechas negras.
+      if (!video) { if (slides[current()]?.querySelector('img')) nav.classList.add('on-light'); return; }
       let src = video, w = video.videoWidth, h = video.videoHeight;
       if (video.readyState < 2) {
         src = posters.get(video.poster) || posters.set(video.poster, Object.assign(new Image(), { src: video.poster, onload: tone })).get(video.poster);
