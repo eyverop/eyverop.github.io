@@ -43,6 +43,7 @@
 | Skillset | [`/p/skillset`](https://eyver.top/p/skillset/) |
 | Sereno | [`/p/sereno`](https://eyver.top/p/sereno/) |
 | Bonpland | [`/p/bonpland`](https://eyver.top/p/bonpland/) |
+| Fanlou | [`/p/fanlou`](https://eyver.top/p/fanlou/) |
 | 个人资料 | [`/about`](https://eyver.top/about) |
 | 档案 | [`/certificates`](https://eyver.top/certificates) |
 | 联系 | [`/contact`](https://eyver.top/contact) |
@@ -78,6 +79,8 @@
 **[Sereno](https://serenoya.web.app/)。** 从空中俯瞰球馆的夜晚：按状态着色的实时 3D 球场、预订、收款、候补与结账，球友也能在附近预订。
 
 **[Bonpland](https://github.com/eyverop/bonpland)。** 终端里的一行命令让 Ubuntu 拥有 macOS Tahoe 的外观：主题、图标、程序坞和登录界面，并备份原有设置以便恢复。已在五个 Ubuntu 版本上测试。
+
+**[Fanlou](https://fanlou.web.app)。** 餐厅收银系统：大堂、后厨、吧台、收银和外卖共用一张实时订单，每桌配有扫码菜单，完整演示无需账号。
 
 <p align="center">
   <img src="./assets/screenshots/work.png" alt="索引中在 Monad 一行下方展开的内容" width="900">
